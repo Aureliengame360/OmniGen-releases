@@ -5,6 +5,14 @@
 🇫🇷 Ce dépôt sert uniquement aux **téléchargements** d'OmniGen et à ses **notes de version**.
 🇬🇧 This repository only hosts OmniGen **downloads** and **release notes**.
 
+## 🎬 Bande-annonce / Trailer
+
+[![OmniGen 0.3.40.3](https://img.youtube.com/vi/kxbzIW7iA_k/maxresdefault.jpg)](https://www.youtube.com/watch?v=kxbzIW7iA_k)
+
+▶️ **[OmniGen 0.3.40.3 : le terrain lointain en vrais blocs jusqu'à l'horizon](https://www.youtube.com/watch?v=kxbzIW7iA_k)**
+
+📺 Toutes les vidéos / All videos : **[youtube.com/@OmniGenMod](https://www.youtube.com/@OmniGenMod)**
+
 ## ⬇️ Télécharger / Download
 
 - **[Dernière version / Latest release](https://github.com/Aureliengame360/OmniGen-releases/releases/latest)**
