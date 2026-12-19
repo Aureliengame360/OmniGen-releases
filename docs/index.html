@@ -110,6 +110,15 @@ footer a{color:var(--mut)}
 <a class="btn" href="https://modrinth.com/mod/omniworld">Modrinth</a><a class="btn" href="0.3.40.3/"><span class="t-fr">Quoi de neuf ?</span><span class="t-en">What's new?</span></a><a class="btn" href="versions/"><span class="t-fr">Toutes les versions</span><span class="t-en">All versions</span></a></p>
 <p class="plus"><span class="t-fr">Installation : mettre le fichier .jar dans le dossier mods (Minecraft 1.21.1 + NeoForge), jeu fermé.</span><span class="t-en">Install: put the .jar file in your mods folder (Minecraft 1.21.1 + NeoForge), with the game closed.</span></p>
 </div></header>
+<section class="stats" id="stats"><div class="wrap"><div class="grid">
+<div class="stat"><b id="st-stars">—</b><span><span class="t-fr">étoiles sur GitHub</span><span class="t-en">stars on GitHub</span></span></div>
+<div class="stat"><b id="st-mr">—</b><span><span class="t-fr">téléchargements sur Modrinth</span><span class="t-en">downloads on Modrinth</span></span></div>
+<div class="stat"><b id="st-gh">—</b><span><span class="t-fr">téléchargements sur GitHub</span><span class="t-en">downloads on GitHub</span></span></div>
+<div class="stat"><b id="st-fol">—</b><span><span class="t-fr">abonnés sur Modrinth</span><span class="t-en">followers on Modrinth</span></span></div>
+</div>
+<p class="btns" style="margin-top:18px"><a class="btn main" href="https://github.com/Aureliengame360/OmniGen-releases">★&nbsp;<span class="t-fr">Mettre une étoile sur GitHub</span><span class="t-en">Star on GitHub</span></a></p>
+<p class="plus"><span class="t-fr">Chiffres mis à jour en direct.</span><span class="t-en">Live figures.</span></p>
+</div></section>
 <main class="wrap" style="padding:0 20px">
 
 <section class="blk" id="video"><h2><span class="t-fr">En vidéo</span><span class="t-en">Watch it</span></h2>
@@ -139,6 +148,13 @@ if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
 if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
 choisir(l);
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}
+{
+const fmt=n=>new Intl.NumberFormat(document.documentElement.lang==='fr'?'fr-FR':'en-US').format(n);
+const set=(id,n)=>{const e=document.getElementById(id);if(e&&Number.isFinite(n))e.textContent=fmt(n)};
+fetch('https://api.github.com/repos/Aureliengame360/OmniGen-releases').then(r=>r.json()).then(d=>set('st-stars',d.stargazers_count)).catch(()=>{});
+fetch('https://api.modrinth.com/v2/project/omniworld').then(r=>r.json()).then(d=>{set('st-mr',d.downloads);set('st-fol',d.followers)}).catch(()=>{});
+fetch('https://api.github.com/repos/Aureliengame360/OmniGen-releases/releases?per_page=100').then(r=>r.json()).then(rs=>set('st-gh',rs.reduce((a,r)=>a+(r.assets||[]).reduce((b,x)=>b+x.download_count,0),0))).catch(()=>{});
 }</script>
 </body>
 </html>
