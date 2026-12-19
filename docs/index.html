@@ -1,27 +1,166 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-tfr="OmniGen — téléchargements et changelogs" data-ten="OmniGen — downloads and changelogs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OmniGen — changelogs</title>
-<meta name="description" content="OmniGen changelogs, version by version (FR / EN).">
+<title>OmniGen — téléchargements et changelogs</title>
+
+<meta name="description" content="OmniGen, NeoForge 1.21.1 mod: downloads, changelogs, video, bug reports.">
+<meta property="og:title" content="OmniGen">
+<meta property="og:image" content="https://aureliengame360.github.io/OmniGen-releases/0.3.40.3/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}
-body{margin:0;background:#14120f;color:#f1ece2;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:56px 20px}
-h1{font:600 clamp(36px,6vw,56px)/1.05 "Pixelify Sans",system-ui;margin:0 0 8px}h1 span{color:#f3ee6b}
-p{color:#b9b0a2;margin:0 0 32px}
-a.v{display:block;border:1px solid #3a342c;border-radius:10px;padding:20px 22px;margin-bottom:12px;color:#f1ece2;text-decoration:none}
-a.v:hover,a.v:focus-visible{border-color:#f3ee6b;outline:none}
-a.v b{font:600 26px "Pixelify Sans",system-ui;color:#f3ee6b;display:block}
-.liens a{color:#f3ee6b;margin-right:18px}
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+
+.ver{border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:var(--bg2)}
+.vers{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vh b{font:600 30px/1.1 "Pixelify Sans",system-ui;color:var(--acc)}
+.new{background:var(--grass);color:#10140b;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px}
+.date{color:var(--mut);font-size:15px;margin-left:auto}
+.ver p{margin:8px 0 14px}
+.blk{padding:44px 0;border-bottom:1px solid var(--line)}
+.plus{margin-top:18px;color:var(--mut)}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.feat li{position:relative;padding-left:22px}.feat li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.vidbox{display:block;max-width:760px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative;background:#000 center/cover}
+.vidbox::after{content:"";position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23f3ee6b'/%3E%3C/svg%3E") center/48px no-repeat}
+.vidbox:hover::after{background-color:rgba(0,0,0,.8)}
 </style>
 </head>
-<body><div class="wrap">
-<h1>Omni<span>Gen</span></h1>
-<p>Changelogs, version par version · Changelogs, version by version</p>
-<a class="v" href="0.3.40.3/"><b>0.3.40.3</b>13/12/2026 · Le terrain lointain, en vrai · Distant terrain, done right</a>
-<p class="liens"><a href="https://modrinth.com/mod/omniworld">Modrinth</a><a href="https://github.com/Aureliengame360/OmniGen-releases/releases">GitHub (.jar)</a><a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/">Tickets</a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></p>
-</div></body>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="./">Omni<span>Gen</span></a>
+<nav><a href="#versions"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="#video"><span class="t-fr">Vidéo</span><span class="t-en">Video</span></a>
+<a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div class="photo" style="background-image:url('0.3.40.3/hero.webp')" role="img" aria-label="Paysage Minecraft lointain rendu par OmniGen"></div>
+<header class="hero"><div class="wrap">
+<p class="kicker"><span class="t-fr">Mod NeoForge pour Minecraft 1.21.1</span><span class="t-en">NeoForge mod for Minecraft 1.21.1</span></p>
+<h1><span class="t-fr">Le terrain jusqu'à l'horizon, sans perdre de FPS</span><span class="t-en">Terrain to the horizon, without losing FPS</span></h1>
+<p class="intro"><span class="t-fr">OmniGen génère le monde plus vite et sans à-coups, et dessine le terrain lointain en vrais blocs avec la carte graphique. Plus de 300 FPS en 2K, et moins de rollbacks sur les serveurs.</span><span class="t-en">OmniGen generates the world faster and smoother, and draws distant terrain in real blocks on the graphics card. Over 300 FPS at 1440p, and fewer rollbacks on servers.</span></p>
+<p class="btns"><a class="btn main" href="https://github.com/Aureliengame360/OmniGen-releases/releases/download/v0.3.40.3/omnigen-0.3.40.3.jar"><span class="t-fr">Télécharger la 0.3.40.3</span><span class="t-en">Download 0.3.40.3</span></a>
+<a class="btn" href="https://modrinth.com/mod/omniworld">Modrinth</a><a class="btn" href="0.3.40.3/"><span class="t-fr">Quoi de neuf ?</span><span class="t-en">What's new?</span></a></p>
+</div></header>
+<main class="wrap" style="padding:0 20px">
+<section class="blk" id="versions"><h2><span class="t-fr">Versions</span><span class="t-en">Versions</span></h2>
+<div class="vers" id="vers"><article class="ver">
+<div class="vh"><b>0.3.40.3</b><span class="new"><span class="t-fr">Dernière version</span><span class="t-en">Latest</span></span><span class="date"><span class="t-fr">13/12/2026</span><span class="t-en">Dec 13, 2026</span></span></div>
+<p><span class="t-fr">Le terrain lointain, en vrai</span><span class="t-en">Distant terrain, done right</span></p>
+<p class="btns"><a class="btn main" href="https://github.com/Aureliengame360/OmniGen-releases/releases/download/v0.3.40.3/omnigen-0.3.40.3.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="0.3.40.3/"><span class="t-fr">Changelog</span><span class="t-en">Changelog</span></a></p>
+</article></div>
+<p class="plus"><span class="t-fr">Toutes les versions, anciennes comprises :</span><span class="t-en">Every version, older ones included:</span>
+<a href="https://github.com/Aureliengame360/OmniGen-releases/releases">GitHub</a> · <a href="https://modrinth.com/mod/omniworld/versions">Modrinth</a></p>
+<p class="plus"><span class="t-fr">Installation : mettre le fichier .jar dans le dossier mods (Minecraft 1.21.1 + NeoForge), jeu fermé.</span><span class="t-en">Install: put the .jar file in your mods folder (Minecraft 1.21.1 + NeoForge), with the game closed.</span></p>
+</section>
+<section class="blk" id="video"><h2><span class="t-fr">En vidéo</span><span class="t-en">Watch it</span></h2>
+<a class="vidbox" href="https://www.youtube.com/watch?v=kxbzIW7iA_k" style="background-image:url('https://i.ytimg.com/vi/kxbzIW7iA_k/maxresdefault.jpg'),url('0.3.40.3/hero.webp')" aria-label="Voir la vidéo / Watch the video"></a>
+<p class="plus"><a href="https://www.youtube.com/@OmniGenMod"><span class="t-fr">Toutes les vidéos d'OmniGen</span><span class="t-en">All OmniGen videos</span></a></p>
+</section>
+<section class="blk"><h2><span class="t-fr">Ce que fait OmniGen</span><span class="t-en">What OmniGen does</span></h2>
+<ul class="feat">
+<li><span class="t-fr"><strong>Génération optimisée</strong> : prégénération et génération sur plusieurs cœurs, avec un plafond de processeur réglable.</span><span class="t-en"><strong>Optimized generation</strong>: pregeneration and multi-core generation, with an adjustable CPU cap.</span></li>
+<li><span class="t-fr"><strong>Terrain lointain</strong> : montagnes, forêts, eau et grottes dessinées jusqu'à l'horizon par la carte graphique.</span><span class="t-en"><strong>Distant terrain</strong>: mountains, forests, water and caves drawn to the horizon by the graphics card.</span></li>
+<li><span class="t-fr"><strong>Serveurs plus calmes</strong> : le travail de fond se met en retrait dès que le serveur peine.</span><span class="t-en"><strong>Calmer servers</strong>: background work steps back as soon as the server struggles.</span></li>
+<li><span class="t-fr"><strong>Carte du monde</strong>, minimap, GPS et effets visuels légers, sans shaderpack.</span><span class="t-en"><strong>World map</strong>, minimap, GPS and lightweight visual effects, no shaderpack needed.</span></li>
+</ul></section>
+</main>
+<section class="aide"><div class="wrap">
+<h2><span class="t-fr">Un souci ?</span><span class="t-en">Something wrong?</span></h2>
+<p><span class="t-fr">Dans le jeu, tapez <code>/omnigenjournal</code> et joignez le fichier à un ticket : c'est ce qui aide le plus.</span><span class="t-en">In game, type <code>/omnigenjournal</code> and attach the file to a ticket: that helps the most.</span></p>
+<p class="btns"><a class="btn main" href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Faire un ticket</span><span class="t-en">Open a ticket</span></a><a class="btn" href="https://discord.gg/9GnnmJVwaU">Discord</a></p>
+</div></section>
+<footer><div class="wrap"><span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel · licence CC BY-ND 4.0</span><span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel · CC BY-ND 4.0 license</span> · <a href="https://github.com/Aureliengame360/OmniGen-releases">GitHub</a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}
+{
+// Ajoute toute nouvelle Release GitHub absente de la liste (le .jar suffit ; le changelog web seulement s'il existe).
+const known=["0.3.40.3"];
+fetch('https://api.github.com/repos/Aureliengame360/OmniGen-releases/releases?per_page=30').then(r=>r.ok?r.json():[]).then(rs=>{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const box=document.getElementById('vers');
+for(const r of rs.slice().reverse()){const v=String(r.tag_name||'').replace(/^v/,'');if(!v||known.includes(v)||r.draft)continue;
+const a=(r.assets||[]).find(x=>/\.jar$/.test(x.name));if(!a)continue;
+const el=document.createElement('article');el.className='ver';
+el.innerHTML='<div class="vh"><b>'+esc(v)+'</b><span class="date">'+esc((r.published_at||'').slice(0,10))+'</span></div><p class="btns"><a class="btn main" href="'+esc(a.browser_download_url)+'">.jar</a><a class="btn" href="'+esc(r.html_url)+'">Notes</a></p>';
+box.prepend(el);}
+}).catch(()=>{});
+}
+</script>
+</body>
 </html>
