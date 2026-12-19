@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr" data-tfr="OmniGen 0.3.40.2 — changelog" data-ten="OmniGen 0.3.40.2 — changelog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGen 0.3.40.2 — changelog</title>
+<meta name="description" content="OmniGen 0.3.40.2 changelog.">
+<meta property="og:title" content="OmniGen 0.3.40.2">
+<meta property="og:image" content="https://i.ytimg.com/vi/CBucE7UQuPw/maxresdefault.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+
+.doc{padding:28px 20px 40px}
+.doc h2{margin-top:40px;color:var(--acc)}.doc h3{font-size:24px;margin:30px 0 10px}.doc h4{font-size:19px;margin:22px 0 8px}
+.doc p,.doc li{max-width:860px}.doc ul{padding:0;list-style:none}
+.doc li{position:relative;padding-left:22px;margin-bottom:9px}.doc li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.doc li.sub{margin-left:26px}.doc li.sub::before{background:var(--mut);width:7px;height:7px}
+.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:10px 0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:3px solid var(--acc);background:var(--bg2)}
+.doc table{border-collapse:collapse;margin:12px 0;font-size:15px}.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.doc th{background:var(--bg2)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="../#versions"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div class="photo" style="background-image:url('https://i.ytimg.com/vi/CBucE7UQuPw/maxresdefault.jpg')" role="img" aria-label="OmniGen 0.3.40.2"></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.40.2 · <span class="t-fr">16 novembre 2026</span><span class="t-en">November 16, 2026</span></p>
+<h1><span class="t-fr">Plusieurs cœurs, le cerveau et les petits PC</span><span class="t-en">Multi-core, the brain and small PCs</span></h1>
+<p class="btns"><a class="btn main" href="https://github.com/Aureliengame360/OmniGen-releases/releases/download/v0.3.40.2/omnigen-0.3.40.2.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="https://modrinth.com/mod/omniworld/version/0.3.40.2">Modrinth</a><a class="btn" href="https://www.youtube.com/watch?v=CBucE7UQuPw"><span class="t-fr">Voir la vidéo</span><span class="t-en">Watch the video</span></a></p>
+</div></header>
+<main class="wrap doc">
+<div class="t-fr" lang="fr"><blockquote><p>Génération du monde sur plusieurs cœurs, FPS des petits PC, et un <strong>cerveau</strong> qui tient les FPS tout seul (15-16/11/2026). Génération mesurée sur un serveur de test avec jusqu'à 44 mods de génération et de structures ; FPS mesurés sur un PC simulé à puce faible.</p></blockquote>
+<h3>✨ En bref</h3>
+<ul><li>⚡ <strong>La génération du monde sur plusieurs cœurs.</strong> Minecraft génère chaque dimension sur un seul cœur, même sur un processeur à 16 cœurs. OmniGen répartit maintenant ce travail : <strong>jusqu'à +48 % de chunks par seconde</strong> avec un gros modpack de génération, <strong>plusieurs régions générées en même temps</strong>, et chaque cœur visible sur la carte. Terrain vérifié bloc par bloc, identique à la génération normale, The Lost Cities compris. Plafonné à 50 % du processeur par défaut, pour que le serveur reste léger.</li><li>🧠 <strong>Le cerveau d'OmniGen.</strong> Il reconnaît votre machine, part du bon réglage, et tient les FPS tout seul : jamais sous 30, confort à 60 sur petit PC et 100 sinon. Il vérifie chacune de ses décisions, retient ce qui marche chez vous, et vous dit ce qu'il pense avec <code>/omnigencerveau</code>.</li><li>🖥️ <strong>Petits PC</strong> : sur une puce intégrée, le terrain lointain ne divise plus les FPS par trois.</li><li>💾 <strong>Sauvegarde des chunks 5 fois plus rapide</strong> sur le fil principal du serveur.</li></ul>
+<h3>📨 Réponses à vos tickets</h3>
+<ul><li><strong>« Le terrain lointain détruit mes FPS » (puce Intel UHD, Sodium : 30 % des FPS habituels, réglages trop compliqués).</strong> Reproduit, trouvé, corrigé : voir « Petits PC » et « Le cerveau d'OmniGen » ci-dessous. Plus rien à régler à la main : OmniGen reconnaît une puce intégrée et s'allège tout seul. Pour nous aider à faire encore mieux sur ce genre de machine : jouez une dizaine de minutes, tapez <code>/omnigencerveau partager</code> et joignez le fichier à un ticket « 🧠 Cerveau ».</li><li><strong>Tectonic : « v10 non relisible », prédiction du terrain lointain coupée, « Can't keep up ».</strong> Corrigé (voir « Tectonic » plus bas).</li></ul>
+<h3>⚡ La génération du monde sur plusieurs cœurs</h3>
+<ul><li>Minecraft fait passer les étapes de génération d'un chunk (structures, surface, grottes, décoration) par <strong>une seule file par dimension</strong> : un seul cœur travaille, même sur un processeur à 16 cœurs. Avec des mods de génération, cette file est occupée 70 à 87 % du temps : c'est elle qui limite la vitesse.</li><li>OmniGen répartit maintenant ce travail sur <strong>plusieurs cœurs</strong>, dans le même ordre de priorité (les chunks proches des joueurs d'abord). Les étapes qui écrivent chez les voisins (arbres, minerais qui débordent d'un chunk) prennent un <strong>verrou de zone</strong> : deux décorations qui pourraient écrire au même endroit ne tournent jamais en même temps.</li><li>Mesuré sur 4 cœurs (2 utilisés) :</li></ul>
+<div class="scroll"><table><thead><tr><th>Mods de génération</th><th>File unique</th><th>Plusieurs cœurs</th></tr></thead><tbody><tr><td>9 mods (Tectonic, Terralith, Biomes O' Plenty, YUNG's…)</td><td>13,6 chunks/s</td><td><strong>16,6 chunks/s (+22 %)</strong></td></tr><tr><td>44 mods (+ Regions Unexplored, Oh The Biomes We've Gone, When Dungeons Arise, Towns &amp; Towers, IDAS, Create…)</td><td>6,1 chunks/s</td><td><strong>9,0 chunks/s (+48 %)</strong></td></tr><tr><td>William Wyther's Overhauled Overworld</td><td>6,7 chunks/s</td><td><strong>9,2 chunks/s (+37 %)</strong></td></tr></tbody></table></div>
+<p>Sur un processeur avec plus de cœurs, le gain devrait être plus grand.</p>
+<ul><li><strong>Terrain vérifié bloc par bloc</strong> : à l'intérieur des zones générées, un monde généré en parallèle est <strong>identique</strong> à un monde généré par la file unique (Minecraft sans mods, 9 mods, 44 mods, WWOO, The Lost Cities). Les seules différences sont au bord extérieur de la zone, là où les voisins n'existent pas encore — et elles existent aussi entre deux générations par la file unique.</li><li><strong>The Lost Cities</strong> (villes dans l'Overworld comprises) : avant de lancer un chunk, OmniGen demande à Lost Cities si ce chunk ou un voisin est une ville. Les villes passent par <strong>un cœur dédié</strong> (une par une, comme sans OmniGen) ; le reste du terrain reste sur plusieurs cœurs. Simulation : 7,5 → 10,4 chunks/s, sans erreur ; essayé en jeu, villes en nombre normal : <strong>aucun artefact</strong>.</li><li><strong>Plafond de processeur</strong> : <code>cpuMaxPercent</code> dans <code>config/omnigen-server.properties</code>, <strong>50 % par défaut</strong> (des cœurs que Java voit), basse priorité, <strong>10 cœurs au plus</strong> (<code>cpuMaxThreads</code>) et <strong>4 cœurs toujours laissés libres</strong> (<code>cpuReserveThreads</code>) — le plus strict des trois l'emporte. Ex. : 8 cœurs → 4, 16 → 8, 24 et plus → 10 ; 4 cœurs → pas de parallèle. Mettre 100 / plus / 0 pour tout utiliser. <code>parallelGeneration=false</code> remet la file unique de Minecraft. À la moindre erreur pendant une génération en parallèle, OmniGen repasse tout seul à la file unique pour la partie.</li></ul>
+<h3>🧱 Plusieurs régions en même temps</h3>
+<ul><li>La génération par régions ne menait qu'<strong>une région à la fois</strong> : tous les cœurs se partageaient la même région. Elle mène maintenant <strong>plusieurs régions de front</strong>, toujours collées au terrain déjà fait et les plus proches du joueur : <strong>une région par cœur</strong>, ou <strong>2 cœurs par région</strong> dès 4 cœurs. Chaque cœur garde sa région (et ses bords), et chaque région a sa part de chunks en route.</li><li>Mesuré (9 mods, 2 cœurs) : <strong>26 → 48 régions finies en 150 s (+85 %)</strong> ; 4 cœurs (2 régions × 2 cœurs) : 57.</li></ul>
+<h3>🧠 Le cerveau d'OmniGen</h3>
+<p>Un seul chef d'orchestre pour la fluidité, sur tous les PC, au lieu de plusieurs réglages automatiques qui ne se parlaient pas. <strong>Plancher : 30 FPS</strong> pour tous. <strong>Confort : 60 FPS</strong> en Petit PC, <strong>100</strong> sinon.</p>
+<ul><li><strong>Il reconnaît votre machine</strong> grâce à une <strong>base de connaissances</strong> livrée avec le mod : une fiche par genre de machine (rendu logiciel, puce Intel intégrée, puce AMD intégrée, Intel Arc, petite / moyenne / grosse carte dédiée, logiciel de diffusion ouvert). Il <strong>part directement du bon réglage</strong>, sans rien réessayer. Il ne regarde que la famille de la carte, la mémoire vidéo, les cœurs, Sodium et OBS — jamais le nom exact du matériel. Chaque fiche dit si son savoir est <strong>mesuré</strong> ou <strong>estimé</strong>.</li><li><strong>Il agit avec cinq manettes</strong>, de la moins visible à la plus visible : les ombres du soleil ; l'ambiance (seulement sous 60 FPS : sur un gros PC, le joli reste) ; le <strong>détail du terrain lointain</strong> (le pilote automatique du détail lui obéit maintenant, au lieu de juger les FPS de son côté) ; la part du temps d'image laissée au terrain lointain ; et en <strong>dernier recours, sous 30 FPS</strong>, la <strong>distance de rendu de Minecraft</strong> (2 chunks à la fois, jamais sous 6). Il commence par la manette <strong>la plus rentable</strong> d'après ce qu'il sait.</li><li><strong>Il vérifie chaque baisse</strong> : sans 5 % d'images en plus, ce n'était pas elle ; elle revient, et il n'y touche plus pendant 5 minutes. Une chute qui vient d'un autre mod ou de la génération du monde ne vous fait donc rien perdre. Quand la marge revient, il rend tout dans l'ordre inverse, sans yo-yo.</li><li><strong>Il retient</strong> ce que chaque manette rapporte vraiment sur votre machine, et repart de là à la partie suivante (<code>config/omnigen-cerveau.properties</code> ; supprimer ce fichier = tout oublier).</li><li><strong>Il vous dit ce qu'il pense</strong> : tapez <code>/omnigencerveau</code>. Vos FPS, ce qui limite vos images (terrain lointain, mémoire de Java, Minecraft et les autres mods), l'état et le gain de chaque manette, et <strong>ce que vous seul pouvez régler</strong> (Sodium absent, distance de rendu, graphismes « Rapides », fenêtre plus grande que le Full HD, mémoire de Java, shaderpack). Dans le chat, au plus un message toutes les 3 minutes. En français, anglais et russe.</li><li><strong>Votre distance de rendu est protégée</strong> : avant de la baisser, il l'écrit sur le disque ; elle vous est rendue dès qu'il y a de la marge, en quittant le monde, ou au lancement suivant après un plantage.</li><li><strong>Connaissance collective</strong> : <code>/omnigencerveau partager</code> écrit <code>omnigen-cerveau-partage.properties</code> dans le dossier du jeu (cliquable dans le chat). Joignez-le à un ticket de type <strong>« 🧠 Cerveau »</strong> sur la page des tickets : vos mesures deviendront des fiches de la base dans les versions suivantes. <strong>Rien de personnel</strong> dedans : ni nom, ni adresse, ni nom exact du matériel (ouvrez-le avec le Bloc-notes pour vérifier).</li><li>Sur le PC simulé : il a reconnu la machine, est parti de sa fiche, puis a gagné +60 % avec le détail, +29 % avec la distance de rendu et +23 % avec la part du terrain ; les ombres, « pas coupables », sont restées allumées.</li><li>Menu avancé : « Cerveau d'OmniGen », « Cerveau : messages dans le chat », « Cerveau : distance de rendu en dernier recours », « Effets visuels : pause si les FPS chutent », « Petit PC : terrain lointain allégé » (tous activés par défaut ; coupé, le cerveau ne touche à rien). Journal : lignes <code>[OmniGen/Cerveau]</code>.</li></ul>
+<h3>🖥️ Petits PC : le terrain lointain ne mange plus les FPS</h3>
+<p>Reproduit sur un PC simulé (rendu logiciel, 4 cœurs, Sodium) : <strong>6 FPS sans terrain lointain, 2 FPS avec</strong> les réglages par défaut. Trois causes, trois corrections, en profil <strong>Petit PC</strong> (choisi tout seul sur une puce intégrée) :</p>
+<ul><li><strong>« Détail maximal forcé » ne s'applique plus en Petit PC.</strong> Activé par défaut depuis la 0.3.40.1, il clouait le terrain lointain au détail le plus lourd juste après la détection de la petite machine.</li><li><strong>Le terrain lointain a un budget</strong> : au départ, un quart du temps du reste de l'image (avant : « libre », rien ne le faisait reculer). Au-delà, sa portée recule toute seule, le plus loin d'abord. Le cerveau ajuste ensuite cette part.</li><li><strong>Tri par le processeur</strong> : l'occlusion est coupée en Petit PC et le tri des chunks passe au processeur. Sur une puce intégrée, le tri par la carte graphique coûtait jusqu'à 30 fois le dessin lui-même.</li><li>Avec le cerveau, sur le PC simulé : <strong>2 → environ 5 FPS, pour 6 sans terrain lointain</strong> (35 % → plus de 80 % des FPS sans OmniGen). Le rendu logiciel est environ 10 fois plus lent qu'une vraie puce Intel : c'est ce <strong>rapport</strong> qui compte, à confirmer sur de vraies machines.</li></ul>
+<h3>🗺️ Carte et minimap</h3>
+<ul><li><strong>Les cœurs sur la carte</strong> : chaque région en cours de génération est colorée selon le <strong>cœur</strong> qui y travaille, une nuance d'orange par région, avec « cœur N » (ou « cœurs 1-2 ») et son avancement sur 64 chunks. On voit les cœurs se répartir le terrain en direct.</li><li><strong>Partage de position</strong> : la réponse à « partager ma position sur la carte ? » n'était pas toujours enregistrée ; vos amis pouvaient vous voir sans que vous les voyiez. Corrigé.</li><li><strong>Une question de moins en arrivant dans un monde</strong> : la fenêtre « terrain lointain partout ou seulement au loin ? » n'est plus posée (la différence ne se voyait pas). Le Mode LOD forcé reste dans les options avancées, et un choix déjà fait est toujours appliqué. <strong>À sa place</strong>, une vraie fenêtre demande, en arrivant sur un serveur, si vous voulez <strong>montrer votre position aux autres joueurs sur la carte</strong> (Oui / Non / Plus tard) ; avant, c'était un message dans le chat qui passait inaperçu.</li></ul>
+<h3>💾 Sauvegarde des chunks 5 fois plus rapide</h3>
+<ul><li>Pendant l'exploration, le fil principal du serveur (celui des TPS) passait l'essentiel de son temps de sauvegarde à <strong>relire le disque</strong> : pour chaque chunk à moitié généré qu'il déchargeait, il vérifiait sur le disque ce qu'il savait déjà (NeoForge effaçait l'information une ligne trop tôt). Corrigé : <strong>20,2 s → 4,1 s</strong> de sauvegarde sur le fil principal pendant le test, tick moyen 22,6 → 16,9 ms. (Les versions récentes de NeoForge ont corrigé la même chose ; OmniGen ne change alors rien.)</li></ul>
+<h3>🏔️ Tectonic : la prédiction du terrain lointain revient</h3>
+<ul><li>Avec <strong>Tectonic</strong>, le serveur n'arrivait pas à relire sa propre recette de terrain (« v10 non relisible … Failed to get element … tectonic:terrain_spline/offset/final ») : une fonction du générateur en utilisait une autre qui n'était pas encore lue.</li><li>OmniGen se rabattait alors sur l'ancienne recette, beaucoup trop lourde avec Tectonic (plus de 8 Mo) : elle n'arrivait jamais aux joueurs, la prédiction du terrain lointain restait coupée, et sa préparation chargeait le serveur (« Can't keep up »).</li><li>Corrigé ; la recette se relit <strong>quel que soit l'ordre</strong> de ses fonctions, comme Minecraft charge ses datapacks. Vérifié avec Tectonic, Terralith, Lithostitched et Biomes O' Plenty : recette relue sans erreur, <strong>terrain identique</strong> à celui du serveur. Si une fonction manque vraiment, le journal donne <strong>son nom et la raison</strong>.</li></ul>
+<h3>🧩 Recette du terrain lointain : gros modpacks</h3>
+<ul><li><strong>Lithostitched</strong> (utilisé par Terralith, WWOO et beaucoup d'autres) : ses bruits « rapides » sont semés avec la graine du monde au démarrage du serveur, et certains champs du générateur sont « emballés ». La recette relue perdait les deux, le terrain prédit était faux et OmniGen se rabattait sur l'ancienne recette. Corrigé : avec 44 mods, recette relue, <strong>terrain identique</strong>, <strong>105 Ko au lieu de 569 Ko</strong>.</li><li>Si la recette relue diffère encore un jour, le journal nomme maintenant <strong>la fonction ou le champ fautif</strong>.</li></ul>
+<h3>📊 Mesure</h3>
+<ul><li>Ligne <code>[OmniGen/Génération]</code> dans le journal d'OmniGen (toutes les 60 s ; 10 s avec « Infos développeur ») : tick moyen, occupation de la génération, nombre de cœurs au travail, temps de chaque étape et de la sauvegarde.</li><li>Ligne <code>[OmniGen/Cerveau]</code> toutes les 30 s et à chaque décision du cerveau.</li></ul>
+<hr></div>
+<div class="t-en" lang="en"><h4>In short</h4>
+<ul><li>⚡ <strong>World generation on several CPU cores</strong>: up to <strong>+48 % chunks per second</strong> with a big worldgen modpack, <strong>several regions generated at once</strong>, each core shown on the map. Terrain checked block by block, identical to normal generation, The Lost Cities included. Capped at 50 % of the CPU by default.</li><li>🧠 <strong>OmniGen's brain</strong>: recognises your machine, starts from the right settings and keeps FPS up on its own (never below 30; comfort 60 on small PCs, 100 otherwise). It checks every decision, remembers what works for you, and tells you what it thinks with <code>/omnigencerveau</code>.</li><li>🖥️ <strong>Small PCs</strong>: on an integrated chip, distant terrain no longer cuts FPS by three.</li><li>💾 <strong>Chunk saving 5× faster</strong> on the server main thread.</li></ul>
+<h4>Answers to your tickets</h4>
+<ul><li><strong>"Distant terrain destroys my FPS"</strong> (Intel UHD, Sodium, 30 % of usual FPS, settings too complex): reproduced, found, fixed — see "Small PCs" and "OmniGen's brain". Nothing to tune by hand anymore: OmniGen recognises an integrated chip and lightens itself. To help us do even better on this kind of machine, play about ten minutes, type <code>/omnigencerveau partager</code> and attach the file to a "🧠 Cerveau" ticket.</li><li><strong>Tectonic "v10 non relisible", distant-terrain prediction off, "Can't keep up"</strong>: fixed.</li></ul>
+<h4>Changes</h4>
+<ul><li><strong>Small PCs</strong> (reproduced on a simulated software-rendered PC: 6 FPS without distant terrain, 2 with it): in the Small PC profile, "forced maximum detail" no longer applies; distant terrain gets a budget (a quarter of the rest of the frame to start with, range shrinks above it); occlusion is off and sorting moves to the processor. With the brain: 2 → about 5 FPS (6 without distant terrain).</li><li><strong>OmniGen's brain</strong>: one conductor for smoothness on every PC. Floor 30 FPS, comfort 60 (Small PC) or 100. It recognises your machine family from a built-in <strong>knowledge base</strong> (software rendering, Intel/AMD integrated, Intel Arc, small/medium/big dedicated card, streaming software; each entry marked measured or estimated; never the exact hardware name) and starts from the right settings. Five levers, least visible first: sun shadows, ambience (below 60 only), distant terrain detail (the automatic detail pilot now obeys the brain), the share of frame time given to distant terrain, and below 30 FPS only Minecraft's render distance (2 chunks at a time, never below 6; your value is saved to disk first and given back, even after a crash). Every change is checked: no 5 % gain means it was not the culprit, so it is put back. It remembers what each lever gives on your machine (<code>config/omnigen-cerveau.properties</code>) and tells you what it thinks with <code>/omnigencerveau</code>: what limits your frames, each lever's state and gain, and what only you can adjust (Sodium, render distance, Fast graphics, window size, Java memory, shaderpack). At most one chat message every 3 min. <code>/omnigencerveau partager</code> writes a shareable file (machine family and measured gains only, nothing personal) for the new "🧠 Cerveau" ticket type: your measurements become knowledge base entries in later versions.</li><li><strong>World generation on several CPU cores</strong>: Minecraft runs the synchronous generation steps through a single queue per dimension; OmniGen spreads them over several cores (zone lock for decoration that writes into neighbours). Measured +22 % to +48 % chunks/s on 4 cores with 9 to 44 worldgen mods; terrain checked block by block. <code>cpuMaxPercent</code> (default 50), <code>cpuMaxThreads</code> (10), <code>cpuReserveThreads</code> (4) and <code>parallelGeneration</code> in <code>config/omnigen-server.properties</code>; automatic fallback on error.</li><li><strong>The Lost Cities</strong>: city chunks go to a dedicated core, one at a time; the rest of the terrain stays parallel. No artefacts in game.</li><li><strong>Several regions at once</strong>: one region per core (2 cores per region from 4 cores); 26 → 48 regions in 150 s on 2 cores.</li><li><strong>Map</strong>: regions being generated are tinted per CPU core (light to dark orange); fixed position sharing not always being saved.</li><li><strong>One question less when joining a world</strong>: the "distant terrain everywhere or only far away?" window is gone (the difference wasn't visible; Forced LOD mode stays in the advanced options). In its place, a proper window asks on servers whether to <strong>show your position to other players on the map</strong> (it used to be an easy-to-miss chat line).</li><li><strong>Chunk saving 5× faster</strong> on the main thread (no more disk re-read when unloading half-generated chunks).</li><li><strong>Tectonic</strong>: the distant-terrain recipe is now read regardless of function order; any truly missing function is named in the log.</li><li><strong>Lithostitched</strong> recipe fixes (world seed bind, wrapped router fields): identical terrain, 105 KB instead of 569 KB.</li></ul></div>
+</main>
+<footer><div class="wrap"><span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel</span><span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel</span> · <a href="../"><span class="t-fr">Toutes les versions</span><span class="t-en">All versions</span></a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}</script>
+</body>
+</html>
