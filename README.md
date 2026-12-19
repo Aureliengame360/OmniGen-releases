@@ -15,9 +15,14 @@
 
 ## ⬇️ Télécharger / Download
 
-- **[Dernière version / Latest release](https://github.com/Aureliengame360/OmniGen-releases/releases/latest)**
+- **[Dernière version / Latest release (.jar)](https://github.com/Aureliengame360/OmniGen-releases/releases/latest)** · [Toutes les versions / All releases](https://github.com/Aureliengame360/OmniGen-releases/releases)
 - [Modrinth](https://modrinth.com/mod/omniworld)
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/omnigen)
+
+## 📜 Changelogs
+
+- **[0.3.40.3 : changelog complet et illustré / full illustrated changelog](https://aureliengame360.github.io/OmniGen-releases/0.3.40.3/)**
+- [Tous les changelogs / All changelogs](https://aureliengame360.github.io/OmniGen-releases/)
 
 ## 🇫🇷 Qu'est-ce qu'OmniGen ?
 
