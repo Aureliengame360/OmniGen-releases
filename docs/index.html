@@ -115,6 +115,21 @@ footer a{color:var(--mut)}
 <p><span class="t-fr">Le terrain lointain, en vrai</span><span class="t-en">Distant terrain, done right</span></p>
 <p class="btns"><a class="btn main" href="https://github.com/Aureliengame360/OmniGen-releases/releases/download/v0.3.40.3/omnigen-0.3.40.3.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
 <a class="btn" href="0.3.40.3/"><span class="t-fr">Changelog</span><span class="t-en">Changelog</span></a></p>
+</article><article class="ver">
+<div class="vh"><b>0.3.40.2</b><span class="date"><span class="t-fr">16/11/2026</span><span class="t-en">Nov 16, 2026</span></span></div>
+<p><span class="t-fr">Plusieurs cœurs, le cerveau et les petits PC</span><span class="t-en">Multi-core, the brain and small PCs</span></p>
+<p class="btns"><a class="btn main" href="https://github.com/Aureliengame360/OmniGen-releases/releases/download/v0.3.40.2/omnigen-0.3.40.2.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="0.3.40.2/"><span class="t-fr">Changelog</span><span class="t-en">Changelog</span></a></p>
+</article><article class="ver">
+<div class="vh"><b>0.3.40.1</b><span class="date"><span class="t-fr">15/11/2026</span><span class="t-en">Nov 15, 2026</span></span></div>
+<p><span class="t-fr">Stabilité et OmniGen Lumière</span><span class="t-en">Stability and OmniGen Lumière</span></p>
+<p class="btns"><a class="btn main" href="https://github.com/Aureliengame360/OmniGen-releases/releases/download/v0.3.40.1/omnigen-0.3.40.1.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="0.3.40.1/"><span class="t-fr">Changelog</span><span class="t-en">Changelog</span></a></p>
+</article><article class="ver">
+<div class="vh"><b>0.3.40</b><span class="date"><span class="t-fr">14/11/2026</span><span class="t-en">Nov 14, 2026</span></span></div>
+<p><span class="t-fr">Le rendu d&#x27;OmniGen, sans shaderpack</span><span class="t-en">Built-in visuals, no shaderpack needed</span></p>
+<p class="btns"><a class="btn main" href="https://github.com/Aureliengame360/OmniGen-releases/releases/download/v0.3.40/omnigen-0.3.40.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="0.3.40/"><span class="t-fr">Changelog</span><span class="t-en">Changelog</span></a></p>
 </article></div>
 <p class="plus"><span class="t-fr">Toutes les versions, anciennes comprises :</span><span class="t-en">Every version, older ones included:</span>
 <a href="https://github.com/Aureliengame360/OmniGen-releases/releases">GitHub</a> · <a href="https://modrinth.com/mod/omniworld/versions">Modrinth</a></p>
@@ -150,7 +165,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 }
 {
 // Ajoute toute nouvelle Release GitHub absente de la liste (le .jar suffit ; le changelog web seulement s'il existe).
-const known=["0.3.40.3"];
+const known=["0.3.40.3", "0.3.40.2", "0.3.40.1", "0.3.40"];
 fetch('https://api.github.com/repos/Aureliengame360/OmniGen-releases/releases?per_page=30').then(r=>r.ok?r.json():[]).then(rs=>{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const box=document.getElementById('vers');
