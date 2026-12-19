@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr" data-tfr="OmniGen 0.3.40 — changelog" data-ten="OmniGen 0.3.40 — changelog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGen 0.3.40 — changelog</title>
+<meta name="description" content="OmniGen 0.3.40 changelog.">
+<meta property="og:title" content="OmniGen 0.3.40">
+<meta property="og:image" content="https://cdn.modrinth.com/data/cached_images/f86dda0dab8f6dfbe5bf88e7656700d770203a6e.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+
+.doc{padding:28px 20px 40px}
+.doc h2{margin-top:40px;color:var(--acc)}.doc h3{font-size:24px;margin:30px 0 10px}.doc h4{font-size:19px;margin:22px 0 8px}
+.doc p,.doc li{max-width:860px}.doc ul{padding:0;list-style:none}
+.doc li{position:relative;padding-left:22px;margin-bottom:9px}.doc li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.doc li.sub{margin-left:26px}.doc li.sub::before{background:var(--mut);width:7px;height:7px}
+.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:10px 0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:3px solid var(--acc);background:var(--bg2)}
+.doc table{border-collapse:collapse;margin:12px 0;font-size:15px}.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.doc th{background:var(--bg2)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="../#versions"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div class="photo" style="background-image:url('https://cdn.modrinth.com/data/cached_images/f86dda0dab8f6dfbe5bf88e7656700d770203a6e.png')" role="img" aria-label="OmniGen 0.3.40"></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.40 · <span class="t-fr">14 novembre 2026</span><span class="t-en">November 14, 2026</span></p>
+<h1><span class="t-fr">Le rendu d&#x27;OmniGen, sans shaderpack</span><span class="t-en">Built-in visuals, no shaderpack needed</span></h1>
+<p class="btns"><a class="btn main" href="https://github.com/Aureliengame360/OmniGen-releases/releases/download/v0.3.40/omnigen-0.3.40.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="https://modrinth.com/mod/omniworld/version/0.3.40">Modrinth</a></p>
+</div></header>
+<main class="wrap doc">
+<div class="t-fr" lang="fr"><p><img src="https://cdn.modrinth.com/data/cached_images/f86dda0dab8f6dfbe5bf88e7656700d770203a6e.png" alt="OmniGen Only 1" loading="lazy"> <img src="https://cdn.modrinth.com/data/cached_images/c789af5867b604c7a34fd87df3e9b32c001899d7.png" alt="OmniGen Only 2" loading="lazy"></p>
+<blockquote><p>Publiée le 14/11/2026. Reprend les corrections de la 0.3.39.1, qui n'avait pas été publiée.</p><p><strong>La grosse nouveauté : OmniGen a maintenant son propre rendu, sans shaderpack</strong> — ombres du soleil, ambiance, reflets sur l'eau, nuages, ciel étoilé, pluie — avec un écran pour tout régler. Et des performances en forte hausse.</p></blockquote>
+<hr>
+<h2>💬 À KorinMC (ticket « One more tweak ») : le seuil de la soupape est CONFIGURABLE !</h2>
+<p>Merci pour ta suggestion, KorinMC ! 🙏 On a bien compris l'idée : faire travailler les joueurs (workers) plus souvent, et pas seulement quand le serveur est en surcharge. Une distribution <strong>toujours active</strong> n'est pas pour l'instant : elle n'est pas encore assez fiable (un worker peut renvoyer des données incorrectes, et la forcer en permanence rendrait ces erreurs bien plus fréquentes). En revanche, tu proposais aussi de pouvoir changer le seuil de MSPT qui déclenche la soupape de pression, et <strong>c'est maintenant possible</strong>, dans <code>omnigen-server.properties</code> (à côté des autres réglages du serveur) :</p>
+<p>``<code> distributionEnabled = true     # la distribution aux clients doit être activée (elle est coupée par défaut) pressureOpenMs      = 60       # la soupape s'ouvre quand le MSPT lissé dépasse cette valeur (53 à 500) pressureCloseMs     = 52       # elle se referme quand il repasse sous cette valeur (51 à « ouverture - 1 ») </code>``</p>
+<ul><li>Plus <code>pressureOpenMs</code> est <strong>bas</strong>, plus la distribution aux clients se déclenche <strong>tôt</strong>. Les valeurs sont bornées (jamais sous 53 ms) : un serveur sain tourne déjà à ~50 ms par tick, une valeur plus basse ouvrirait la soupape en permanence, à vide.</li><li>Pour un test avec la distribution <strong>toujours active</strong>, tu peux aussi lancer le serveur avec l'option Java <code>-Domnigen.force_pressure=true</code> (réservé aux tests : ce n'est pas encore fiable, comme indiqué).</li><li>Les valeurs par défaut ne changent pas (60 / 52). Redémarre le serveur après avoir modifié le fichier.</li></ul>
+<p>Merci aussi pour ta proposition de <strong>traduction en russe</strong> : avec plaisir ! Viens sur le Discord pour qu'on en parle. Dis-nous ce que ça donne chez toi, ça nous aide beaucoup ! 😊</p>
+<p>🇬🇧 <em>KorinMC: thanks for the idea! Always-on distribution isn't reliable enough yet (workers can send back incorrect data), so it stays limited to server overload. But the pressure valve threshold is now configurable in <code>omnigen-server.properties</code>: <code>pressureOpenMs</code> (default 60) and <code>pressureCloseMs</code> (default 52), with <code>distributionEnabled = true</code>. Lower open value = distribution kicks in earlier. For testing, <code>-Domnigen.force_pressure=true</code> forces it always on. Russian translation: yes, gladly! Please join the Discord: https://discord.gg/9GnnmJVwaU</em></p>
+<h3>🔧 Soupape de pression : seuils réglables</h3>
+<ul><li>Nouvelles clés <code>pressureOpenMs</code> et <code>pressureCloseMs</code> dans <code>omnigen-server.properties</code>, lues à chaque tick.</li></ul>
+<hr>
+<h3>🤫 À KorinMC (ticket « Please fix logs ») : la console est maintenant silencieuse</h3>
+<ul><li>Tu avais raison : OmniGen écrivait plus de trois lignes par seconde dans la console, en français. <strong>Par défaut, il n'y écrit plus rien</strong>, sauf les avertissements et les erreurs.</li><li>Tout reste gardé dans un fichier à part, <code>logs/omnigen/omnigen-journal.log</code> (les 10 à 20 dernières minutes), pour comprendre un plantage. Pour tout revoir dans la console : la bascule « Infos développeur », ou <code>-Domnigen.verbose=true</code> sur un serveur.</li><li>🇬🇧 <em>KorinMC: you were right. OmniGen is now silent in the console by default (warnings and errors only). Everything is still kept in <code>logs/omnigen/omnigen-journal.log</code>. To get the full output back: "Developer info" toggle, or <code>-Domnigen.verbose=true</code> on a server.</em></li></ul>
+<hr>
+<h2>✨ Le rendu d'OmniGen, sans shaderpack</h2>
+<p>OmniGen dessine maintenant lui-même la lumière et le ciel, <strong>sans shaderpack et sans autre mod</strong>. Tous ces effets travaillent sur l'image déjà dessinée : ils ne redessinent pas le monde, et les images par seconde restent élevées (235 à 312 FPS de moyenne sur la machine de test, tous effets activés). Ils sont <strong>activés par défaut</strong>.</p>
+<h3>🌤️ Ombres du soleil</h3>
+<ul><li>Les arbres, les blocs, les constructions et les montagnes projettent une ombre qui suit le soleil, sur les vrais chunks comme sur le terrain lointain. Un arbre a l'ombre d'un arbre : un tronc fin et une tête.</li><li>Bord <strong>pixelisé</strong> (l'ombre avance pixel par pixel, façon pixel art) ou <strong>lisse</strong>, au choix.</li><li>Les ombres s'effacent sous un nuage qui cache le soleil, faiblissent sous la pluie, et existent aussi sous la lune.</li><li>Garde-fou : sous 30 images par seconde, les ombres se simplifient puis se mettent en pause toutes seules.</li></ul>
+<h3>🌅 Ambiance selon l'heure</h3>
+<ul><li>Lumière chaude au lever et au coucher du soleil, teinte froide légère la nuit.</li><li>Brume colorée qui fond le lointain dans le ciel.</li><li>Halo autour du soleil et de la lune, et <strong>rayons du soleil</strong> qui passent entre les arbres et le relief.</li></ul>
+<h3>🌊 Eau</h3>
+<ul><li>L'eau reflète le ciel, le soleil, la lune, les étoiles, et le décor en face (rives, arbres, relief).</li><li>De petites vagues irrégulières animent ces reflets ; plus on regarde l'eau de loin, plus elle fait miroir.</li><li>Vaut pour l'eau proche comme pour celle du terrain lointain.</li><li><strong>Sous l'eau</strong> : une teinte d'eau, et la lumière du jour qui ondule sur le fond.</li></ul>
+<h3>☁️ Ciel</h3>
+<ul><li><strong>Nuages doux</strong> avec du volume, éclairés par le soleil (roses au coucher), qui dérivent et projettent leur ombre au sol. Les nuages carrés de Minecraft sont masqués (réglable).</li><li><strong>Ciel de nuit étoilé</strong> : étoiles fines qui scintillent, constellations reliées par des traits, étoiles filantes.</li></ul>
+<h3>🌧️ Pluie</h3>
+<ul><li>Le sol à ciel ouvert se mouille peu à peu sous la pluie : il fonce, brille, et des flaques apparaissent, avec des ronds tant qu'il pleut. Il reste sec sous un toit, et sèche quand la pluie s'arrête.</li><li>Des ronds de pluie animent aussi la surface de l'eau.</li></ul>
+<h3>🔥 Lumières</h3>
+<ul><li>La nuit et sous terre, les torches, les lanternes, la lave et la lune débordent en halo doux — y compris dans le Nether et l'End.</li></ul>
+<h3>🎛️ L'écran « Effets visuels » : tout se règle</h3>
+<ul><li>Dans les options d'OmniGen, bouton <strong>« ✨ Effets visuels »</strong> : six onglets (Ombres, Ambiance, Eau, Ciel de nuit, Nuages, Lumières), avec un interrupteur et des curseurs pour chaque effet (force des ombres, brume, halo, rayons, vagues, reflets, quantité d'étoiles, quantité, volume et vitesse des nuages…).</li><li>Quatre <strong>styles tout prêts</strong> : OmniGen, Pixel art, Doux, Sobre. Et un retour aux valeurs de base.</li><li>Tout s'applique en direct et s'enregistre.</li></ul>
+<h3>🎨 Et les shaderpacks ?</h3>
+<ul><li>OmniGen <strong>ne fournit plus de shaderpack</strong> : son rendu est intégré au mod.</li><li>Sodium et Iris restent compatibles. Avec le shaderpack de votre choix, les effets d'OmniGen se coupent d'eux-mêmes (un message le signale dans le chat) et le terrain lointain reste affiché.</li><li>Pour les créateurs de shaderpacks : OmniGen signale toujours son terrain lointain au pack par des uniformes (<code>omnigen_isLod</code>, <code>omnigen_lodFar</code>, <code>omnigen_contract</code>).</li></ul>
+<hr>
+<h2>🗺️ Carte et minimap</h2>
+<h3>🧭 GPS</h3>
+<ul><li>Sur la grande carte, choisissez une destination : clic sur un repère, ou clic droit n'importe où, puis « Guider jusqu'ici (GPS) ».</li><li>Un trait pointillé vous relie à la destination sur la carte et la minimap ; en jeu, un bandeau donne la direction (une flèche) et la distance. Le guidage s'arrête tout seul à l'arrivée.</li></ul>
+<h3>👥 Joueurs sur la carte, avec leur accord (multijoueur)</h3>
+<ul><li>Chaque joueur choisit s'il accepte d'être montré sur la carte et la minimap des autres : la question est posée une fois, à la connexion. <strong>Sans réponse, on reste caché.</strong></li><li>C'est le <strong>serveur</strong> qui applique ce choix : il n'envoie que la position (sans la hauteur) des joueurs qui ont dit oui. On peut changer d'avis à tout moment (options avancées, ou <code>/omnigencarte oui</code> / <code>non</code>).</li><li>Le mod doit être installé sur le serveur.</li></ul>
+<hr>
+<h2>🧰 Confort</h2>
+<h3>🖥️ Plein écran sans bordure</h3>
+<ul><li>Avec F11, la fenêtre prend tout l'écran sans bordure, au lieu du plein écran exclusif de Minecraft : <strong>elle ne se réduit plus quand vous changez d'application</strong>. Bouton « Sans bordure » dans les options d'OmniGen.</li></ul>
+<h3>🧹 Menu avancé allégé</h3>
+<ul><li>52 réglages internes que personne ne touche sont regroupés dans une catégorie « Archives » (niveau Développeur). Les outils de diagnostic sont rangés ensemble.</li></ul>
+<h3>🇷🇺 OmniGen en russe</h3>
+<ul><li>Toute l'interface du mod est maintenant traduite en <strong>russe</strong> (options, options avancées, carte, messages, touches), grâce à <strong>KorinMC</strong>. Merci à lui !</li><li>Le mod charge désormais n'importe quelle langue fournie : d'autres traductions peuvent suivre (voir la page des tickets, type « 🌍 Traduction »).</li></ul>
+<hr>
+<h2>⚡ Performances : jouer, streamer et enregistrer avec le terrain lointain</h2>
+<blockquote><p>Objectif de cette version : <strong>plus de 100 images par seconde en moyenne avec OBS ouvert</strong>. Mesuré sur la machine de test (RTX 5070) : - OmniGen seul, monde neuf, <strong>OBS ouvert</strong> : <strong>117 FPS</strong> de moyenne (12/11) ; - OmniGen seul, sans OBS, <strong>tous les effets visuels activés</strong> : <strong>235 à 312 FPS</strong> de moyenne selon l'endroit (13-14/11) ; - pack lourd + shaderpack + OBS, profil Streamer : 41-47 → <strong>92 FPS</strong> (05/11).</p><p>Sur un gros pack de mods, ce sont les autres mods qui coûtent l'essentiel : terrain lointain coupé, les FPS y changeaient à peine.</p></blockquote>
+<h3>📺 Le profil Streamer limite enfin vraiment OmniGen</h3>
+<ul><li>Le profil Streamer annonçait « laisser de la place à l'encodeur », mais <strong>ne limitait rien</strong> : depuis la 0.3.39, le budget de carte graphique du terrain lointain valait zéro pour tous les profils, et la portée montait au maximum.</li><li>Désormais, en Streamer : <strong>4 ms par image</strong> au plus pour le terrain lointain sur la carte graphique, portée détaillée entre <strong>48 et 56 chunks</strong>, terrain lointain jamais rogné sous <strong>192 chunks</strong>, prédiction du terrain limitée à <strong>100 chunks/s</strong> (jamais arrêtée), constructions proches limitées à <strong>200/s</strong>.</li><li>Le terrain lointain se construit donc plus lentement pendant un live, mais <strong>sans faire chuter les FPS</strong>.</li><li>Quand OBS ou Streamlabs est détecté, OmniGen <strong>propose</strong> le profil Streamer dans le chat (il ne change jamais de profil tout seul).</li></ul>
+<h3>🧵 Plus d'à-coups causés par le terrain lointain</h3>
+<ul><li>Chaque étape du terrain lointain qui tourne sur le fil de rendu a maintenant <strong>un budget de temps par image</strong> ; ce qui dépasse passe à l'image suivante, et l'ancien terrain reste affiché en attendant (pas de trou) : envois à la carte graphique, rangement, éviction, défragmentation, zone proche, ordonnanceur, fond lointain.</li><li><strong>Réserve du terrain lointain pleine</strong> : un maillage qui tient dans son ancienne place la réutilise, au lieu de créer un tampon neuf sur une carte graphique saturée (cause des images à 40-50 ms).</li><li>Mesuré : l'attente de la carte graphique sur le processeur est passée de <strong>4-10 ms à 0,04 ms par image</strong>.</li></ul>
+<h3>🎯 Le pilote de portée ne rétrécit plus le terrain pour rien</h3>
+<ul><li>Il comparait son budget à une mesure qui incluait l'attente du processeur, et réduisait la portée au minimum pendant chaque construction : terrain lointain grossier et clairsemé. Il ne compte plus que le vrai travail de la carte graphique, et patiente pendant une reconstruction.</li></ul>
+<h3>🎥 Avec OBS : le tri du terrain ne dépend plus de la carte graphique</h3>
+<p>Mesuré chez ZAurel : le tri du terrain lointain coûte 0,5 ms par image sans OBS, mais 1,5 à 8,4 ms avec OBS (7 ms le 07/11 pour un travail pourtant réduit) : la passe de calcul de la carte supporte mal de partager la carte avec OBS. Quand OBS, Streamlabs, XSplit ou Twitch Studio tourne (ou en profil Streamer), OmniGen fait maintenant ce tri <strong>par le processeur</strong> : plus aucune passe de calcul pour trier, 0,4 ms sur le fil de rendu (banc d'essai).</p>
+<ul><li>Menu avancé → « Tri par le processeur avec OBS » (actif) ; « Tri par le processeur : toujours (essai) » pour comparer sans OBS. Sans logiciel de diffusion, la carte garde le tri, comme avant.</li><li>Rien ne change à l'écran : mêmes commandes de dessin que la carte (vérifié hors jeu sur près de 60 000 commandes, <code>tools/banc-tri/</code>). En cas d'échec, la carte reprend le tri toute seule.</li><li>Mesuré en jeu avec OBS (12/11) : <strong>1,26 ms par image</strong> pour ce tri, contre 1,5 à 8,4 ms auparavant.</li></ul>
+<h3>🔍 Tri du terrain par la carte graphique</h3>
+<ul><li><strong>Occlusion par la carte graphique coupée par défaut</strong> : elle coûtait plus en tri qu'elle n'épargnait au dessin (tri 0,85 ms au lieu de 2-4 ms, gain net 1-2,5 ms par image). Vous pouvez la rallumer dans les options avancées.</li><li><strong>Tri compact</strong> et <strong>tri en deux étages</strong> (les blocs de chunks d'abord, puis seulement les chunks visibles) : 🧪 à mesurer.</li></ul>
+<h3>🗺️ La grande carte s'ouvre tout de suite</h3>
+<ul><li>Au dézoom, la carte vérifiait sur le disque, pour chaque chunk inexistant, jusqu'à 4 fichiers : <strong>22 secondes</strong> pour une image. Les régions vides sont maintenant sautées d'un coup : <strong>moins d'une seconde</strong>.</li></ul>
+<hr>
+<hr>
+<h2>🐞 Corrections</h2>
+<h3>🌿 Plus de bord noir autour des herbes ni de traits noirs sur les pentes au loin</h3>
+<ul><li>Les textures « à trous » (herbes en croix, frange d'herbe sur le côté des blocs) étaient lues de loin dans leurs versions réduites, où les pixels vides comptent comme du noir : contour noir des herbes, traits noirs le long des marches, qui disparaissaient en zoomant. La couleur est maintenant corrigée dans le programme du terrain lointain.</li></ul>
+<h3>🌊 L'eau ne disparaît plus derrière vous en vol</h3>
+<ul><li>Dans l'anneau où le terrain lointain rejoint les vrais chunks, OmniGen laissait l'eau à Minecraft. En vol, avec une petite distance de rendu, Minecraft n'avait pas encore chargé ces chunks : des chunks sans eau en plein océan. OmniGen y dessine maintenant son eau.</li><li><strong>Plus de bande d'eau en double épaisseur</strong> au bord des vrais chunks : là où les deux eaux se recouvrent, une seule reste affichée.</li></ul>
+<h3>🌊 Plus de traînées verticales dans l'eau du terrain lointain</h3>
+<ul><li>La bascule « Parois profondes sous l'eau » couvrait l'eau de traînées claires. Elle est désormais <strong>coupée par défaut</strong> (préréglage sûr compris) ; mesuré en jeu le 05/11 : aucun coût visible à la couper.</li></ul>
+<h3>🧩 Compatibilité : ArPhEx 5.0.2 (🧪 à valider)</h3>
+<ul><li>ArPhEx recalculait une sphère de 4 050 faces deux fois par image, même quand elle n'est pas affichée. OmniGen la calcule une fois et la réutilise ; l'affichage ne change pas. Bascule « Correctif ArPhEx (sphère en cache) ».</li><li>Les correctifs de compatibilité ne s'appliquent qu'à la <strong>version exacte vérifiée</strong> d'un mod : si le mod change de version, le correctif se coupe tout seul et le signale dans le journal.</li></ul>
+<h3>🌊 Lacs, rivières et côtes à leur place au loin (🧪 à valider)</h3>
+<ul><li>Très loin, le terrain lointain regroupe plusieurs chunks en une grande case, qui prenait la surface <strong>la plus haute</strong> : un seul chunk de terre au-dessus de la mer suffisait à la remplir de terre. Les côtes avançaient d'une case, les lacs et les rivières disparaissaient, et l'eau manquante laissait voir des <strong>traînées</strong> sous la surface.</li><li>Une case <strong>majoritairement faite d'eau reste de l'eau</strong> (à égalité, la terre). Bascule « Eau majoritaire au loin » (options avancées), activée par défaut.</li></ul>
+<h3>🌍 Changer de monde sans relancer le jeu</h3>
+<ul><li><strong>Le terrain lointain de l'ancien monde restait affiché dans le nouveau</strong> quand on changeait de monde sans fermer Minecraft (ancienne côte, îles flottant au-dessus de la mer). Tout est maintenant vidé à l'entrée dans chaque monde.</li><li><strong>La carte montrait le relief de l'ancien monde</strong>, troué de rectangles noirs. Elle suit maintenant le monde en cours.</li></ul>
+<h3>🏔️ Horizon lointain lissé</h3>
+<ul><li><strong>Un immense plan pouvait traverser le ciel</strong> au loin (vert sans shaderpack, noir avec), parfois avec un quadrillage sombre sur la mer : une hauteur d'horizon collée au plafond du monde est maintenant revérifiée, et remplacée par celle de ses voisins si elle reste fausse. Les tuiles d'horizon enregistrées sont recalculées.</li><li>Par prudence, « Horizon lointain lissé » est <strong>coupé une fois à l'installation et à la mise à jour</strong>. Rallumable dans les options avancées.</li></ul>
+<h3>🧊 Mode LOD forcé : les 8 chunks autour de vous sont toujours le vrai monde</h3>
+<ul><li>Le terrain lointain se retirait du chunk où vous êtes, de ses 4 voisins (en forme de +) et du seul coin que vous regardiez : les 3 autres coins gardaient une double couche (visible sur l'eau ou la glace). Désormais les <strong>8 chunks autour de vous</strong> (le + et les 4 coins) sont toujours dessinés par Minecraft.</li></ul>
+<h3>🏛️ Arches géantes et méga-structures au loin</h3>
+<ul><li>Sous une arche naturelle très large ou sous le toit d'une grande structure (pagode, temple…), l'air ne voit plus le ciel : le terrain lointain le prenait pour une grotte. Il le remplissait de <strong>grands murs noirs</strong> et retirait des blocs de la structure. Désormais, seul ce qui est nettement <strong>sous le sol alentour</strong> est traité comme une grotte : les dessous d'arches et les structures posées au sol s'affichent en entier.</li></ul>
+<h3>🎥 Distant Horizons vraiment endormi (gels et mémoire vidéo) (🧪 à valider)</h3>
+<ul><li>Quand OmniGen est le terrain lointain choisi et que <strong>Distant Horizons</strong> est aussi installé, OmniGen coupait son rendu et sa génération lointaine — mais DH continuait en arrière-plan : il construisait ses LOD et gardait <strong>5 à 6 Go de mémoire vidéo</strong> (mesuré sur une RTX 5070 de 12 Go ; 0,3 Go sans DH). Résultat : carte pleine, gels, surtout en enregistrant avec OBS.</li><li>DH est maintenant <strong>vraiment mis en sommeil</strong> : son monde passe en lecture seule (plus de construction de LOD ni d'écriture, ses données sont conservées) et son moteur de rendu est arrêté dans chaque dimension, ce qui rend sa mémoire vidéo. Choisir DH comme terrain lointain le réveille.</li><li>Si votre version de DH ne le permet pas, OmniGen le signale et conseille de le désactiver.</li></ul>
+<hr>
+<h3>🧱 Les bons blocs au loin, même après un changement de mods</h3>
+<ul><li>Dans un gros pack, l'ordre du registre des blocs change à chaque lancement du jeu : les caches du terrain lointain stockaient des numéros, donc un ancien cache affichait d'autres blocs (« blocs noirs »). Les numéros sont maintenant <strong>stables</strong> (fichier <code>blocks.palette</code> dans le dossier du cache). Les anciens caches se lisent encore ; ils ne se corrigent qu'une fois recapturés.</li></ul>
+<h3>🧩 Compatibilité : Tectonic</h3>
+<ul><li>La prédiction du terrain côté client refonctionne avec Tectonic (environ 100 chunks prédits par seconde).</li></ul>
+<h3>🎨 Terrain prédit : même couleur que le vrai</h3>
+<ul><li>Le voile sur le terrain prédit est coupé par défaut ; la hachure reste sur la carte et la minimap.</li></ul>
+<hr>
+<h2>💬 Vos tickets</h2>
+<blockquote><p>Les tickets ne permettent pas de vous répondre directement : pour discuter, aider ou suivre un ticket, rejoignez le <strong>Discord d'OmniGen : https://discord.gg/9GnnmJVwaU</strong> (le lien est aussi en haut de la page des tickets).</p></blockquote>
+<h3>📨 Page des tickets mise à jour</h3>
+<ul><li><strong>Vous pouvez maintenant joindre des fichiers à un ticket</strong> : jusqu'à 3 fichiers, 8 Mo au total. Par exemple <strong>votre traduction</strong> du mod (nouveau type de ticket « 🌍 Traduction »), un journal (<code>latest.log</code>), un rapport de crash ou une capture d'écran. Ils arrivent directement dans le ticket.</li><li>Fichiers acceptés : texte (<code>.txt</code>, <code>.md</code>, <code>.log</code>, <code>.csv</code>), traductions et réglages (<code>.json</code>, <code>.lang</code>, <code>.properties</code>, <code>.toml</code>, <code>.cfg</code>, <code>.yml</code>), archives (<code>.zip</code>, <code>.gz</code>) et images (<code>.png</code>, <code>.jpg</code>, <code>.gif</code>, <code>.webp</code>). Les programmes (<code>.exe</code>, etc.) sont refusés.</li><li>Chaque ticket a maintenant <strong>son propre fil sur notre Discord</strong>, rangé par type (bug, crash, performance, incompatibilité, suggestion, traduction) : rejoignez le serveur pour suivre le vôtre et nous répondre.</li><li>Pour éviter le spam, un ticket par personne toutes les 24 h. Pour ajouter quelque chose, passez par le Discord.</li><li><strong>Traduire OmniGen dans votre langue</strong> : choisissez le type « 🌍 Traduction », la page vous donne le fichier à traduire et explique comment faire. Le mod charge maintenant <strong>n'importe quelle langue</strong> (<code>ru.json</code>, <code>de.json</code>…) : pour essayer votre traduction en jeu avant de l'envoyer, posez-la dans <code>config/omnigen-i18n/</code> (le texte non traduit reste en anglais).</li><li>🇬🇧 <em>The ticket page now accepts attachments (3 files, 8 MB total): translations, logs, crash reports, screenshots. Each ticket gets its own thread on our Discord. One ticket per person every 24 h. Want to translate OmniGen? Pick the "Translation" type: the page gives you the file and explains how. Test it in game from <code>config/omnigen-i18n/</code>.</em></li></ul>
+<blockquote><p>La réponse à <strong>KorinMC</strong> (distribution toujours active, seuil de la soupape) est tout en haut de ce fichier.</p></blockquote>
+<hr>
+<hr>
+<h2>⚠️ Limites connues</h2>
+<ul><li>Les effets visuels se coupent sous un shaderpack, et la tête dans la lave.</li><li>Dans le Nether et l'End, seul le halo des lumières est actif.</li><li>Les reflets du décor dans l'eau ne montrent que ce qui est à l'écran ; ils s'effacent vers les bords.</li><li>La forme précise des ombres (tronc et feuillage) vaut pour les vrais chunks autour de vous ; plus loin, un arbre projette une ombre pleine.</li><li>Un très léger clignotement des ombres peut apparaître en tournant la tête.</li><li>Le GPS trace une ligne droite : il ne contourne ni la mer ni les falaises.</li><li>« Tri gardé à l'arrêt » reste coupé : un trou de terrain a été vu avec, à l'arrêt, en hauteur.</li></ul>
+<hr>
+<h2>🔬 Diagnostic</h2>
+<ul><li><strong>Journal d'OmniGen</strong> : <code>logs/omnigen/omnigen-journal.log</code> et <code>omnigen-journal-precedent.log</code>. C'est le fichier à joindre à un ticket.</li><li><code>[OmniGen/Ombres]</code> et <code>[OmniGen/Ambiance]</code> toutes les 30 s : état et coût des effets visuels.</li><li><code>[OmniGen/Pixels]</code> toutes les 30 s : la taille à l'écran des cellules du terrain lointain.</li><li><code>[OmniGen/VRAM]</code> toutes les 30 s : mémoire vidéo libre, réserve ouverte, données chassées de la carte.</li><li><code>[OmniGen/GPU]</code> : pire temps de chaque part du travail de la carte, en plus de la moyenne.</li><li>Deux essais dans les options avancées, coupés par défaut : « Détail maximal forcé (essai) » et « Fond lointain en pixels (essai) ».</li></ul>
+<hr></div>
+<div class="t-en" lang="en"><p><strong>OmniGen 0.3.40 — built-in visuals, no shaderpack needed.</strong></p>
+<ul><li><strong>Sun shadows</strong> on real chunks and distant terrain (pixelated or smooth edge), softened under clouds.</li><li><strong>Time-of-day ambience</strong>: warm sunrise and sunset light, coloured distance haze, sun halo and sun rays.</li><li><strong>Water</strong>: reflects the sky, sun, moon, stars and scenery, with small waves; underwater tint and caustics.</li><li><strong>Sky</strong>: soft volumetric-looking clouds with ground shadows, starry night sky with constellations and shooting stars.</li><li><strong>Rain</strong>: open ground gets wet progressively, with puddles and ripples.</li><li><strong>Light glow</strong> around torches, lanterns and lava, including the Nether and the End.</li><li>A <strong>"Visual effects" screen</strong> with switches, sliders and four ready-made styles.</li><li>OmniGen <strong>no longer ships a shaderpack</strong>. Sodium and Iris stay compatible; under a shaderpack, OmniGen's effects switch off and distant terrain stays displayed.</li><li><strong>Map</strong>: GPS guidance to a waypoint or any point; players shown on the map <strong>only with their consent</strong>, enforced by the server.</li><li><strong>Borderless fullscreen</strong> with F11: the window no longer minimises when you switch applications.</li><li><strong>Silent console</strong> by default; full log kept in <code>logs/omnigen/omnigen-journal.log</code>.</li><li><strong>Performance</strong>: 117 FPS average with OBS open, 235 to 312 FPS without (test machine, OmniGen alone, all effects on).</li><li><strong>Fixes</strong>: black edges around distant grass, water vanishing behind you while flying, double-thickness water band, and the fixes carried over from the unreleased 0.3.39.1.</li></ul></div>
+</main>
+<footer><div class="wrap"><span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel</span><span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel</span> · <a href="../"><span class="t-fr">Toutes les versions</span><span class="t-en">All versions</span></a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}</script>
+</body>
+</html>
