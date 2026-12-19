@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr" data-tfr="OmniGen 0.3.40.1 — changelog" data-ten="OmniGen 0.3.40.1 — changelog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGen 0.3.40.1 — changelog</title>
+<meta name="description" content="OmniGen 0.3.40.1 changelog.">
+<meta property="og:title" content="OmniGen 0.3.40.1">
+<meta property="og:image" content="https://cdn.modrinth.com/data/cached_images/5d26609138b7011f969c9210459a3a9da93bdf10.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+
+.doc{padding:28px 20px 40px}
+.doc h2{margin-top:40px;color:var(--acc)}.doc h3{font-size:24px;margin:30px 0 10px}.doc h4{font-size:19px;margin:22px 0 8px}
+.doc p,.doc li{max-width:860px}.doc ul{padding:0;list-style:none}
+.doc li{position:relative;padding-left:22px;margin-bottom:9px}.doc li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.doc li.sub{margin-left:26px}.doc li.sub::before{background:var(--mut);width:7px;height:7px}
+.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:10px 0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:3px solid var(--acc);background:var(--bg2)}
+.doc table{border-collapse:collapse;margin:12px 0;font-size:15px}.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.doc th{background:var(--bg2)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="../#versions"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div class="photo" style="background-image:url('https://cdn.modrinth.com/data/cached_images/5d26609138b7011f969c9210459a3a9da93bdf10.png')" role="img" aria-label="OmniGen 0.3.40.1"></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.40.1 · <span class="t-fr">15 novembre 2026</span><span class="t-en">November 15, 2026</span></p>
+<h1><span class="t-fr">Stabilité et OmniGen Lumière</span><span class="t-en">Stability and OmniGen Lumière</span></h1>
+<p class="btns"><a class="btn main" href="https://github.com/Aureliengame360/OmniGen-releases/releases/download/v0.3.40.1/omnigen-0.3.40.1.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="https://modrinth.com/mod/omniworld/version/0.3.40.1">Modrinth</a><a class="btn" href="https://www.youtube.com/watch?v=-gkENhEDiik"><span class="t-fr">Voir la vidéo</span><span class="t-en">Watch the video</span></a></p>
+</div></header>
+<main class="wrap doc">
+<div class="t-fr" lang="fr"><p><img src="https://cdn.modrinth.com/data/cached_images/5d26609138b7011f969c9210459a3a9da93bdf10.png" alt="OmniGen Lumière 1/7" loading="lazy"> <img src="https://cdn.modrinth.com/data/cached_images/d9302abe59b10f4d55aa6d4d9b4c66e732fe89ad.png" alt="OmniGen Lumière 2/7" loading="lazy"> <img src="https://cdn.modrinth.com/data/cached_images/31de2a026c986690b12568b0d4042a9d19e596e6.png" alt="OmniGen Lumière 3/7" loading="lazy"></p>
+<blockquote><p>Mise à jour de la 0.3.40 (14-15/11/2026). Deux grands axes : <strong>la stabilité avec les gros modpacks</strong> (fin des gels, mémoire, portails) et <strong>« OmniGen Lumière »</strong> — des effets visuels qui s'inspirent du shaderpack de votre choix, sans shaderpack.</p></blockquote>
+<hr>
+<h2>⚙️ Stabilité et performances</h2>
+<h3>🧊 Fin des gels et du chargement bloqué à 2 % avec les gros modpacks</h3>
+<ul><li>Au chargement d'un monde, OmniGen prépare une « recette » qui sert à prédire le terrain lointain. Avec beaucoup de mods de génération, elle était énorme et <strong>construite plusieurs fois en même temps</strong> (au démarrage du monde, à la connexion du joueur en bloquant le serveur, et à chaque chunk généré). Résultat : mémoire pleine, processeur à 90 % occupé à libérer de la mémoire, gels de plusieurs secondes, chargement bloqué à 2 % pendant des minutes, parfois « Java heap space ».</li><li>Désormais elle est construite <strong>une seule fois</strong>, en arrière-plan, à basse priorité. Rien ne l'attend : les chunks se génèrent normalement et la recette est envoyée au joueur dès qu'elle est prête.</li></ul>
+<h3>🪶 Une recette jusqu'à 100 fois plus légère</h3>
+<ul><li>Envoyée sous forme de <strong>dictionnaire</strong> : chaque morceau du générateur de terrain y est écrit <strong>une seule fois</strong> au lieu d'être recopié partout où il sert. Minecraft sans mods : 0,4 s et 50 Ko ; gros modpack : quelques centaines de millisecondes au lieu d'une minute et de plusieurs Go de mémoire.</li><li>Le serveur <strong>relit sa propre recette</strong> et vérifie que le terrain obtenu est <strong>identique</strong> à l'original avant de l'envoyer.</li><li>Compatibilité <strong>Tectonic</strong> et <strong>Lithostitched</strong> (et autres mods qui ont leurs propres registres de génération). Avant, avec ces mods, la recette pouvait dépasser les 8 Mo que le client accepte : <strong>elle n'arrivait jamais</strong> et la prédiction du terrain lointain restait bloquée (« recette non reçue »).</li><li><strong>Soupape de mémoire</strong> : si la mémoire de Java est presque pleine, la recette attend ; après deux échecs, OmniGen abandonne pour la partie au lieu de recommencer en boucle (le terrain lointain reste affiché).</li></ul>
+<h3>🌀 Portails : l'autre côté se génère en priorité</h3>
+<ul><li>L'arrivée d'un portail passait par la prégénération de fond (4 chunks à la fois, et <strong>rien quand le serveur était chargé</strong>) : jusqu'à plus de 10 minutes d'attente. Elle a maintenant sa <strong>propre voie prioritaire</strong>, jamais en pause.</li><li>En arrivant dans le Nether ou l'End, le terrain autour du joueur est généré en priorité.</li></ul>
+<h3>📜 Journaux plus légers, toujours envoyables</h3>
+<ul><li>Journal d'OmniGen limité à <strong>1 Mo</strong> par fichier ; les lignes de détail (4 par chunk, 80 % du fichier) seulement avec « Infos développeur ».</li><li>Plus de piles d'erreur complètes dans <code>latest.log</code> (avant : une par chunk en échec, des dizaines de Mo) : elles vont dans <code>logs/omnigen/omnigen-journal.log</code>, 10 par minute au plus.</li></ul>
+<h3>🔧 Divers</h3>
+<ul><li><strong>Mode anarchique</strong> hérité d'une ancienne version (avant juillet, il était activé par défaut et restait écrit dans le fichier de configuration) : remis à « non » automatiquement, une fois. Un choix fait avec <code>/cc mode</code> est respecté. Son avertissement ne s'affiche plus quand la distribution aux joueurs est coupée (il n'a alors aucun effet).</li></ul>
+<hr>
+<p><img src="https://cdn.modrinth.com/data/cached_images/7d56483944ec154889d3aacee813a82b27b6ed24.png" alt="OmniGen Lumière 4/7" loading="lazy"> <img src="https://cdn.modrinth.com/data/cached_images/6678a5353e28e66d3692783f05055854ca14e9b7.png" alt="OmniGen Lumière 5/7" loading="lazy"></p>
+<h2>🎨 OmniGen Lumière — les effets visuels</h2>
+<h3>✨ Accès et interrupteur général</h3>
+<ul><li><strong>Options → Graphismes de Minecraft</strong>, en haut de la liste : <strong>« 🎨 Inspiré d'un shaderpack… »</strong> (ouvre directement la recherche) et <strong>« Effets visuels OmniGen… »</strong>.</li><li><strong>Interrupteur « Effets visuels »</strong> dans l'écran principal des options d'OmniGen : un clic active ou coupe <strong>tous</strong> les effets d'un coup, comme le bouton des shaders d'Iris. Les réglages de chaque effet sont gardés.</li></ul>
+<h3>🔍 « Inspiré de… » : l'ambiance d'un shaderpack, sans shaderpack</h3>
+<ul><li>Tapez le nom d'un shaderpack : la liste de Modrinth apparaît <strong>en direct</strong> sous la barre (image, nom, auteur, téléchargements ; 3 à la fois, barre de défilement).</li><li>Cliquez : OmniGen regarde <strong>uniquement les captures d'écran publiques</strong> de sa page — jusqu'à <strong>12</strong> — et <strong>jamais le code du pack</strong>, puis règle ses propres effets pour s'en approcher. Une ambiance proche, pas une copie.</li><li>Ce qui est repris : lumière, contraste, saturation, chaleur des couleurs, brume, brouillard, halo, <strong>forme et halo du soleil</strong>, <strong>quantité, forme et opacité des nuages</strong> (doux, cubiques, ou en plaques translucides comme ceux de Minecraft), et <strong>la nuit</strong> d'après les captures de nuit (luminosité, teinte, étoiles, forme de la lune). Les captures de jour et de nuit sont analysées séparément.</li><li>Les captures WebP de Modrinth sont lues par un décodeur intégré (pur Java). Seul le texte tapé est envoyé à Modrinth.</li></ul>
+<h3>🖼️ Onglet « Image »</h3>
+<ul><li><strong>Luminosité, contraste, saturation, chaleur des couleurs</strong> — appliqués dans la passe d'effets existante, sans coût en plus.</li><li><strong>Brouillard</strong> épais et proche : le décor s'y noie, le ciel s'y fond à l'horizon (ambiances d'horreur).</li></ul>
+<h3>☁️ Ciel, soleil, nuages, nuit</h3>
+<ul><li><strong>Forme du soleil</strong> : Minecraft (carré), ronde, ronde et douce, petite et ronde. Un soleil carré sur les captures garde le soleil de Minecraft, sans halo.</li><li><strong>Forme des nuages</strong> : doux, ou <strong>cubiques en vrais blocs 3D</strong> (murs, dessous, hauteurs variables, arêtes adoucies « chamallow »), ombre au sol assortie ; <strong>opacité</strong> réglable. Les nuages doux ne montrent plus leurs couches. Quand la météo change, les nuages se forment et se dissipent peu à peu.</li><li><strong>La nuit</strong> : luminosité de la nuit, nuit bleutée, <strong>forme de la lune</strong> (avec ses phases).</li></ul>
+<h3>💡 Lumières</h3>
+<ul><li><strong>Lumière dans la main</strong> : tenir une torche ou n'importe quel bloc lumineux (mods compris) éclaire autour de soi, plus fort dans un faisceau là où l'on regarde. Couleur selon l'objet (torche des âmes bleue, redstone rouge…).</li><li><strong>Lumière des blocs posés</strong> : torches, lanternes, glowstone et blocs lumineux de mods éclairent <strong>plus fort et plus chaud</strong>, même sans rien en main — sans aucun calcul en plus (table de lumière de Minecraft).</li><li>Halo des lumières, aussi sous l'eau.</li></ul>
+<h3>🌊 Sous l'eau, refait</h3>
+<ul><li>Un vrai <strong>voile d'eau</strong> turquoise qui s'épaissit avec la distance ; les zones éclairées le percent.</li><li>Des <strong>rayons de soleil</strong> qui descendent de la surface en faisceaux mouvants (de jour).</li><li>Reflets ondulants sur le fond et les parois.</li><li><strong>Miroir</strong> (onglet Eau) : vue d'en dessous, au-delà de l'angle limite, la surface renvoie la couleur de l'eau profonde — l'effet « enfermé dans l'eau ».</li></ul>
+<h3>🌑 Ombres</h3>
+<ul><li><strong>Fin du léger clignotement au loin</strong> : le bord d'une ombre n'est plus jamais plus fin qu'un pixel de l'écran, et l'effet pixelisé s'efface là où il devient plus petit qu'un pixel.</li></ul>
+<hr>
+<p><img src="https://cdn.modrinth.com/data/cached_images/6adf12a9a8fa77077846c4d8442d9d62f793a439.png" alt="OmniGen Lumière 6/7" loading="lazy"> <img src="https://cdn.modrinth.com/data/cached_images/2a0abca753320fac2f355af3a1c987b4e3544a34.png" alt="OmniGen Lumière 7/7" loading="lazy"></p>
+<h2>🖥️ Fenêtre</h2>
+<ul><li><strong>Options → Graphismes → « Affichage » : Fenêtré / Plein écran / Sans bordure</strong>, à la place de la case « Plein écran » de Minecraft. F11 passe du mode fenêtré au mode choisi.</li><li>En <strong>Sans bordure</strong>, la fenêtre <strong>ne se réduit plus</strong> quand on passe à une autre application (le pilote graphique la prenait pour un plein écran exclusif).</li><li>On change de mode sans quitter le plein écran ; la fenêtre retrouve sa taille d'avant en sortant.</li></ul>
+<hr></div>
+<div class="t-en" lang="en"><ul><li><strong>No more freezes / world loading stuck at 2 % with large modpacks</strong>: the distant-terrain prediction recipe was built several times at once; it is now built once, in the background.</li><li><strong>Recipe up to 100× lighter</strong>: sent as a dictionary (each density function once); the server re-reads it and checks the terrain is identical before sending. Tectonic and Lithostitched supported — with them, the old recipe could exceed the 8 MB the client accepts and never arrived. Memory valve instead of retry loops.</li><li><strong>Portals</strong>: the destination is generated on a dedicated priority lane (waits used to exceed 10 minutes); arrival area in the Nether and the End generated first.</li><li><strong>Lighter logs</strong>: OmniGen journal capped at 1 MB per file; no more stack traces flooding <code>latest.log</code>.</li><li><strong>OmniGen Lumière (visual effects)</strong>: master on/off switch; shortcuts in Minecraft's Video Settings; <strong>« Inspired by… »</strong>: live Modrinth shaderpack search — OmniGen analyses only the public screenshots (never the pack's code) and tunes its own effects (light, colours, fog, sun shape and halo, clouds shape and opacity, night, moon). New: Image tab (brightness, contrast, saturation, warmth, fog), cubic 3D clouds, sun and moon shapes, night settings, light in hand, stronger placed-block light, reworked underwater view (fog, light shafts, mirror), no more distant shadow flicker.</li><li><strong>Window</strong>: Options → Video Settings → « Display »: Windowed / Fullscreen / Borderless; borderless no longer minimises when switching applications.</li></ul></div>
+</main>
+<footer><div class="wrap"><span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel</span><span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel</span> · <a href="../"><span class="t-fr">Toutes les versions</span><span class="t-en">All versions</span></a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}</script>
+</body>
+</html>
