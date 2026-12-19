@@ -19,7 +19,6 @@
 
 - **[Modrinth (recommandé / recommended)](https://modrinth.com/mod/omniworld)**
 - [Dernière version / Latest release (.jar)](https://github.com/Aureliengame360/OmniGen-releases/releases/latest) · [Toutes les versions / All versions](https://aureliengame360.github.io/OmniGen-releases/versions/)
-- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/omnigen)
 
 ## 📜 Changelogs
 
