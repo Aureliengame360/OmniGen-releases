@@ -49,6 +49,24 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
 .stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
 .stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
 .stat span{color:var(--mut);font-size:15px}
+.graphes{padding:44px 0 8px}
+.leg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:15px;margin:0 0 18px}
+.leg .li{white-space:nowrap;margin-right:12px}.leg .k{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.k.av,.row.av .bar{background:#6b6358}.k.ap,.row.ap .bar{background:#78ad45}
+.row .bar.plage{opacity:.45}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.g{margin:0;padding:18px;background:var(--bg2);border:1px solid var(--line);border-radius:8px}
+.g figcaption{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:12px}
+.g figcaption b{font-size:16px}
+.gain{font-family:"Pixelify Sans",system-ui,sans-serif;font-size:24px;color:var(--acc);white-space:nowrap}
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.row .nm{color:var(--mut)}
+.track{position:relative;height:18px}
+.track .bar{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.row:hover .bar{filter:brightness(1.2)}
+.row .v{font-variant-numeric:tabular-nums;color:var(--ink);min-width:72px;text-align:right}
+.note{margin:10px 0 0;color:var(--mut);font-size:13px}
+.src{color:var(--mut);font-size:14px;max-width:820px;margin:16px 0 0}
 .toc{position:relative;border-bottom:1px solid var(--line)}
 .toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
 .toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
@@ -108,6 +126,41 @@ footer a{color:var(--mut)}
 <div class="stat"><b>−1 Go</b><span>de mémoire Java environ sur un grand monde (serveur et joueur)</span></div>
 <div class="stat"><b>0,02 ms</b><span>par image pour l'horizon lissé, jusqu'à 16 km</span></div>
 </div></div></section>
+<section class="graphes" id="graphes-fr"><div class="wrap">
+<h2>Avant / après, en chiffres mesurés</h2>
+<p class="leg"><span class="li"><span class="k av"></span>Avant (sans la correction)</span> <span class="li"><span class="k ap"></span>Après, dans la 0.3.40.3</span></p>
+<div class="gg">
+<figure class="g"><figcaption><b>FPS moyens</b><span class="gain">×2,3</span></figcaption>
+<div class="row av" title="Avant : 126 FPS"><span class="nm">Avant</span><span class="track"><span class="bar" style="width:44.1%"></span></span><span class="v">126 FPS</span></div>
+<div class="row ap" title="0.3.40.3 : 286 FPS"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:100.0%"></span></span><span class="v">286 FPS</span></div>
+<p class="note">RTX 5070, 2K, même endroit, avec et sans le terrain lointain allégé · plus haut = mieux</p></figure>
+<figure class="g"><figcaption><b>Temps du terrain lointain par image</b><span class="gain">−68 %</span></figcaption>
+<div class="row av" title="Avant : 6,6–7 ms"><span class="nm">Avant</span><span class="track"><span class="bar" style="width:94.3%"></span><span class="bar plage" style="left:94.3%;width:5.7%"></span></span><span class="v">6,6–7 ms</span></div>
+<div class="row ap" title="0.3.40.3 : 2,2 ms"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:31.4%"></span></span><span class="v">2,2 ms</span></div>
+<p class="note">Même mesure, sur la carte graphique · plus bas = mieux</p></figure>
+<figure class="g"><figcaption><b>Triangles du terrain lointain par image</b><span class="gain">−56 %</span></figcaption>
+<div class="row av" title="Avant : 12,1 M"><span class="nm">Avant</span><span class="track"><span class="bar" style="width:100.0%"></span></span><span class="v">12,1 M</span></div>
+<div class="row ap" title="0.3.40.3 : 5,3 M"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:43.8%"></span></span><span class="v">5,3 M</span></div>
+<p class="note">Même mesure, en millions · plus bas = mieux</p></figure>
+<figure class="g"><figcaption><b>Mémoire vidéo du terrain</b><span class="gain">−37 %</span></figcaption>
+<div class="row av" title="Avant : 1,64 Go"><span class="nm">Avant</span><span class="track"><span class="bar" style="width:100.0%"></span></span><span class="v">1,64 Go</span></div>
+<div class="row ap" title="0.3.40.3 : 1,03 Go"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:62.8%"></span></span><span class="v">1,03 Go</span></div>
+<p class="note">RTX 5070, même endroit, même image · plus bas = mieux</p></figure>
+<figure class="g"><figcaption><b>Serveur : calcul par tick quand un joueur arrive</b><span class="gain">−71 %</span></figcaption>
+<div class="row av" title="Avant : 31,6 ms"><span class="nm">Avant</span><span class="track"><span class="bar" style="width:100.0%"></span></span><span class="v">31,6 ms</span></div>
+<div class="row ap" title="0.3.40.3 : 9,2 ms"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:29.1%"></span></span><span class="v">9,2 ms</span></div>
+<p class="note">Les 30 secondes autour de l'arrivée · plus bas = mieux</p></figure>
+<figure class="g"><figcaption><b>Serveur : pics par minute en jouant</b><span class="gain">−71 %</span></figcaption>
+<div class="row av" title="Avant : 4–13"><span class="nm">Avant</span><span class="track"><span class="bar" style="width:30.8%"></span><span class="bar plage" style="left:30.8%;width:69.2%"></span></span><span class="v">4–13</span></div>
+<div class="row ap" title="0.3.40.3 : 1–4"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:7.7%"></span><span class="bar plage" style="left:7.7%;width:23.1%"></span></span><span class="v">1–4</span></div>
+<p class="note">Monde neuf, 7 minutes de course, serveur de test · plus bas = mieux</p></figure>
+<figure class="g"><figcaption><b>Déchets en mémoire pour générer 576 chunks</b><span class="gain">−30 %</span></figcaption>
+<div class="row av" title="Avant : 10,7 Go"><span class="nm">Avant</span><span class="track"><span class="bar" style="width:100.0%"></span></span><span class="v">10,7 Go</span></div>
+<div class="row ap" title="0.3.40.3 : 7,5 Go"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:70.1%"></span></span><span class="v">7,5 Go</span></div>
+<p class="note">Moins de déchets = moins d'arrêts de Java, même terrain · plus bas = mieux</p></figure>
+</div>
+<p class="src">Tous ces chiffres ont été mesurés en jeu ou sur le serveur de test pendant le développement ; ils varient selon le PC. Une plage (4–13) veut dire que la mesure a varié entre ces valeurs.</p>
+</div></section>
 <nav class="toc scroll" aria-label="Sommaire"><div class="wrap">
 <a href="#s0-fr">Terrain lointain</a>
 <a href="#s1-fr">Eau</a>
@@ -181,6 +234,41 @@ footer a{color:var(--mut)}
 <div class="stat"><b>~1 GB less</b><span>Java memory on a large world (server and player combined)</span></div>
 <div class="stat"><b>0.02 ms</b><span>per frame for the smooth horizon, out to 16 km</span></div>
 </div></div></section>
+<section class="graphes" id="graphes-en"><div class="wrap">
+<h2>Before / after, measured</h2>
+<p class="leg"><span class="li"><span class="k av"></span>Before (without the fix)</span> <span class="li"><span class="k ap"></span>After, in 0.3.40.3</span></p>
+<div class="gg">
+<figure class="g"><figcaption><b>Average FPS</b><span class="gain">×2.3</span></figcaption>
+<div class="row av" title="Before : 126 FPS"><span class="nm">Before</span><span class="track"><span class="bar" style="width:44.1%"></span></span><span class="v">126 FPS</span></div>
+<div class="row ap" title="0.3.40.3 : 286 FPS"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:100.0%"></span></span><span class="v">286 FPS</span></div>
+<p class="note">RTX 5070, 1440p, same spot, with and without the lighter distant terrain · higher is better</p></figure>
+<figure class="g"><figcaption><b>Distant terrain time per frame</b><span class="gain">−68 %</span></figcaption>
+<div class="row av" title="Before : 6.6–7 ms"><span class="nm">Before</span><span class="track"><span class="bar" style="width:94.3%"></span><span class="bar plage" style="left:94.3%;width:5.7%"></span></span><span class="v">6.6–7 ms</span></div>
+<div class="row ap" title="0.3.40.3 : 2.2 ms"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:31.4%"></span></span><span class="v">2.2 ms</span></div>
+<p class="note">Same test, on the graphics card · lower is better</p></figure>
+<figure class="g"><figcaption><b>Distant terrain triangles per frame</b><span class="gain">−56 %</span></figcaption>
+<div class="row av" title="Before : 12.1 M"><span class="nm">Before</span><span class="track"><span class="bar" style="width:100.0%"></span></span><span class="v">12.1 M</span></div>
+<div class="row ap" title="0.3.40.3 : 5.3 M"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:43.8%"></span></span><span class="v">5.3 M</span></div>
+<p class="note">Same test, in millions · lower is better</p></figure>
+<figure class="g"><figcaption><b>Terrain video memory</b><span class="gain">−37 %</span></figcaption>
+<div class="row av" title="Before : 1.64 GB"><span class="nm">Before</span><span class="track"><span class="bar" style="width:100.0%"></span></span><span class="v">1.64 GB</span></div>
+<div class="row ap" title="0.3.40.3 : 1.03 GB"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:62.8%"></span></span><span class="v">1.03 GB</span></div>
+<p class="note">RTX 5070, same spot, same picture · lower is better</p></figure>
+<figure class="g"><figcaption><b>Server: work per tick when a player joins</b><span class="gain">−71 %</span></figcaption>
+<div class="row av" title="Before : 31.6 ms"><span class="nm">Before</span><span class="track"><span class="bar" style="width:100.0%"></span></span><span class="v">31.6 ms</span></div>
+<div class="row ap" title="0.3.40.3 : 9.2 ms"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:29.1%"></span></span><span class="v">9.2 ms</span></div>
+<p class="note">The 30 seconds around the join · lower is better</p></figure>
+<figure class="g"><figcaption><b>Server: lag spikes per minute while playing</b><span class="gain">−71 %</span></figcaption>
+<div class="row av" title="Before : 4–13"><span class="nm">Before</span><span class="track"><span class="bar" style="width:30.8%"></span><span class="bar plage" style="left:30.8%;width:69.2%"></span></span><span class="v">4–13</span></div>
+<div class="row ap" title="0.3.40.3 : 1–4"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:7.7%"></span><span class="bar plage" style="left:7.7%;width:23.1%"></span></span><span class="v">1–4</span></div>
+<p class="note">Fresh world, 7-minute run, test server · lower is better</p></figure>
+<figure class="g"><figcaption><b>Memory garbage to generate 576 chunks</b><span class="gain">−30 %</span></figcaption>
+<div class="row av" title="Before : 10.7 GB"><span class="nm">Before</span><span class="track"><span class="bar" style="width:100.0%"></span></span><span class="v">10.7 GB</span></div>
+<div class="row ap" title="0.3.40.3 : 7.5 GB"><span class="nm">0.3.40.3</span><span class="track"><span class="bar" style="width:70.1%"></span></span><span class="v">7.5 GB</span></div>
+<p class="note">Less garbage = fewer Java pauses, same terrain · lower is better</p></figure>
+</div>
+<p class="src">All numbers were measured in game or on the test server during development; they vary from PC to PC. A range (4–13) means the measurement varied between those values.</p>
+</div></section>
 <nav class="toc scroll" aria-label="Sommaire"><div class="wrap">
 <a href="#s0-en">Distant terrain</a>
 <a href="#s1-en">Water</a>
