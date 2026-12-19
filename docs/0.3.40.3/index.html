@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr" data-tfr="OmniGen 0.3.40.3 — changelog" data-ten="OmniGen 0.3.40.3 — changelog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGen 0.3.40.3 — changelog</title>
+<!-- Page web du changelog d'OmniGen 0.3.40.3, mod Minecraft de terrain lointain : chiffres mesurés, nouveautés et corrections, en français et en anglais, avec liens de téléchargement, vidéo et tickets. Style sombre façon Minecraft, police pixel. -->
+<meta name="description" content="OmniGen&#x27;s biggest update since 0.3.40. Dozens of fixes for distant terrain, water, caves, lighting and the map, a calmer server while you play, and much less memory used. Every fix was measured before and after, at 1440p, across 23 test worlds.">
+<meta property="og:title" content="OmniGen 0.3.40.3">
+<meta property="og:description" content="La plus grosse mise à jour d&#x27;OmniGen depuis la 0.3.40. Des dizaines de corrections sur le terrain lointain, l&#x27;eau, les grottes, la lumière et la carte, un serveur plus calme quand on joue, et beaucoup moins de mémoire utilisée. Chaque correction a été mesurée avant et après, en 2K, sur 23 mondes de test.">
+<meta property="og:image" content="https://aureliengame360.github.io/OmniGen-releases/0.3.40.3/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="https://modrinth.com/mod/omniworld"><span class="t-fr">Télécharger</span><span class="t-en">Download</span></a>
+<a href="https://www.youtube.com/watch?v=kxbzIW7iA_k"><span class="t-fr">Vidéo</span><span class="t-en">Video</span></a>
+<a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a>
+<a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div class="photo" style="background-image:url('hero.webp')" role="img" aria-label="Paysage Minecraft lointain rendu par OmniGen"></div>
+<div class="t-fr" lang="fr">
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.40.3 · 13 décembre 2026</p>
+<h1>Le terrain lointain, en vrai</h1>
+<p class="intro">La plus grosse mise à jour d'OmniGen depuis la 0.3.40. Des dizaines de corrections sur le terrain lointain, l'eau, les grottes, la lumière et la carte, un serveur plus calme quand on joue, et beaucoup moins de mémoire utilisée. Chaque correction a été mesurée avant et après, en 2K, sur <strong>23 mondes de test</strong>.</p>
+<p class="btns">
+<a class="btn main" href="https://modrinth.com/mod/omniworld">Télécharger sur Modrinth</a>
+<a class="btn" href="https://www.youtube.com/watch?v=kxbzIW7iA_k">Voir la vidéo</a>
+</p></div></header>
+<section class="stats" aria-label="En chiffres"><div class="wrap"><h2>En chiffres</h2><div class="grid">
+<div class="stat"><b>320-340 FPS</b><span>de moyenne en 2K (2560×1440), médiane 380-400, OmniGen seul, sur le PC de test (RTX 5070)</span></div>
+<div class="stat"><b>23 mondes</b><span>de test : Minecraft de base, Tectonic, Terralith, Tectonic Mountains, WWOO</span></div>
+<div class="stat"><b>4-15 → 1-4</b><span>pics du serveur par minute quand un joueur explore</span></div>
+<div class="stat"><b>31,6 → 9,2 ms</b><span>de calcul par tick autour de l'arrivée d'un joueur sur un serveur</span></div>
+<div class="stat"><b>+73 %</b><span>de chunks générés par région en 3 minutes (3 126 → 5 412)</span></div>
+<div class="stat"><b>−1 Go</b><span>de mémoire Java environ sur un grand monde (serveur et joueur)</span></div>
+<div class="stat"><b>0,02 ms</b><span>par image pour l'horizon lissé, jusqu'à 16 km</span></div>
+</div></div></section>
+<nav class="toc scroll" aria-label="Sommaire"><div class="wrap">
+<a href="#s0-fr">Terrain lointain</a>
+<a href="#s1-fr">Eau</a>
+<a href="#s2-fr">Grottes</a>
+<a href="#s3-fr">Lumière et effets visuels</a>
+<a href="#s4-fr">Carte, zoom et GPS</a>
+<a href="#s5-fr">Serveur</a>
+<a href="#s6-fr">Performances et mémoire</a>
+<a href="#s7-fr">Aussi dans cette version</a>
+<a href="#s8-fr">Corrigé suite à vos signalements</a>
+</div></nav>
+<section class="bref"><div class="wrap"><h2>En bref</h2><ul>
+<li><strong>Un terrain lointain beaucoup plus juste</strong> : plus de trous, plus de bandes vides, plus de gros cubes au loin, plus de falaises trop claires ni de pentes brun-rouge. Les forêts, les arbres, les tournesols et les bambous sont dessinés au loin.</li>
+<li><strong>Une seule eau</strong> : le même bleu de près comme de loin, plus de « faux jour » quand on a la tête sous l'eau.</li>
+<li><strong>Les grottes se voient au loin</strong> : les vraies parois des grottes de montagne, aussi sombres que de près.</li>
+<li><strong>Moins de rollbacks</strong> sur les serveurs, et une arrivée plus douce.</li>
+<li><strong>Carte plus nette et plus rapide</strong>, GPS qui contourne l'eau et les montagnes.</li>
+<li><strong>Vos tickets</strong> : les réglages de la soupape ne reviennent plus aux valeurs par défaut.</li>
+</ul></div></section>
+<section class="neuf"><div class="wrap"><h2>Nouveau : le terrain lointain en blocs dessiné par la carte graphique</h2>
+<p>Au-delà des chunks détaillés, le terrain lointain n'est plus fabriqué en millions de triangles : chaque pixel de l'écran trouve lui-même son bloc dans une carte des hauteurs gardée par la carte graphique. Résultat : des <strong>montagnes, des plaines et des déserts en vrais blocs jusqu'à l'horizon</strong>, pour environ 33 Mo de mémoire vidéo, et plus aucun maillage à construire pour le fond lointain.</p>
+<p>Là où une simple carte des hauteurs ne suffit pas, OmniGen garde l'ancien rendu : <strong>les forêts de grands arbres, les îles flottantes, les arches</strong>, les <strong>grottes au-dessus du niveau de la mer</strong>, et <strong>l'eau</strong> (pour garder sa transparence et ses reflets). Réglable dans le menu avancé (« Terrain en blocs par rayons »).</p>
+</div></section>
+<main class="wrap">
+<section class="liste" id="s0-fr"><h2>Terrain lointain</h2>
+<ul><li><strong>Plus de trous</strong> : quand on se retourne, quand on avance vite, quand une région s'affine, ou dans un monde neuf qui se génère lentement (WWOO, Tectonic). Plus de trous carrés bordés de murs, plus de trous de ciel au-delà de 3 km.</li><li><strong>Plus de « méga gros cubes » au loin en 2K</strong> : la mémoire du terrain fin n'est plus gardée pour des régions restées loin derrière vous. Sur les cartes graphiques de 12 Go et plus, cette mémoire passe de 1 000 à 1 600 Mo.</li><li><strong>Les pentes restent vertes</strong> : plus de taches brun-rouge qui grésillent sur les collines lointaines.</li><li><strong>Falaises et montagnes</strong> : plus claires au loin qu'au près, c'est fini. L'ombrage des faces suit maintenant la même règle que Minecraft, de loin comme de près.</li><li><strong>Forêts au loin</strong> : plus de prairies à la place des forêts. Le terrain jamais visité reçoit des arbres (chêne, épicéa, bouleau, jungle) avec tronc et couronne : plus de marche au raccord avec les vraies forêts.</li><li><strong>Tectonic, Terralith</strong> : plus d'immenses dalles de pierre et de neige à la place des forêts au loin.</li><li><strong>Toits des villages</strong> : les escaliers restent des escaliers au loin, au lieu de devenir des cubes.</li><li><strong>Tournesols et bambous</strong> dessinés au loin, au lieu d'apparaître au dernier moment.</li><li><strong>Plus de petites plantes blanches</strong> au loin.</li><li><strong>Arbres et eau qui disparaissaient près de vous</strong> (traînée sans eau ni feuilles en courant) : corrigé.</li><li><strong>Arbres noirs au loin</strong> dans certains biomes de mods : ils gardent une couleur de feuillage normale.</li><li><strong>Vu de très haut</strong>, le terrain lointain ne disparaît plus sous le joueur.</li></ul></section>
+<section class="liste" id="s1-fr"><h2>Eau</h2>
+<ul><li><strong>Un seul bleu</strong> : l'eau proche et l'eau lointaine ont la même couleur et les mêmes reflets, aussi sous la pluie. Plus de « grand rectangle » de mer, plus de ligne foncée au bord des lacs.</li><li><strong>Plus d'eau grise à l'horizon</strong> : l'eau a son propre brouillard, bleu, et se fond dans le lointain sans griser.</li><li><strong>Sous l'eau</strong> : plus de « faux jour » au milieu de la vue, plus de taches bleu vif au plafond, et la surface vue d'en dessous renvoie un vrai reflet du fond.</li></ul></section>
+<section class="liste" id="s2-fr"><h2>Grottes</h2>
+<ul><li><strong>Les grottes ouvertes se voient au loin</strong> : plus de « mur de colonnes rayées », les parois et le plafond sont dessinés.</li><li><strong>Grottes de montagne en entier</strong> : toutes les grottes au-dessus du niveau de la mer gardent leurs murs au loin.</li><li><strong>Aussi sombres que les vraies</strong> : une grotte lointaine n'est plus éclairée comme en plein jour.</li><li><strong><code>/omnigen recapture</code></strong> : met à jour une zone déjà vue en une seule fois, même les chunks pas chargés.</li></ul></section>
+<section class="liste" id="s3-fr"><h2>Lumière et effets visuels</h2>
+<ul><li><strong>Lumières posées</strong> : torches, lanternes et blocs lumineux autour de vous éclairent le décor, avec de vraies ombres (les murs et les plafonds arrêtent la lumière). La torche vacille, la lanterne éclaire par ses vitres.</li><li><strong>Ombres sans clignotement ni rayures</strong>, et les ombres des nuages ne traversent plus les toits.</li><li><strong>Nuages</strong> : ils ne reculent plus par à-coups, et coûtent 4 fois moins à la carte graphique.</li><li><strong>Ambiance et rayons du soleil</strong> plus légers (calculés en demi-résolution, bords nets gardés).</li><li><strong>Torche en main</strong> moins éblouissante.</li></ul></section>
+<section class="liste" id="s4-fr"><h2>Carte, zoom et GPS</h2>
+<ul><li><strong>Grande carte plus nette</strong> aux crans zoomés, dès le lancement du jeu, et un cran de zoom en plus (« 5 blocs »).</li><li><strong>Plus de chute à 5 ou 20 FPS</strong> en ouvrant la carte. Elle se dévoile du centre vers les bords, et le zoom ne fait plus la queue.</li><li><strong>Dézoomée, elle montre tout le monde déjà généré par le serveur</strong>, pas seulement autour de vous.</li><li><strong>Zoom (touche C, longue-vue)</strong> : plus d'amas de pixels au loin, le terrain visé s'affine avec le zoom.</li><li><strong>GPS : chemin facile</strong> : il contourne l'eau et les montagnes au lieu de tirer tout droit, et dit honnêtement ce qui vous attend (« montée 120 m · eau 40 m », « pentes raides »), mis à jour pendant le trajet.</li><li><strong>Bouton « Ma position »</strong> (ou touche P) : montrer ou cacher sa position aux autres joueurs en un clic.</li></ul></section>
+<section class="liste" id="s5-fr"><h2>Serveur</h2>
+<ul><li><strong>Moins de rollbacks</strong> : la génération de fond se met en retrait dès qu'un tick du serveur s'allonge, quand des joueurs sont connectés. Serveur vide : la prégénération garde son plein régime.</li><li><strong>Arrivée plus douce</strong> : moins de travail sur le fil principal quand un joueur se connecte.</li><li><strong>Téléportations</strong> : la zone d'arrivée d'un <code>/tp</code> lointain (ou d'un autre mod) se prépare en priorité.</li><li><strong>Le cerveau d'OmniGen arrive sur le serveur</strong> : il surveille TPS, à-coups et rollbacks probables, règle le travail de fond d'OmniGen en vérifiant que ça aide, et l'explique avec <code>/omnigen cerveau</code> (y compris quand le lag vient d'ailleurs : un mod, les entités, la redstone…).</li><li><strong>Génération sur plusieurs cœurs plus solide</strong> : une erreur rare avec les villages corrigée, et après une erreur, le multi-cœurs reprend au bout de 5 minutes au lieu d'attendre le redémarrage.</li><li><strong>Nouvelle console lisible</strong> pour le serveur dédié (journal, TPS, joueurs, mémoire), proposée au démarrage : <code>omnigen interface oui</code> ou <code>non</code>.</li><li><strong>Conseil Java</strong> : OmniGen repère quand les pics viennent du nettoyage de la mémoire de Java et donne le réglage qui les fait disparaître (ZGC : arrêt le plus long 117 → 1,7 ms à l'essai).</li></ul></section>
+<section class="liste" id="s6-fr"><h2>Performances et mémoire</h2>
+<ul><li><strong>Minecraft fabrique 29 % de déchets en moins</strong> en générant le monde (même terrain, vérifié bloc par bloc).</li><li><strong>Mémoire Java</strong> : environ 600 → 130 Mo et 380 → 65 Mo pour les listes du terrain lointain sur un grand monde, et ~220 Mo de moins côté joueur.</li><li><strong>Moins de gels</strong> : plus de gel de 28 s après une longue téléportation, plus de gel de 9 s de la sonde mémoire, moins d'images figées au démarrage et en se déplaçant.</li><li><strong>FPS plus stables</strong> : à l'arrêt, le terrain lointain ne se refait plus en boucle ; le terrain lointain reste sous un budget par image grâce à un régulateur.</li><li><strong>Petits PC à puce intégrée</strong> : plus de blocages d'une demi-seconde au début, plus de FPS en dents de scie.</li><li><strong>Plus de gel du serveur</strong> quand la mémoire de Java est presque pleine : le travail de fond se met en pause.</li><li><strong>Arrivée en jeu</strong> : la génération ne reste plus à l'arrêt 40 s pour rien en solo.</li><li><strong>Le bouton « Réglages sûrs »</strong> remet vraiment les réglages recommandés.</li></ul></section>
+<section class="liste" id="s7-fr"><h2>Aussi dans cette version</h2>
+<ul><li><strong>Objectifs de survie</strong> (coupés par défaut) : de « coupe du bois » au dragon, puis des objectifs sans fin, avec de l'expérience à gagner. Bouton dans les options d'OmniGen.</li><li><strong><code>/omnigenjournal</code></strong> : rassemble les 10 dernières minutes du journal, prêt à joindre à un ticket.</li><li><strong><code>/omnigenterrain &lt;ms&gt;</code></strong> : plafonne le temps de carte graphique du terrain lointain.</li><li><strong>Touche « libérer la souris »</strong> (F10) : rend le curseur sans mettre le jeu en pause.</li><li><strong><code>/omnigenaudela</code></strong> : la cinématique « Au-delà », sur la musique d'OmniGen.</li></ul></section>
+<section class="liste tickets" id="s8-fr"><h2>Corrigé suite à vos signalements</h2>
+<ul><li><strong>Réglages de la soupape remis à zéro</strong> (<code>pressureOpenMs</code> / <code>pressureCloseMs</code>) : vos valeurs sont gardées <strong>et</strong> appliquées, au redémarrage comme à l'arrêt du serveur, même si le fichier est modifié serveur allumé. La soupape regarde maintenant le vrai temps de calcul d'un tick, donc des seuils comme 40 / 35 ont enfin un sens. La virgule est acceptée (« 45,5 »).</li><li><strong>Config du serveur qui revenait aux valeurs par défaut</strong> : un réglage écrit à la main dans <code>config/omnigen-server.properties</code> n'est plus écrasé.</li><li><strong>Aide des joueurs (soupape)</strong> : le terrain qu'ils calculent est maintenant identique à celui du serveur (0 bloc différent mesuré, Tectonic et WWOO compris), avec une contre-vérification automatique. Toujours coupée par défaut.</li><li><strong>Rollbacks en explorant</strong>, même seul sur un serveur : voir « Serveur ».</li><li><strong>FPS en dents de scie et blocages</strong> sur puce graphique intégrée : voir « Performances ».</li><li><strong>The Lost Cities</strong> : les villes sont protégées dès le premier chunk avec la génération sur plusieurs cœurs.</li></ul></section>
+</main>
+<section class="teste"><div class="wrap"><h2>Comment cette version a été testée</h2>
+<p>En solo, en 2K (2560×1440), sur <strong>23 mondes créés pour l'occasion</strong> : Minecraft de base, puis Tectonic, Terralith, Tectonic Mountains et WWOO, pour voir le terrain lointain sur des reliefs très différents. Côté serveur, sur un serveur dédié de test avec de vrais joueurs OmniGen. Chaque correction a été mesurée dans le journal d'OmniGen, avant et après.</p>
+</div></section>
+<section class="aide"><div class="wrap">
+<h2>Un souci ?</h2>
+<p>Tapez <code>/omnigenjournal</code> et joignez le fichier à un ticket : c'est ce qui nous aide le plus.</p>
+<p class="btns">
+<a class="btn main" href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/">Faire un ticket</a>
+<a class="btn" href="https://discord.gg/9GnnmJVwaU">Discord</a>
+</p></div></section>
+</div>
+<div class="t-en" lang="en">
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.40.3 · December 13, 2026</p>
+<h1>Distant terrain, done right</h1>
+<p class="intro">OmniGen's biggest update since 0.3.40. Dozens of fixes for distant terrain, water, caves, lighting and the map, a calmer server while you play, and much less memory used. Every fix was measured before and after, at 1440p, across <strong>23 test worlds</strong>.</p>
+<p class="btns">
+<a class="btn main" href="https://modrinth.com/mod/omniworld">Download on Modrinth</a>
+<a class="btn" href="https://www.youtube.com/watch?v=kxbzIW7iA_k">Watch the video</a>
+</p></div></header>
+<section class="stats" aria-label="By the numbers"><div class="wrap"><h2>By the numbers</h2><div class="grid">
+<div class="stat"><b>320-340 FPS</b><span>average at 1440p (2560×1440), median 380-400, OmniGen only, on the test PC (RTX 5070)</span></div>
+<div class="stat"><b>23 worlds</b><span>tested: vanilla, Tectonic, Terralith, Tectonic Mountains, WWOO</span></div>
+<div class="stat"><b>4-15 → 1-4</b><span>server spikes per minute while a player explores</span></div>
+<div class="stat"><b>31.6 → 9.2 ms</b><span>of work per tick around a player joining a server</span></div>
+<div class="stat"><b>+73%</b><span>chunks generated by region in 3 minutes (3,126 → 5,412)</span></div>
+<div class="stat"><b>~1 GB less</b><span>Java memory on a large world (server and player combined)</span></div>
+<div class="stat"><b>0.02 ms</b><span>per frame for the smooth horizon, out to 16 km</span></div>
+</div></div></section>
+<nav class="toc scroll" aria-label="Sommaire"><div class="wrap">
+<a href="#s0-en">Distant terrain</a>
+<a href="#s1-en">Water</a>
+<a href="#s2-en">Caves</a>
+<a href="#s3-en">Lighting and visual effects</a>
+<a href="#s4-en">Map, zoom and GPS</a>
+<a href="#s5-en">Server</a>
+<a href="#s6-en">Performance and memory</a>
+<a href="#s7-en">Also in this version</a>
+<a href="#s8-en">Fixed from your reports</a>
+</div></nav>
+<section class="bref"><div class="wrap"><h2>In short</h2><ul>
+<li><strong>Far more accurate distant terrain</strong>: no more holes, empty strips or giant cubes in the distance, no more too-bright cliffs or red-brown slopes. Forests, trees, sunflowers and bamboo are drawn far away.</li>
+<li><strong>One water</strong>: the same blue near and far, no more "fake daylight" with your head underwater.</li>
+<li><strong>Caves are visible from afar</strong>: the real walls of mountain caves, as dark as up close.</li>
+<li><strong>Fewer rollbacks</strong> on servers, and a smoother arrival.</li>
+<li><strong>Sharper, faster map</strong>, and a GPS that goes around water and mountains.</li>
+<li><strong>Your tickets</strong>: the valve settings no longer reset to their defaults.</li>
+</ul></div></section>
+<section class="neuf"><div class="wrap"><h2>New: distant block terrain drawn by the graphics card</h2>
+<p>Beyond the detailed chunks, distant terrain is no longer built from millions of triangles: each pixel on screen finds its own block in a height map kept on the graphics card. The result: <strong>mountains, plains and deserts in real blocks all the way to the horizon</strong>, for about 33 MB of video memory, and no more mesh to build for the far background.</p>
+<p>Where a simple height map is not enough, OmniGen keeps the previous renderer: <strong>forests of tall trees, floating islands, arches</strong>, <strong>caves above sea level</strong>, and <strong>water</strong> (to keep its transparency and reflections). Adjustable in the advanced menu ("Block terrain by rays").</p>
+</div></section>
+<main class="wrap">
+<section class="liste" id="s0-en"><h2>Distant terrain</h2>
+<ul><li><strong>No more holes</strong>: when turning around, when moving fast, when a region refines, or in a new world that generates slowly (WWOO, Tectonic). No more square holes with walls around them, no more sky holes beyond 3 km.</li><li><strong>No more "giant cubes" in the distance at 1440p</strong>: fine-terrain memory is no longer held by regions left far behind you. On graphics cards with 12 GB or more, this memory goes from 1,000 to 1,600 MB.</li><li><strong>Slopes stay green</strong>: no more flickering red-brown patches on distant hills.</li><li><strong>Cliffs and mountains</strong>: no longer brighter far away than up close. Face shading now follows the same rule as Minecraft, near and far.</li><li><strong>Distant forests</strong>: no more meadows instead of forests. Never-visited terrain gets trees (oak, spruce, birch, jungle) with trunk and crown: no more step where it meets real forests.</li><li><strong>Tectonic, Terralith</strong>: no more huge slabs of stone and snow instead of distant forests.</li><li><strong>Village roofs</strong>: stairs stay stairs in the distance instead of turning into cubes.</li><li><strong>Sunflowers and bamboo</strong> drawn in the distance instead of popping in at the last moment.</li><li><strong>No more small white plants</strong> in the distance.</li><li><strong>Trees and water vanishing near you</strong> (a trail without water or leaves while running): fixed.</li><li><strong>Black trees in the distance</strong> in some modded biomes: they keep a normal foliage colour.</li><li><strong>Seen from very high up</strong>, distant terrain no longer disappears under the player.</li></ul></section>
+<section class="liste" id="s1-en"><h2>Water</h2>
+<ul><li><strong>One blue</strong>: near and distant water share the same colour and reflections, in the rain too. No more "big rectangle" of sea, no more dark line at the edge of lakes.</li><li><strong>No more grey water on the horizon</strong>: water has its own blue fog and fades into the distance without turning grey.</li><li><strong>Underwater</strong>: no more "fake daylight" in the middle of the view, no more bright blue patches on the ceiling, and the surface seen from below shows a real reflection of the bottom.</li></ul></section>
+<section class="liste" id="s2-en"><h2>Caves</h2>
+<ul><li><strong>Open caves are visible from afar</strong>: no more "wall of striped columns"; walls and ceiling are drawn.</li><li><strong>Whole mountain caves</strong>: every cave above sea level keeps its walls in the distance.</li><li><strong>As dark as the real ones</strong>: a distant cave is no longer lit like broad daylight.</li><li><strong><code>/omnigen recapture</code></strong>: updates an already-seen area in one go, including unloaded chunks.</li></ul></section>
+<section class="liste" id="s3-en"><h2>Lighting and visual effects</h2>
+<ul><li><strong>Placed lights</strong>: torches, lanterns and glowing blocks around you light up the scene, with real shadows (walls and ceilings block the light). Torches flicker, lanterns shine through their glass.</li><li><strong>Shadows without flicker or stripes</strong>, and cloud shadows no longer go through roofs.</li><li><strong>Clouds</strong>: no more jumping backwards, and 4 times cheaper for the graphics card.</li><li><strong>Lighter ambience and sun rays</strong> (computed at half resolution, sharp edges kept).</li><li><strong>Torch in hand</strong> less blinding.</li></ul></section>
+<section class="liste" id="s4-en"><h2>Map, zoom and GPS</h2>
+<ul><li><strong>Sharper world map</strong> at zoomed-in levels, right from game start, and one more zoom level ("5 blocks").</li><li><strong>No more drops to 5 or 20 FPS</strong> when opening the map. It reveals from the centre outwards, and zooming no longer waits in line.</li><li><strong>Zoomed out, it shows the whole world already generated by the server</strong>, not just the area around you.</li><li><strong>Zoom (C key, spyglass)</strong>: no more pixel blobs in the distance; the targeted terrain refines as you zoom.</li><li><strong>GPS: easy route</strong>: it goes around water and mountains instead of a straight line, and honestly tells you what is ahead ("climb 120 m · water 40 m", "steep slopes"), updated as you travel.</li><li><strong>" My position" button</strong> (or P key): show or hide your position to other players in one click.</li></ul></section>
+<section class="liste" id="s5-en"><h2>Server</h2>
+<ul><li><strong>Fewer rollbacks</strong>: background generation steps back as soon as a server tick gets long, while players are online. Empty server: pregeneration keeps full speed.</li><li><strong>Smoother arrival</strong>: less work on the main thread when a player joins.</li><li><strong>Teleports</strong>: the destination of a long <code>/tp</code> (or another mod's teleport) is prepared first.</li><li><strong>OmniGen's brain comes to the server</strong>: it watches TPS, stutters and likely rollbacks, tunes OmniGen's background work while checking that it helps, and explains it with <code>/omnigen cerveau</code> (including when the lag comes from elsewhere: a mod, entities, redstone…).</li><li><strong>More robust multi-core generation</strong>: a rare error with villages fixed, and after an error, multi-core resumes after 5 minutes instead of waiting for a restart.</li><li><strong>New readable console</strong> for dedicated servers (log, TPS, players, memory), offered at startup: <code>omnigen interface oui</code> or <code>non</code>.</li><li><strong>Java advice</strong>: OmniGen spots when spikes come from Java's memory cleanup and gives the setting that removes them (ZGC: longest pause 117 → 1.7 ms in testing).</li></ul></section>
+<section class="liste" id="s6-en"><h2>Performance and memory</h2>
+<ul><li><strong>Minecraft makes 29% less garbage</strong> while generating the world (same terrain, checked block by block).</li><li><strong>Java memory</strong>: about 600 → 130 MB and 380 → 65 MB for the distant-terrain lists on a large world, and ~220 MB less on the player side.</li><li><strong>Fewer freezes</strong>: no more 28 s freeze after a long teleport, no more 9 s freeze from the memory probe, fewer frozen frames at startup and while moving.</li><li><strong>Steadier FPS</strong>: standing still, distant terrain no longer rebuilds in a loop; a regulator keeps it under a per-frame budget.</li><li><strong>Small PCs with integrated graphics</strong>: no more half-second stalls at the start, no more saw-tooth FPS.</li><li><strong>No more server freeze</strong> when Java's memory is nearly full: background work pauses.</li><li><strong>Joining a world</strong>: generation no longer sits idle for 40 s in singleplayer.</li><li><strong>The "Safe settings" button</strong> really restores the recommended settings.</li></ul></section>
+<section class="liste" id="s7-en"><h2>Also in this version</h2>
+<ul><li><strong>Survival goals</strong> (off by default): from "chop wood" to the dragon, then endless goals, with experience to earn. Button in OmniGen's options.</li><li><strong><code>/omnigenjournal</code></strong>: gathers the last 10 minutes of the log, ready to attach to a ticket.</li><li><strong><code>/omnigenterrain &lt;ms&gt;</code></strong>: caps the graphics-card time of distant terrain.</li><li><strong>"Release mouse" key</strong> (F10): gives back the cursor without pausing the game.</li><li><strong><code>/omnigenaudela</code></strong>: the "Au-delà" cinematic, set to OmniGen's music.</li></ul></section>
+<section class="liste tickets" id="s8-en"><h2>Fixed from your reports</h2>
+<ul><li><strong>Valve settings reset</strong> (<code>pressureOpenMs</code> / <code>pressureCloseMs</code>): your values are kept <strong>and</strong> applied, on restart and on server stop, even if the file is edited while the server runs. The valve now looks at the real work time of a tick, so thresholds like 40 / 35 finally make sense. Commas are accepted ("45,5").</li><li><strong>Server config reverting to defaults</strong>: a setting written by hand in <code>config/omnigen-server.properties</code> is no longer overwritten.</li><li><strong>Player help (valve)</strong>: the terrain players compute is now identical to the server's (0 different blocks measured, Tectonic and WWOO included), with an automatic cross-check. Still off by default.</li><li><strong>Rollbacks while exploring</strong>, even alone on a server: see "Server".</li><li><strong>Saw-tooth FPS and stalls</strong> on integrated graphics: see "Performance".</li><li><strong>The Lost Cities</strong>: cities are protected from the very first chunk with multi-core generation.</li></ul></section>
+</main>
+<section class="teste"><div class="wrap"><h2>How this version was tested</h2>
+<p>In singleplayer, at 1440p (2560×1440), on <strong>23 worlds created for the occasion</strong>: vanilla, then Tectonic, Terralith, Tectonic Mountains and WWOO, to see distant terrain on very different landscapes. Server side, on a dedicated test server with real OmniGen players. Every fix was measured in OmniGen's log, before and after.</p>
+</div></section>
+<section class="aide"><div class="wrap">
+<h2>Something wrong?</h2>
+<p>Type <code>/omnigenjournal</code> and attach the file to a ticket: that is what helps us most.</p>
+<p class="btns">
+<a class="btn main" href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/">Open a ticket</a>
+<a class="btn" href="https://discord.gg/9GnnmJVwaU">Discord</a>
+</p></div></section>
+</div>
+<footer><div class="wrap">
+<span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel · <a href="../">Toutes les versions</a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></span>
+<span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel · <a href="../">All versions</a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></span>
+</div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}</script>
+</body>
+</html>
