@@ -150,11 +150,19 @@ choisir(l);
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
 }
 {
-const fmt=n=>new Intl.NumberFormat(document.documentElement.lang==='fr'?'fr-FR':'en-US').format(n);
-const set=(id,n)=>{const e=document.getElementById(id);if(e&&Number.isFinite(n))e.textContent=fmt(n)};
-fetch('https://api.github.com/repos/Aureliengame360/OmniGen-releases').then(r=>r.json()).then(d=>set('st-stars',d.stargazers_count)).catch(()=>{});
-fetch('https://api.modrinth.com/v2/project/omniworld').then(r=>r.json()).then(d=>{set('st-mr',d.downloads);set('st-fol',d.followers)}).catch(()=>{});
-fetch('https://api.github.com/repos/Aureliengame360/OmniGen-releases/releases?per_page=100').then(r=>r.json()).then(rs=>set('st-gh',rs.reduce((a,r)=>a+(r.assets||[]).reduce((b,x)=>b+x.download_count,0),0))).catch(()=>{});
+// Chiffres en direct. L'API GitHub sans jeton est limitée à 60 appels par heure et par adresse (vite atteint sur
+// un téléphone, adresse partagée) : on garde le dernier chiffre connu, et on passe par shields.io en secours.
+const fmt=n=>typeof n==='number'?new Intl.NumberFormat(document.documentElement.lang==='fr'?'fr-FR':'en-US').format(n):n;
+const K='omnigen-stats';let mem={};try{mem=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const show=(id,n)=>{const e=document.getElementById(id);if(e&&n!=null&&n!=='')e.textContent=fmt(n)};
+const set=(id,n)=>{if(n==null||n===''||(typeof n==='number'&&!Number.isFinite(n)))return false;show(id,n);mem[id]=n;try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}return true};
+const BASE={"st-stars": 1, "st-mr": 1401, "st-fol": 11, "st-gh": 10};
+for(const id of ['st-stars','st-mr','st-gh','st-fol'])show(id,mem[id]??BASE[id]);
+const j=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status));
+const shield=(id,path)=>j('https://img.shields.io/'+path+'.json').then(d=>{const v=d.value;set(id,/^\d+$/.test(v)?+v:v)}).catch(()=>{});
+j('https://api.github.com/repos/Aureliengame360/OmniGen-releases').then(d=>set('st-stars',d.stargazers_count)||Promise.reject()).catch(()=>shield('st-stars','github/stars/Aureliengame360/OmniGen-releases'));
+j('https://api.github.com/repos/Aureliengame360/OmniGen-releases/releases?per_page=100').then(rs=>set('st-gh',rs.reduce((a,r)=>a+(r.assets||[]).reduce((b,x)=>b+x.download_count,0),0))||Promise.reject()).catch(()=>shield('st-gh','github/downloads/Aureliengame360/OmniGen-releases/total'));
+j('https://api.modrinth.com/v2/project/omniworld').then(d=>{set('st-mr',d.downloads);set('st-fol',d.followers)}).catch(()=>{});
 }</script>
 </body>
 </html>
