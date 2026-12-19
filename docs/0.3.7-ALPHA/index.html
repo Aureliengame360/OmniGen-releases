@@ -102,34 +102,15 @@ footer a{color:var(--mut)}
 <a class="btn" href="https://modrinth.com/mod/omniworld/version/0.3.7-ALPHA">Modrinth</a></p>
 </div></header>
 <main class="wrap doc">
-<div class="t-fr" lang="fr"><p>FR</p>
-<hr>
+<div class="t-fr" lang="fr"><hr>
 <h3>🌀 OmniGen v0.3.7-ALPHA - Fix Majeur : Désynchronisation du Relief &amp; Lissage des Chunks</h3>
 <p>Cette mise à jour corrective résout enfin le problème des "falaises droites", des patchworks géométriques et des plateaux plats anormaux qui brisaient la génération du monde à distance.</p>
 <h4>🛠️ Ce qui a changé :</h4>
 <ul><li><strong>Nouveau système de génération 3x3 (Client-side) :</strong> Pour chaque chunk demandé par le serveur, le worker client calcule désormais une ceinture de sécurité de 8 chunks autour de lui. Cela permet à l'interpolation vanilla de s'activer correctement et de lisser parfaitement les frontières entre les chunks.</li><li><strong>Fix de la désynchronisation du relief (NoiseRouter) :</strong> Correction d'un bug majeur lors de la sérialisation réseau. Le serveur force désormais l'inlining complet des 14 composants de densité du relief (<code>sloped_cheese</code>, <code>factor</code>, <code>jaggedness</code>...). Le client ne remplace plus les montagnes complexes par du vide ou des plateaux plats (les fameux plateaux à cochons).</li><li><strong>Mise à jour du protocole réseau (Bundle v2) :</strong> Le cache des chunks a été invalidé et mis à niveau pour supporter le nouveau format de données complet (~540 KB par envoi).</li><li><strong>Optimisation des performances :</strong> Les calculs de surface, de structures et de grottes ne sont appliqués que sur le chunk central. La génération reste fluide avec un temps moyen d'injection sous les 250ms.</li></ul>
 <hr>
 <p><em>Note : Si vous observez encore de légères anomalies sur les bordures extrêmes du rendu de la carte, c'est le comportement normal du Watchdog serveur qui prend le relais en mode vanilla lorsque vous volez trop vite.</em></p>
-<hr>
-<p>EN</p>
-<hr>
-<h3>🌀 OmniGen v0.3.7-ALPHA - Major Fix: Terrain Desync &amp; Chunk Border Smoothing</h3>
-<p>This corrective update finally resolves the "sheer cliffs", geometric artifacts, and abnormal flat plateaus that were breaking remote world generation.</p>
-<h4>🛠️ What's Changed:</h4>
-<ul><li><strong>New 3x3 Chunk Generation Layout (Client-side):</strong> For every chunk requested by the server, the client worker now computes a 1-chunk safety buffer around it (8 surrounding chunks). This allows the vanilla interpolation system to kick in and perfectly smooth out transitions across chunk borders.</li><li><strong>Fixed Terrain Height Desync (NoiseRouter):</strong> Fixed a major issue during network serialization. The server now forces complete inlining of all 14 terrain density components (<code>sloped_cheese</code>, <code>factor</code>, <code>jaggedness</code>...). The client no longer replaces complex mountains with voids or sudden flat surfaces (the infamous pig plateaus).</li><li><strong>Network Protocol Update (Bundle v2):</strong> Invalidated and upgraded the chunk cache to support the new complete data format (~540 KB payload per transmission).</li><li><strong>Performance Optimization:</strong> Surface, structure, and cave passes are strictly limited to the central chunk. Generation remains fast and fluid, keeping average injection times under 250ms.</li></ul>
-<hr>
-<p><em>Note: If you still experience minor visual artifacts at the extreme edge of your rendering distance, this is normal behavior as the server-side Watchdog takes back control using vanilla rendering when flying too fast.</em></p></div>
-<div class="t-en" lang="en"><p class="plus">This changelog is shown exactly as published on Modrinth (mostly in French).</p><p>FR</p>
-<hr>
-<h3>🌀 OmniGen v0.3.7-ALPHA - Fix Majeur : Désynchronisation du Relief &amp; Lissage des Chunks</h3>
-<p>Cette mise à jour corrective résout enfin le problème des "falaises droites", des patchworks géométriques et des plateaux plats anormaux qui brisaient la génération du monde à distance.</p>
-<h4>🛠️ Ce qui a changé :</h4>
-<ul><li><strong>Nouveau système de génération 3x3 (Client-side) :</strong> Pour chaque chunk demandé par le serveur, le worker client calcule désormais une ceinture de sécurité de 8 chunks autour de lui. Cela permet à l'interpolation vanilla de s'activer correctement et de lisser parfaitement les frontières entre les chunks.</li><li><strong>Fix de la désynchronisation du relief (NoiseRouter) :</strong> Correction d'un bug majeur lors de la sérialisation réseau. Le serveur force désormais l'inlining complet des 14 composants de densité du relief (<code>sloped_cheese</code>, <code>factor</code>, <code>jaggedness</code>...). Le client ne remplace plus les montagnes complexes par du vide ou des plateaux plats (les fameux plateaux à cochons).</li><li><strong>Mise à jour du protocole réseau (Bundle v2) :</strong> Le cache des chunks a été invalidé et mis à niveau pour supporter le nouveau format de données complet (~540 KB par envoi).</li><li><strong>Optimisation des performances :</strong> Les calculs de surface, de structures et de grottes ne sont appliqués que sur le chunk central. La génération reste fluide avec un temps moyen d'injection sous les 250ms.</li></ul>
-<hr>
-<p><em>Note : Si vous observez encore de légères anomalies sur les bordures extrêmes du rendu de la carte, c'est le comportement normal du Watchdog serveur qui prend le relais en mode vanilla lorsque vous volez trop vite.</em></p>
-<hr>
-<p>EN</p>
-<hr>
+<hr></div>
+<div class="t-en" lang="en"><hr>
 <h3>🌀 OmniGen v0.3.7-ALPHA - Major Fix: Terrain Desync &amp; Chunk Border Smoothing</h3>
 <p>This corrective update finally resolves the "sheer cliffs", geometric artifacts, and abnormal flat plateaus that were breaking remote world generation.</p>
 <h4>🛠️ What's Changed:</h4>
