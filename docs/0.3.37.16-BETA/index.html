@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr" data-tfr="OmniGen 0.3.37.16-BETA — changelog" data-ten="OmniGen 0.3.37.16-BETA — changelog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGen 0.3.37.16-BETA — changelog</title>
+<meta name="description" content="OmniGen 0.3.37.16-BETA changelog.">
+<meta property="og:title" content="OmniGen 0.3.37.16-BETA">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+
+.doc{padding:28px 20px 40px}
+.doc h2{margin-top:40px;color:var(--acc)}.doc h3{font-size:24px;margin:30px 0 10px}.doc h4{font-size:19px;margin:22px 0 8px}
+.doc p,.doc li{max-width:860px}.doc ul{padding:0;list-style:none}
+.doc li{position:relative;padding-left:22px;margin-bottom:9px}.doc li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.doc li.sub{margin-left:26px}.doc li.sub::before{background:var(--mut);width:7px;height:7px}
+.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:10px 0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:3px solid var(--acc);background:var(--bg2)}
+.doc table{border-collapse:collapse;margin:12px 0;font-size:15px}.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.doc th{background:var(--bg2)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="../versions/"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div style="height:120px"></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.37.16-BETA · <span class="t-fr">29 juillet 2026</span><span class="t-en">July 29, 2026</span></p>
+<h1><span class="t-fr">Bêta</span><span class="t-en">Beta</span></h1>
+<p class="btns"><a class="btn main" href="https://cdn.modrinth.com/data/CCiGFtRi/versions/eoG6jWe4/omnigen-v0.3.37.16-BETA-mc1.21.1-0.3.37.16-BETA.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="https://modrinth.com/mod/omniworld/version/0.3.37.16-BETA">Modrinth</a></p>
+</div></header>
+<main class="wrap doc">
+<div class="t-fr" lang="fr"><h2>OmniGen 0.3.37.16-BETA — Changelog</h2>
+<p><strong>NeoForge 1.21.1</strong> — La version de la <strong>stabilité</strong>. Trois causes distinctes d'effondrement des performances ont été identifiées et corrigées, et le remplissage automatique du terrain lointain fonctionne enfin — il ne fonctionnait tout simplement pas avant.</p>
+<hr>
+<h3>Performances : de 22 à 75 images par seconde</h3>
+<p><strong>Le terrain proche était dessiné bien trop finement, quel que soit votre réglage.</strong></p>
+<p>Un indice troublant a mis sur la piste : faire varier la distance d'affichage de 16 à 96 chunks ne changeait <strong>rien</strong> aux performances. Un coût insensible à la distance ne peut pas venir de l'horizon.</p>
+<p>La cause : le terrain proche est dessiné morceau par morceau, soit un appel graphique par chunk — et le rayon de cette zone était bloqué à un minimum d'environ 32 chunks <strong>indépendamment de vos réglages</strong>. Près de quatre mille appels graphiques permanents, que vous affichiez 16 chunks ou 1024. Cette zone est désormais calée sur votre distance de rendu Minecraft.</p>
+<p><strong>Résultat mesuré : 22 → 75 images par seconde</strong>, et surtout des performances qui <strong>redeviennent sensibles à la distance d'affichage</strong> — le réglage reprend enfin son rôle.</p>
+<hr>
+<h3>Trois causes d'effondrement corrigées</h3>
+<p><strong>Le remplissage travaillait de plus en plus dur… pour ne rien trouver.</strong> Le balayage qui cherche les zones à compléter limitait le nombre de chunks <em>produits</em>, mais jamais le nombre de chunks <em>examinés</em>. Une fois la carte bien remplie, il parcourait l'intégralité de chaque anneau pour constater qu'il n'y avait rien à faire — jusqu'à un million de vérifications par passage, plusieurs fois par seconde. <strong>Plus votre carte était complète, plus le jeu ramait.</strong> Le travail d'examen est maintenant borné, et reprend où il s'était arrêté.</p>
+<p><strong>Un compteur de textures relancé pour chaque bloc.</strong> À l'injection des données, le mod résolvait l'apparence d'un bloc pour <em>chaque cellule</em> — des dizaines de milliers de fois par seconde, en plein rendu. Ces apparences sont désormais mémorisées.</p>
+<p><strong>Un cercle vicieux dans le nettoyage mémoire.</strong> Les données graphiques inutilisées étaient libérées après un certain nombre d'<strong>images</strong>. À 140 images par seconde, cela représentait un tiers de seconde ; à 5 images par seconde, quarante-cinq secondes. Le nettoyage se paralysait donc exactement quand on en avait le plus besoin, et les performances ne pouvaient plus remonter. Il fonctionne maintenant en temps réel.</p>
+<hr>
+<h3>Le remplissage automatique fonctionne enfin</h3>
+<p><strong>Il ne fonctionnait pas du tout.</strong> Les informations nécessaires au client pour reconstituer le terrain étaient effacées à chaque connexion, par une course entre le réseau et l'affichage. Le mécanisme était donc inerte depuis longtemps — ce qui explique les régions restées vides malgré tous les réglages.</p>
+<p><strong>Le balayage ne servait qu'un seul côté.</strong> Il repartait systématiquement du même coin avec un petit quota : un côté du paysage se remplissait, les trois autres n'y arrivaient jamais. Il progresse désormais tout autour, et reprend où il s'est arrêté.</p>
+<p><strong>Il ne dépassait jamais les environs immédiats.</strong> Le parcours se réinitialisait à chaque chunk franchi ; en se déplaçant, de nouvelles zones proches apparaissant sans cesse, le lointain n'était jamais traité.</p>
+<p><strong>Ordre garanti</strong> : le remplissage part toujours de votre position vers l'extérieur, y compris après une téléportation ou une reconnexion. Et il consulte votre cache disque avant de fabriquer quoi que ce soit.</p>
+<hr>
+<h3>Distance d'affichage automatique</h3>
+<p>La jauge devient un <strong>plafond</strong> plutôt qu'une valeur figée : le mod cherche la plus grande distance que votre machine tient réellement, dans une plage de 30 à 60 images par seconde.</p>
+<p>Deux garde-fous ont été ajoutés après observation :</p>
+<ul><li><strong>Il vérifie que ses réductions servent à quelque chose.</strong> Si réduire n'améliore rien, il en conclut que le ralentissement vient d'ailleurs, <strong>restaure la distance</strong> et n'y touche plus pendant un moment. Il ne se dégrade plus pour rien.</li><li><strong>Une soupape d'urgence</strong> : sous 15 images par seconde, il réduit sans condition. Il ne peut plus vous enfermer dans une situation injouable.</li></ul>
+<p>Il refuse par ailleurs d'étendre l'horizon tant que ce qu'il affiche déjà n'est pas réellement rempli — mieux vaut un horizon proche et complet qu'un horizon lointain troué.</p>
+<hr>
+<h3>Compteur d'images intégré</h3>
+<p>Dans les options OmniGen, un bouton <strong>FPS</strong> à trois positions : masqué, simple, détaillé.</p>
+<p>Le mode détaillé affiche minimum, moyenne, maximum et surtout le <strong>1 % le plus bas</strong> — la vraie mesure de la fluidité ressentie. Une moyenne à 70 avec des chutes à 12 se joue beaucoup moins bien qu'un 60 régulier, et seule cette valeur le montre.</p>
+<p><em>(Utile si vous n'avez pas Sodium Extra. L'affichage s'efface automatiquement quand F3 est ouvert.)</em></p>
+<hr>
+<h3>Rendu</h3>
+<ul><li><strong>Regroupement du terrain très lointain</strong> en blocs de 32×32 chunks, pour réduire le nombre d'appels graphiques au-delà de 96 chunks.</li><li><strong>Reconstructions regroupées</strong> : quand une zone reçoit beaucoup de données d'un coup, elle attend la fin de la rafale au lieu de se reconstruire en boucle.</li><li><strong>Correction du dessous des surfaces</strong> : les faces inférieures étaient décrites au moteur graphique comme tournées vers le ciel, ce qui les éclairait en plein soleil. Défaut invisible sans shaderpack, flagrant avec.</li></ul>
+<hr>
+<h3>À savoir</h3>
+<ul><li><strong>Mettez votre serveur à jour</strong> : les versions antérieures à la 0.3.37.11 peuvent s'arrêter lorsqu'un joueur se connecte.</li><li>Chaque nouveauté possède son propre interrupteur dans le code, indépendamment des autres.</li><li>Si vos performances vous semblent limitées, vérifiez d'abord votre <strong>distance de rendu Minecraft</strong> : elle pèse souvent plus lourd que la distance d'affichage du mod.</li></ul>
+<hr>
+<h3>Défauts connus</h3>
+<ul><li><strong>Trous sous les îles flottantes</strong> vues du dessous, et <strong>arbres allongés en flèches</strong> dans les forêts denses à moyenne distance. Deux tentatives de correction figurent dans cette version mais <strong>restent sans effet</strong> ; le sujet est repris dans la prochaine.</li><li>Les zones visitées puis quittées sont conservées en qualité réduite et ne retrouvent pas leur finesse au retour.</li></ul>
+<hr>
+<h3>À venir</h3>
+<ul><li>Redonner leur finesse aux zones parcourues puis quittées.</li><li>Reprendre les deux défauts visuels ci-dessus, correctement cette fois.</li><li>Arbres et structures dans le terrain reconstitué par le client.</li><li>Inventaire client → serveur, pour ne plus jamais retransmettre ce que le joueur possède déjà.</li></ul></div>
+<div class="t-en" lang="en"><p class="plus">This changelog is shown exactly as published on Modrinth (mostly in French).</p><h2>OmniGen 0.3.37.16-BETA — Changelog</h2>
+<p><strong>NeoForge 1.21.1</strong> — La version de la <strong>stabilité</strong>. Trois causes distinctes d'effondrement des performances ont été identifiées et corrigées, et le remplissage automatique du terrain lointain fonctionne enfin — il ne fonctionnait tout simplement pas avant.</p>
+<hr>
+<h3>Performances : de 22 à 75 images par seconde</h3>
+<p><strong>Le terrain proche était dessiné bien trop finement, quel que soit votre réglage.</strong></p>
+<p>Un indice troublant a mis sur la piste : faire varier la distance d'affichage de 16 à 96 chunks ne changeait <strong>rien</strong> aux performances. Un coût insensible à la distance ne peut pas venir de l'horizon.</p>
+<p>La cause : le terrain proche est dessiné morceau par morceau, soit un appel graphique par chunk — et le rayon de cette zone était bloqué à un minimum d'environ 32 chunks <strong>indépendamment de vos réglages</strong>. Près de quatre mille appels graphiques permanents, que vous affichiez 16 chunks ou 1024. Cette zone est désormais calée sur votre distance de rendu Minecraft.</p>
+<p><strong>Résultat mesuré : 22 → 75 images par seconde</strong>, et surtout des performances qui <strong>redeviennent sensibles à la distance d'affichage</strong> — le réglage reprend enfin son rôle.</p>
+<hr>
+<h3>Trois causes d'effondrement corrigées</h3>
+<p><strong>Le remplissage travaillait de plus en plus dur… pour ne rien trouver.</strong> Le balayage qui cherche les zones à compléter limitait le nombre de chunks <em>produits</em>, mais jamais le nombre de chunks <em>examinés</em>. Une fois la carte bien remplie, il parcourait l'intégralité de chaque anneau pour constater qu'il n'y avait rien à faire — jusqu'à un million de vérifications par passage, plusieurs fois par seconde. <strong>Plus votre carte était complète, plus le jeu ramait.</strong> Le travail d'examen est maintenant borné, et reprend où il s'était arrêté.</p>
+<p><strong>Un compteur de textures relancé pour chaque bloc.</strong> À l'injection des données, le mod résolvait l'apparence d'un bloc pour <em>chaque cellule</em> — des dizaines de milliers de fois par seconde, en plein rendu. Ces apparences sont désormais mémorisées.</p>
+<p><strong>Un cercle vicieux dans le nettoyage mémoire.</strong> Les données graphiques inutilisées étaient libérées après un certain nombre d'<strong>images</strong>. À 140 images par seconde, cela représentait un tiers de seconde ; à 5 images par seconde, quarante-cinq secondes. Le nettoyage se paralysait donc exactement quand on en avait le plus besoin, et les performances ne pouvaient plus remonter. Il fonctionne maintenant en temps réel.</p>
+<hr>
+<h3>Le remplissage automatique fonctionne enfin</h3>
+<p><strong>Il ne fonctionnait pas du tout.</strong> Les informations nécessaires au client pour reconstituer le terrain étaient effacées à chaque connexion, par une course entre le réseau et l'affichage. Le mécanisme était donc inerte depuis longtemps — ce qui explique les régions restées vides malgré tous les réglages.</p>
+<p><strong>Le balayage ne servait qu'un seul côté.</strong> Il repartait systématiquement du même coin avec un petit quota : un côté du paysage se remplissait, les trois autres n'y arrivaient jamais. Il progresse désormais tout autour, et reprend où il s'est arrêté.</p>
+<p><strong>Il ne dépassait jamais les environs immédiats.</strong> Le parcours se réinitialisait à chaque chunk franchi ; en se déplaçant, de nouvelles zones proches apparaissant sans cesse, le lointain n'était jamais traité.</p>
+<p><strong>Ordre garanti</strong> : le remplissage part toujours de votre position vers l'extérieur, y compris après une téléportation ou une reconnexion. Et il consulte votre cache disque avant de fabriquer quoi que ce soit.</p>
+<hr>
+<h3>Distance d'affichage automatique</h3>
+<p>La jauge devient un <strong>plafond</strong> plutôt qu'une valeur figée : le mod cherche la plus grande distance que votre machine tient réellement, dans une plage de 30 à 60 images par seconde.</p>
+<p>Deux garde-fous ont été ajoutés après observation :</p>
+<ul><li><strong>Il vérifie que ses réductions servent à quelque chose.</strong> Si réduire n'améliore rien, il en conclut que le ralentissement vient d'ailleurs, <strong>restaure la distance</strong> et n'y touche plus pendant un moment. Il ne se dégrade plus pour rien.</li><li><strong>Une soupape d'urgence</strong> : sous 15 images par seconde, il réduit sans condition. Il ne peut plus vous enfermer dans une situation injouable.</li></ul>
+<p>Il refuse par ailleurs d'étendre l'horizon tant que ce qu'il affiche déjà n'est pas réellement rempli — mieux vaut un horizon proche et complet qu'un horizon lointain troué.</p>
+<hr>
+<h3>Compteur d'images intégré</h3>
+<p>Dans les options OmniGen, un bouton <strong>FPS</strong> à trois positions : masqué, simple, détaillé.</p>
+<p>Le mode détaillé affiche minimum, moyenne, maximum et surtout le <strong>1 % le plus bas</strong> — la vraie mesure de la fluidité ressentie. Une moyenne à 70 avec des chutes à 12 se joue beaucoup moins bien qu'un 60 régulier, et seule cette valeur le montre.</p>
+<p><em>(Utile si vous n'avez pas Sodium Extra. L'affichage s'efface automatiquement quand F3 est ouvert.)</em></p>
+<hr>
+<h3>Rendu</h3>
+<ul><li><strong>Regroupement du terrain très lointain</strong> en blocs de 32×32 chunks, pour réduire le nombre d'appels graphiques au-delà de 96 chunks.</li><li><strong>Reconstructions regroupées</strong> : quand une zone reçoit beaucoup de données d'un coup, elle attend la fin de la rafale au lieu de se reconstruire en boucle.</li><li><strong>Correction du dessous des surfaces</strong> : les faces inférieures étaient décrites au moteur graphique comme tournées vers le ciel, ce qui les éclairait en plein soleil. Défaut invisible sans shaderpack, flagrant avec.</li></ul>
+<hr>
+<h3>À savoir</h3>
+<ul><li><strong>Mettez votre serveur à jour</strong> : les versions antérieures à la 0.3.37.11 peuvent s'arrêter lorsqu'un joueur se connecte.</li><li>Chaque nouveauté possède son propre interrupteur dans le code, indépendamment des autres.</li><li>Si vos performances vous semblent limitées, vérifiez d'abord votre <strong>distance de rendu Minecraft</strong> : elle pèse souvent plus lourd que la distance d'affichage du mod.</li></ul>
+<hr>
+<h3>Défauts connus</h3>
+<ul><li><strong>Trous sous les îles flottantes</strong> vues du dessous, et <strong>arbres allongés en flèches</strong> dans les forêts denses à moyenne distance. Deux tentatives de correction figurent dans cette version mais <strong>restent sans effet</strong> ; le sujet est repris dans la prochaine.</li><li>Les zones visitées puis quittées sont conservées en qualité réduite et ne retrouvent pas leur finesse au retour.</li></ul>
+<hr>
+<h3>À venir</h3>
+<ul><li>Redonner leur finesse aux zones parcourues puis quittées.</li><li>Reprendre les deux défauts visuels ci-dessus, correctement cette fois.</li><li>Arbres et structures dans le terrain reconstitué par le client.</li><li>Inventaire client → serveur, pour ne plus jamais retransmettre ce que le joueur possède déjà.</li></ul></div>
+</main>
+<footer><div class="wrap"><span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel</span><span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel</span> · <a href="../"><span class="t-fr">Toutes les versions</span><span class="t-en">All versions</span></a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}</script>
+</body>
+</html>

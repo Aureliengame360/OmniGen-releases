@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr" data-tfr="OmniGen 0.3.37.20-BETA — changelog" data-ten="OmniGen 0.3.37.20-BETA — changelog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGen 0.3.37.20-BETA — changelog</title>
+<meta name="description" content="OmniGen 0.3.37.20-BETA changelog.">
+<meta property="og:title" content="OmniGen 0.3.37.20-BETA">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+
+.doc{padding:28px 20px 40px}
+.doc h2{margin-top:40px;color:var(--acc)}.doc h3{font-size:24px;margin:30px 0 10px}.doc h4{font-size:19px;margin:22px 0 8px}
+.doc p,.doc li{max-width:860px}.doc ul{padding:0;list-style:none}
+.doc li{position:relative;padding-left:22px;margin-bottom:9px}.doc li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.doc li.sub{margin-left:26px}.doc li.sub::before{background:var(--mut);width:7px;height:7px}
+.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:10px 0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:3px solid var(--acc);background:var(--bg2)}
+.doc table{border-collapse:collapse;margin:12px 0;font-size:15px}.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.doc th{background:var(--bg2)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="../versions/"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div style="height:120px"></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.37.20-BETA · <span class="t-fr">22 août 2026</span><span class="t-en">August 22, 2026</span></p>
+<h1><span class="t-fr">Bêta</span><span class="t-en">Beta</span></h1>
+<p class="btns"><a class="btn main" href="https://cdn.modrinth.com/data/CCiGFtRi/versions/YtsVNgXv/omnigen-v0.3.37.20-BETA-mc1.21.1-0.3.37.20-BETA.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="https://modrinth.com/mod/omniworld/version/0.3.37.20-BETA">Modrinth</a></p>
+</div></header>
+<main class="wrap doc">
+<div class="t-fr" lang="fr"><h2>OmniGen 0.3.37.20-BETA</h2>
+<p><strong>La version où le terrain lointain devient réellement jouable.</strong></p>
+<p>Dix images par seconde avant, quatre-vingts après, au même endroit. Un horizon qui plafonnait à 64 chunks et qui en atteint maintenant plus de 500. Un cache qui se corrompait silencieusement depuis des semaines, et qu'on a fini par prendre la main dans le sac.</p>
+<p>Tout ce qui suit a été mesuré en jeu, pas estimé.</p>
+<hr>
+<h3>🚀 Performances : 10 → 80 images par seconde</h3>
+<p><strong>Mesuré au même endroit, sans bouger.</strong> Et surtout : entre 60 et 80 <strong>stables</strong>, que l'on regarde l'océan lointain, une forêt ou des îles. Auparavant, tourner la tête vers du terrain boisé suffisait à diviser les images par seconde par deux.</p>
+<p>Trois réglages, désormais <strong>activés par défaut</strong> :</p>
+<ul><li><strong>Lointain allégé</strong> — le détail décroît deux fois plus vite avec la distance</li><li><strong>Regroupement agressif</strong> — les blocs de 32×32 chunks prennent le relais dès 48 chunks au lieu de 96</li><li><strong>Reconstruction paresseuse</strong> — le terrain lointain se reconstruit moins souvent</li></ul>
+<p>Tous restent désactivables individuellement dans les options avancées.</p>
+<h4>Ce qui coûtait si cher</h4>
+<p>Le détail décroissait avec la distance, mais lentement : détail maximal jusqu'à 20 chunks, puis un cran tous les 36. Conséquence peu intuitive — <strong>à 64 chunks, le terrain était encore rendu presque bloc par bloc</strong>, soit 128 × 128 chunks de voxels quasiment pleine résolution envoyés à votre carte graphique à chaque image. Le détail décroît maintenant deux fois plus vite. Les vingt premiers chunks autour de vous ne changent pas d'un pixel ; c'est l'horizon qui devient plus grossier.</p>
+<p>Ce réglage avait été assoupli fin juillet, avec la note « coût assumé, on a la marge ». La marge venait d'une carte bien moins remplie. Un million et demi de chunks plus tard, elle n'existait plus — mais le réglage, lui, était resté.</p>
+<h4>Et un emballement qui s'auto-alimentait</h4>
+<p>Un régulateur interne augmentait le débit d'envoi vers la carte graphique quand les images ralentissaient. L'intention était bonne pour le <em>lancement</em> des calculs, qui ne coûte rien. Mais la même règle s'appliquait aux <strong>envois</strong>, qui se paient exactement là où ça ralentit : image lente → on envoie quatre fois plus → image encore plus lente. Le remède était indexé sur le symptôme. Il est désormais inversé : plus l'image est lente, moins on envoie.</p>
+<p>Effet direct : à très grande distance d'affichage, le jeu reste jouable pendant que l'horizon se construit, au lieu de s'effondrer à quelques images par seconde.</p>
+<hr>
+<h3>💾 Le cache du terrain est refait de fond en comble</h3>
+<p>C'est le changement le plus profond de cette version, et il corrige un défaut qui a coûté des semaines sans jamais être vu.</p>
+<p>Le cache était <strong>un unique fichier compressé lu d'un bout à l'autre</strong>. Trois conséquences, toutes structurelles :</p>
+<ul><li><strong>34 secondes de chargement au démarrage.</strong> Pour connaître le terrain sous vos pieds, il fallait décompresser tout le reste du monde. Rien ne s'affichait avant la fin.</li><li><strong>Un octet abîmé faisait perdre tout ce qui suivait.</strong> C'est ce qui arrivait : le fichier se corrompait silencieusement, le jeu repartait avec un morceau arbitraire du monde, et le terrain apparaissait rayé — un défaut longtemps cherché dans l'affichage alors qu'il était sur le disque.</li><li><strong>Le fichier entier était réécrit</strong> toutes les deux minutes pour y ajouter quelques milliers de chunks. C'est ce volume qui rendait deux sauvegardes simultanées capables de se corrompre l'une l'autre.</li></ul>
+<p>Le nouveau format est <strong>indexé</strong> : chaque chunk se lit et s'écrit indépendamment.</p>
+<ul><li><strong>L'horizon proche s'affiche en deux secondes</strong> au lieu de trente-quatre, et le reste se charge pendant que vous jouez. Le terrain est relu du plus proche au plus loin, dans l'ordre où il vous sert.</li><li><strong>Une entrée abîmée ne coûte que son chunk.</strong> Le reste demeure lisible.</li><li><strong>On n'écrit plus que ce qui est neuf</strong>, au moment où il arrive.</li></ul>
+<blockquote><p><strong>Reprise automatique.</strong> Votre cache existant est converti au premier lancement, une seule fois. Sur un monde très exploré, comptez deux à trois minutes pendant lesquelles le terrain lointain n'apparaît pas — c'est normal, et ça n'arrivera plus jamais ensuite. L'ancien fichier est conservé sous <code>voxel.bin.migrated</code> : gardez-le un jour ou deux, puis supprimez-le.</p><p>⚠️ <strong>Le cache prend plus de place qu'avant.</strong> Compresser chaque chunk séparément coûte forcément plus que compresser tout le fichier d'un bloc — c'est précisément ce qui permet d'en lire un sans lire les autres. Sur un monde d'un million et demi de chunks, cela représente quelques centaines de mégaoctets supplémentaires. Le chargement instantané et la résistance à la corruption se paient là.</p></blockquote>
+<hr>
+<h3>🗺️ Le terrain lointain se remplit enfin — trois blocages levés</h3>
+<p>Trois mécanismes empêchaient la carte de se compléter, chacun invisible seul.</p>
+<p><strong>Le scanner de carte recommençait à zéro dès que vous marchiez.</strong> Il balaie le monde en anneaux depuis vous, et se recentrait — en repartant du premier anneau — dès que vous vous éloigniez de 64 chunks, soit environ une minute de marche. Sur un monde joué pendant des semaines, il en était encore à <strong>l'anneau 6</strong>. Il ne recentre désormais que si vous sortez réellement de la zone déjà balayée.</p>
+<p><strong>Le serveur ignorait tout ce qui est à plus de 256 chunks.</strong> Au-delà, un morceau de terrain manquant n'était jamais mis en file : le serveur attendait que vous vous en approchiez. Cohérent quand l'horizon plafonnait à 64 chunks, absurde depuis qu'il en atteint plus de 500. Porté à 512.</p>
+<p><strong>Et le serveur remplissait le spawn pendant que vous jouiez ailleurs.</strong> La prégénération globale reprend maintenant uniquement quand plus personne n'est connecté — un serveur passe l'essentiel de son temps sans joueurs, c'est là qu'il faut travailler. Le rayon prégénéré autour de vous passe par ailleurs de 96 à 256 chunks.</p>
+<hr>
+<h3>🌅 Le terrain apparaît en douceur</h3>
+<p>Le terrain lointain ne surgit plus d'un bloc : il <strong>remonte à sa place</strong> en sept dixièmes de seconde. Combiné au remplissage en cercles concentriques depuis votre position — au lieu de bandes qui balayaient l'écran — le paysage se construit autour de vous plutôt que par plaques.</p>
+<p>L'effet ne repose sur aucun shader : il fonctionne donc <strong>sous n'importe quel shaderpack</strong>, contrairement au flash blanc de l'ancienne transition, qui n'existait pas sous Iris.</p>
+<p><em>Désactivable : « Apparition en douceur » dans les options avancées.</em></p>
+<hr>
+<h3>🧭 La carte</h3>
+<p><strong>La grande carte se met à jour toute seule.</strong> Elle était figée entre deux actions ; elle vit maintenant comme la minimap. La cadence s'ajuste d'elle-même à la taille de votre écran et à l'échelle : le calcul ne prend jamais plus de la moitié du temps disponible, quelle que soit votre configuration.</p>
+<p><strong>Une animation d'ouverture.</strong> Appuyez sur <strong>M</strong> : la minimap quitte son coin, glisse vers le centre, puis s'agrandit jusqu'à remplir l'écran. Purement esthétique — mais elle dit sans un mot que les deux cartes sont le même objet vu de deux manières. Un clic ou une touche l'interrompt si vous êtes pressé.</p>
+<p><strong>Le fond ne tranche plus.</strong> Les zones non explorées et le pourtour de l'image partagent enfin la même teinte : deux notions qui n'avaient aucune raison de se distinguer à l'œil.</p>
+<hr>
+<h3>🧠 Correctifs</h3>
+<p><strong>L'inventaire renvoyé en boucle.</strong> Toutes les trente secondes, le client reconstruisait l'inventaire complet de ce qu'il possède — plus d'un million et demi de chunks parcourus, une table de 24 000 régions rebâtie de zéro — <strong>sur le fil qui dessine vos images</strong>, pour renvoyer au serveur un inventaire rigoureusement identique au précédent. Deux à trois gigaoctets de déchets à ramasser toutes les trente secondes, pour redire ce qui avait déjà été dit. Désormais : rien n'est envoyé si rien n'a changé, et le calcul a quitté le fil de rendu.</p>
+<p><strong>Des bandes entières de terrain qui n'apparaissaient pas.</strong> Le rendu cédait la place aux grands blocs regroupés en supposant qu'ils étaient prêts — sans vérifier. Entre le moment où il cédait et celui où la relève arrivait, personne ne dessinait. Le terrain reste maintenant à l'écran tant que son remplaçant n'existe pas réellement.</p>
+<p><strong>Les réglages avancés sont enfin mémorisés.</strong> Les vingt-cinq interrupteurs revenaient à leur valeur par défaut à chaque lancement du jeu. Ils sont désormais écrits dans la configuration, sous des noms lisibles.</p>
+<hr>
+<h3>📊 Pour les curieux : le journal mesure ce qu'il fait</h3>
+<p>Rien de visible en jeu. Toutes les trente secondes, le journal indique en moyenne par image : combien de dessins pour les chunks proches, combien pour les blocs regroupés, combien pour les grands blocs, et combien d'envois vers la carte graphique. La carte publie de son côté le taux de chunks réellement disponibles.</p>
+<p>Si vous rencontrez une chute d'images par seconde, ces relevés disent <strong>où</strong> ça se passe. Ce sont eux qui ont permis de trouver la plupart des correctifs de cette version — et notamment de cesser d'accuser l'affichage d'un défaut qui était sur le disque.</p>
+<hr>
+<h3>🐛 Signaler un problème</h3>
+<p>Le formulaire de retour collecte votre configuration et pose les questions qui font gagner du temps. Tout y est facultatif, mais chaque champ rempli peut représenter des jours de recherche en moins.</p></div>
+<div class="t-en" lang="en"><p class="plus">This changelog is shown exactly as published on Modrinth (mostly in French).</p><h2>OmniGen 0.3.37.20-BETA</h2>
+<p><strong>La version où le terrain lointain devient réellement jouable.</strong></p>
+<p>Dix images par seconde avant, quatre-vingts après, au même endroit. Un horizon qui plafonnait à 64 chunks et qui en atteint maintenant plus de 500. Un cache qui se corrompait silencieusement depuis des semaines, et qu'on a fini par prendre la main dans le sac.</p>
+<p>Tout ce qui suit a été mesuré en jeu, pas estimé.</p>
+<hr>
+<h3>🚀 Performances : 10 → 80 images par seconde</h3>
+<p><strong>Mesuré au même endroit, sans bouger.</strong> Et surtout : entre 60 et 80 <strong>stables</strong>, que l'on regarde l'océan lointain, une forêt ou des îles. Auparavant, tourner la tête vers du terrain boisé suffisait à diviser les images par seconde par deux.</p>
+<p>Trois réglages, désormais <strong>activés par défaut</strong> :</p>
+<ul><li><strong>Lointain allégé</strong> — le détail décroît deux fois plus vite avec la distance</li><li><strong>Regroupement agressif</strong> — les blocs de 32×32 chunks prennent le relais dès 48 chunks au lieu de 96</li><li><strong>Reconstruction paresseuse</strong> — le terrain lointain se reconstruit moins souvent</li></ul>
+<p>Tous restent désactivables individuellement dans les options avancées.</p>
+<h4>Ce qui coûtait si cher</h4>
+<p>Le détail décroissait avec la distance, mais lentement : détail maximal jusqu'à 20 chunks, puis un cran tous les 36. Conséquence peu intuitive — <strong>à 64 chunks, le terrain était encore rendu presque bloc par bloc</strong>, soit 128 × 128 chunks de voxels quasiment pleine résolution envoyés à votre carte graphique à chaque image. Le détail décroît maintenant deux fois plus vite. Les vingt premiers chunks autour de vous ne changent pas d'un pixel ; c'est l'horizon qui devient plus grossier.</p>
+<p>Ce réglage avait été assoupli fin juillet, avec la note « coût assumé, on a la marge ». La marge venait d'une carte bien moins remplie. Un million et demi de chunks plus tard, elle n'existait plus — mais le réglage, lui, était resté.</p>
+<h4>Et un emballement qui s'auto-alimentait</h4>
+<p>Un régulateur interne augmentait le débit d'envoi vers la carte graphique quand les images ralentissaient. L'intention était bonne pour le <em>lancement</em> des calculs, qui ne coûte rien. Mais la même règle s'appliquait aux <strong>envois</strong>, qui se paient exactement là où ça ralentit : image lente → on envoie quatre fois plus → image encore plus lente. Le remède était indexé sur le symptôme. Il est désormais inversé : plus l'image est lente, moins on envoie.</p>
+<p>Effet direct : à très grande distance d'affichage, le jeu reste jouable pendant que l'horizon se construit, au lieu de s'effondrer à quelques images par seconde.</p>
+<hr>
+<h3>💾 Le cache du terrain est refait de fond en comble</h3>
+<p>C'est le changement le plus profond de cette version, et il corrige un défaut qui a coûté des semaines sans jamais être vu.</p>
+<p>Le cache était <strong>un unique fichier compressé lu d'un bout à l'autre</strong>. Trois conséquences, toutes structurelles :</p>
+<ul><li><strong>34 secondes de chargement au démarrage.</strong> Pour connaître le terrain sous vos pieds, il fallait décompresser tout le reste du monde. Rien ne s'affichait avant la fin.</li><li><strong>Un octet abîmé faisait perdre tout ce qui suivait.</strong> C'est ce qui arrivait : le fichier se corrompait silencieusement, le jeu repartait avec un morceau arbitraire du monde, et le terrain apparaissait rayé — un défaut longtemps cherché dans l'affichage alors qu'il était sur le disque.</li><li><strong>Le fichier entier était réécrit</strong> toutes les deux minutes pour y ajouter quelques milliers de chunks. C'est ce volume qui rendait deux sauvegardes simultanées capables de se corrompre l'une l'autre.</li></ul>
+<p>Le nouveau format est <strong>indexé</strong> : chaque chunk se lit et s'écrit indépendamment.</p>
+<ul><li><strong>L'horizon proche s'affiche en deux secondes</strong> au lieu de trente-quatre, et le reste se charge pendant que vous jouez. Le terrain est relu du plus proche au plus loin, dans l'ordre où il vous sert.</li><li><strong>Une entrée abîmée ne coûte que son chunk.</strong> Le reste demeure lisible.</li><li><strong>On n'écrit plus que ce qui est neuf</strong>, au moment où il arrive.</li></ul>
+<blockquote><p><strong>Reprise automatique.</strong> Votre cache existant est converti au premier lancement, une seule fois. Sur un monde très exploré, comptez deux à trois minutes pendant lesquelles le terrain lointain n'apparaît pas — c'est normal, et ça n'arrivera plus jamais ensuite. L'ancien fichier est conservé sous <code>voxel.bin.migrated</code> : gardez-le un jour ou deux, puis supprimez-le.</p><p>⚠️ <strong>Le cache prend plus de place qu'avant.</strong> Compresser chaque chunk séparément coûte forcément plus que compresser tout le fichier d'un bloc — c'est précisément ce qui permet d'en lire un sans lire les autres. Sur un monde d'un million et demi de chunks, cela représente quelques centaines de mégaoctets supplémentaires. Le chargement instantané et la résistance à la corruption se paient là.</p></blockquote>
+<hr>
+<h3>🗺️ Le terrain lointain se remplit enfin — trois blocages levés</h3>
+<p>Trois mécanismes empêchaient la carte de se compléter, chacun invisible seul.</p>
+<p><strong>Le scanner de carte recommençait à zéro dès que vous marchiez.</strong> Il balaie le monde en anneaux depuis vous, et se recentrait — en repartant du premier anneau — dès que vous vous éloigniez de 64 chunks, soit environ une minute de marche. Sur un monde joué pendant des semaines, il en était encore à <strong>l'anneau 6</strong>. Il ne recentre désormais que si vous sortez réellement de la zone déjà balayée.</p>
+<p><strong>Le serveur ignorait tout ce qui est à plus de 256 chunks.</strong> Au-delà, un morceau de terrain manquant n'était jamais mis en file : le serveur attendait que vous vous en approchiez. Cohérent quand l'horizon plafonnait à 64 chunks, absurde depuis qu'il en atteint plus de 500. Porté à 512.</p>
+<p><strong>Et le serveur remplissait le spawn pendant que vous jouiez ailleurs.</strong> La prégénération globale reprend maintenant uniquement quand plus personne n'est connecté — un serveur passe l'essentiel de son temps sans joueurs, c'est là qu'il faut travailler. Le rayon prégénéré autour de vous passe par ailleurs de 96 à 256 chunks.</p>
+<hr>
+<h3>🌅 Le terrain apparaît en douceur</h3>
+<p>Le terrain lointain ne surgit plus d'un bloc : il <strong>remonte à sa place</strong> en sept dixièmes de seconde. Combiné au remplissage en cercles concentriques depuis votre position — au lieu de bandes qui balayaient l'écran — le paysage se construit autour de vous plutôt que par plaques.</p>
+<p>L'effet ne repose sur aucun shader : il fonctionne donc <strong>sous n'importe quel shaderpack</strong>, contrairement au flash blanc de l'ancienne transition, qui n'existait pas sous Iris.</p>
+<p><em>Désactivable : « Apparition en douceur » dans les options avancées.</em></p>
+<hr>
+<h3>🧭 La carte</h3>
+<p><strong>La grande carte se met à jour toute seule.</strong> Elle était figée entre deux actions ; elle vit maintenant comme la minimap. La cadence s'ajuste d'elle-même à la taille de votre écran et à l'échelle : le calcul ne prend jamais plus de la moitié du temps disponible, quelle que soit votre configuration.</p>
+<p><strong>Une animation d'ouverture.</strong> Appuyez sur <strong>M</strong> : la minimap quitte son coin, glisse vers le centre, puis s'agrandit jusqu'à remplir l'écran. Purement esthétique — mais elle dit sans un mot que les deux cartes sont le même objet vu de deux manières. Un clic ou une touche l'interrompt si vous êtes pressé.</p>
+<p><strong>Le fond ne tranche plus.</strong> Les zones non explorées et le pourtour de l'image partagent enfin la même teinte : deux notions qui n'avaient aucune raison de se distinguer à l'œil.</p>
+<hr>
+<h3>🧠 Correctifs</h3>
+<p><strong>L'inventaire renvoyé en boucle.</strong> Toutes les trente secondes, le client reconstruisait l'inventaire complet de ce qu'il possède — plus d'un million et demi de chunks parcourus, une table de 24 000 régions rebâtie de zéro — <strong>sur le fil qui dessine vos images</strong>, pour renvoyer au serveur un inventaire rigoureusement identique au précédent. Deux à trois gigaoctets de déchets à ramasser toutes les trente secondes, pour redire ce qui avait déjà été dit. Désormais : rien n'est envoyé si rien n'a changé, et le calcul a quitté le fil de rendu.</p>
+<p><strong>Des bandes entières de terrain qui n'apparaissaient pas.</strong> Le rendu cédait la place aux grands blocs regroupés en supposant qu'ils étaient prêts — sans vérifier. Entre le moment où il cédait et celui où la relève arrivait, personne ne dessinait. Le terrain reste maintenant à l'écran tant que son remplaçant n'existe pas réellement.</p>
+<p><strong>Les réglages avancés sont enfin mémorisés.</strong> Les vingt-cinq interrupteurs revenaient à leur valeur par défaut à chaque lancement du jeu. Ils sont désormais écrits dans la configuration, sous des noms lisibles.</p>
+<hr>
+<h3>📊 Pour les curieux : le journal mesure ce qu'il fait</h3>
+<p>Rien de visible en jeu. Toutes les trente secondes, le journal indique en moyenne par image : combien de dessins pour les chunks proches, combien pour les blocs regroupés, combien pour les grands blocs, et combien d'envois vers la carte graphique. La carte publie de son côté le taux de chunks réellement disponibles.</p>
+<p>Si vous rencontrez une chute d'images par seconde, ces relevés disent <strong>où</strong> ça se passe. Ce sont eux qui ont permis de trouver la plupart des correctifs de cette version — et notamment de cesser d'accuser l'affichage d'un défaut qui était sur le disque.</p>
+<hr>
+<h3>🐛 Signaler un problème</h3>
+<p>Le formulaire de retour collecte votre configuration et pose les questions qui font gagner du temps. Tout y est facultatif, mais chaque champ rempli peut représenter des jours de recherche en moins.</p></div>
+</main>
+<footer><div class="wrap"><span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel</span><span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel</span> · <a href="../"><span class="t-fr">Toutes les versions</span><span class="t-en">All versions</span></a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}</script>
+</body>
+</html>

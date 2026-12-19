@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr" data-tfr="OmniGen 0.3.37.24 — changelog" data-ten="OmniGen 0.3.37.24 — changelog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGen 0.3.37.24 — changelog</title>
+<meta name="description" content="OmniGen 0.3.37.24 changelog.">
+<meta property="og:title" content="OmniGen 0.3.37.24">
+<meta property="og:image" content="https://i.ytimg.com/vi/hlFPwIevl40/maxresdefault.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+
+.doc{padding:28px 20px 40px}
+.doc h2{margin-top:40px;color:var(--acc)}.doc h3{font-size:24px;margin:30px 0 10px}.doc h4{font-size:19px;margin:22px 0 8px}
+.doc p,.doc li{max-width:860px}.doc ul{padding:0;list-style:none}
+.doc li{position:relative;padding-left:22px;margin-bottom:9px}.doc li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.doc li.sub{margin-left:26px}.doc li.sub::before{background:var(--mut);width:7px;height:7px}
+.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:10px 0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:3px solid var(--acc);background:var(--bg2)}
+.doc table{border-collapse:collapse;margin:12px 0;font-size:15px}.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.doc th{background:var(--bg2)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="../versions/"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div class="photo" style="background-image:url('https://i.ytimg.com/vi/hlFPwIevl40/maxresdefault.jpg')" role="img" aria-label="OmniGen 0.3.37.24"></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.37.24 · <span class="t-fr">25 septembre 2026</span><span class="t-en">September 25, 2026</span></p>
+<h1><span class="t-fr">Bêta</span><span class="t-en">Beta</span></h1>
+<p class="btns"><a class="btn main" href="https://cdn.modrinth.com/data/CCiGFtRi/versions/cT4DcPI9/omnigen-v0.3.37.24-mc1.21.1-0.3.37.24.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="https://modrinth.com/mod/omniworld/version/0.3.37.24">Modrinth</a><a class="btn" href="https://www.youtube.com/watch?v=hlFPwIevl40"><span class="t-fr">Voir la vidéo</span><span class="t-en">Watch the video</span></a></p>
+</div></header>
+<main class="wrap doc">
+<div class="t-fr" lang="fr"><h4>Change Log 2.0</h4>
+<p><strong>La dernière version consacrée au LOD de l'Overworld.</strong> La suivante ouvrira le Nether.</p>
+<p>C'est aussi la plus grosse depuis la refonte voxel : le terrain lointain gagne ses hautes herbes, ses vraies couleurs de biome, sa lave, son éclairage, ses fonds marins et son relief. <strong>Les îles flottantes ne sont plus trouées.</strong> Et il tourne bien plus vite : de 18–30 images par seconde à <strong>plus de 100</strong>.</p>
+<blockquote><p>⚠️ <strong>Serveurs : mettez le jar à jour.</strong> Presque tout ce qui suit a besoin des deux côtés. Si le jar serveur n'est pas à jour, le client vous prévient désormais <strong>en rouge dans le tchat</strong> au lieu de vous laisser chercher.</p></blockquote>
+<blockquote><p>🔄 <strong>Les nouveautés visuelles sont de la DONNÉE.</strong> Les plantes, la lave, les couleurs et la lumière n'apparaissent que sur les chunks capturés depuis cette version. Votre terrain existant reste tel qu'il est jusqu'à ce qu'il soit recapturé — automatiquement quand vous circulez, ou d'un coup avec la nouvelle commande décrite plus bas.</p></blockquote>
+<hr>
+<h3>🏝️ Les îles flottantes ne sont plus trouées</h3>
+<p>Le bug le plus ancien du LOD : sous les îles flottantes, on voyait le ciel à travers le terrain, et la mer disparaissait juste en dessous. Trois causes empilées, toutes corrigées :</p>
+<ul><li><strong>La capture ratait la mer sous certaines îles.</strong> En cherchant le fond des grottes profondes, elle descendait dans le vide sous l'île et s'arrêtait juste au-dessus de la mer, selon l'altitude de l'île au bloc près. Ni surface, ni fond : un trou béant.</li><li><strong>La capture faisait confiance à la hauteur notée par le jeu</strong>, qui peut s'arrêter à la mer alors qu'une île flotte au-dessus. Le vrai sommet de chaque colonne est désormais vérifié.</li><li><strong>L'affichage jetait la mer dès qu'une île flottait au-dessus</strong>, même quand la donnée était juste.</li></ul>
+<blockquote><p>🔄 Le serveur remet à niveau tout seul les chunks déjà enregistrés (voir « Remise à niveau automatique ») : rien à faire.</p></blockquote>
+<hr>
+<h3>🌿 Les hautes herbes et les fleurs</h3>
+<p>Le terrain lointain n'affichait que des blocs pleins. Les hautes herbes, fleurs, pousses et champignons — tout ce qui se dessine en croix — étaient simplement absents : une plaine fleurie devenait une nappe verte unie.</p>
+<p>Ils sont là. Et comme ils coûtent cher en géométrie, leur densité <strong>décroît avec la distance</strong> : pleine près de vous, éclaircie au loin, avec un motif stable — une plante qui disparaît ne réapparaît pas en clignotant quand vous bougez.</p>
+<hr>
+<h3>🔥 La lave</h3>
+<p>Elle était capturée comme de l'eau. Un lac de lave au loin ressortait <strong>bleu</strong>.</p>
+<p>La cause était une seule ligne : la détection de surface acceptait n'importe quel fluide au lieu de l'eau seule. La lave a maintenant sa propre apparence, en blocs cubiques.</p>
+<hr>
+<h3>🎨 Les vraies couleurs de biome</h3>
+<p>En mode LOD forcé, l'herbe était uniforme partout. Or Minecraft ne l'est pas : une savane, une jungle et une taïga n'ont pas le même vert, et le passage de l'une à l'autre est un dégradé.</p>
+<p>Le serveur envoie désormais le <strong>biome</strong> de chaque zone, et le client en déduit la couleur.</p>
+<p><strong>Pourquoi le biome et pas la couleur.</strong> La première version envoyait du RVB, et toute la végétation est ressortie <strong>noire</strong> sur serveur dédié. Les couleurs d'herbe et de feuillage viennent d'un <em>colormap</em> — c'est-à-dire d'une <strong>texture</strong>, qui n'existe pas sur un serveur sans ressources graphiques. Le serveur répondait donc du zéro, en toute bonne foi.</p>
+<p>Le partage correct est celui-ci : le serveur détient la donnée de <strong>monde</strong> (quel biome, où), le client détient la donnée d'<strong>apparence</strong> (quelle couleur pour ce biome). En prime, <strong>un pack de ressources qui change la couleur de l'herbe est désormais respecté</strong> — ce que l'envoi de RVB interdisait.</p>
+<p>Trois précisions :</p>
+<ul><li><strong>Quatre échantillons par chunk</strong>, pas un seul. C'est la résolution native des biomes dans Minecraft (des blocs de 4×4). Les petits biomes ne sont plus avalés par leur voisin.</li><li><strong>Les transitions sont fondues</strong>, en 3D comme sur la carte. Un quad fusionné peut enjamber une frontière de biome : une teinte unique y dessinerait une ligne droite, quatre teintes aux coins la dissolvent.</li><li><strong>Rien à recapturer.</strong> La grille de biomes ne dépend que de la seed du monde — elle se calcule sans charger le moindre chunk.</li></ul>
+<hr>
+<h3>💡 La lumière</h3>
+<p>C'est le plus gros morceau de cette version, et celui dont il reste le plus à faire.</p>
+<p>Jusqu'ici, <strong>chaque sommet du terrain lointain était écrit en plein jour</strong>, en dur. Dehors, ça passait — la nuit assombrit tout globalement. Sous terre, non : la pierre réelle est noire, la nôtre était en plein soleil, et la différence sautait aux yeux à la jointure.</p>
+<p>Le terrain lointain porte maintenant <strong>sa propre lumière</strong>, mesurée à la capture. Les grottes, les fonds marins et les surplombs deviennent sombres.</p>
+<p>Plusieurs mécanismes s'y ajoutent :</p>
+<p><strong>Le dessous d'une tranche n'a pas la lumière de son dessus.</strong> Un plafond de grotte est le dessous d'une colonne qui monte jusqu'à la surface : les deux faces partageaient la même mesure, prise en plein air. Le plafond était donc éclairé comme un midi d'été.</p>
+<p><strong>Une face verticale prend la lumière de l'air qu'elle regarde</strong>, lue dans la colonne d'en face — et non celle mesurée au sommet de sa propre colonne, parfois cent blocs plus haut. Sans ça, deux colonnes voisines d'une même paroi pouvaient ressortir l'une noire et l'autre claire, selon ce qui les coiffait en surface.</p>
+<p><strong>La lumière est lissée par sommet</strong> : chaque sommet prend la moyenne des cellules qui le touchent, au lieu de recopier la sienne. C'est le <em>smooth lighting</em> de Minecraft, appliqué au terrain lointain — sans lui, l'éclairage apparaît en plaques à bords francs.</p>
+<p><strong>Votre client corrige ce qu'il traverse.</strong> Le serveur doit deviner l'éclairage au moment où il génère un chunk, avant que le moteur de lumière ait fini son travail. Votre client, lui, lit le vrai moteur de Minecraft. Les chunks que vous parcourez voient donc leur lumière relue, <strong>et conservée sur le disque</strong> : la zone reste corrigée pour toujours. Le serveur fait le même rattrapage de son côté, ce qui répare le décor <strong>pour tous les joueurs</strong>.</p>
+<blockquote><p>🚧 <strong>Ce n'est pas terminé, et autant le dire.</strong> Il subsiste des endroits où l'éclairage n'est pas celui qu'on attendrait, en particulier aux frontières de chunks et dans les grandes cavités. Le travail continuera dans une prochaine version.</p></blockquote>
+<hr>
+<h3>✨ Occlusion ambiante</h3>
+<p>Le terrain lointain était uniformément éclairé : une nappe plate, sans creux ni relief perçu.</p>
+<p>Les angles rentrants, le pied des falaises et le dessous des surplombs s'assombrissent désormais — c'est ce qui fait qu'un terrain cubique cesse d'avoir l'air en plastique.</p>
+<p><strong>Et ça marche avec tous les packs de shaders</strong>, y compris ceux qui ignorent l'existence d'OmniGen. L'effet est cuit dans la géométrie au moment où elle est construite, pas calculé à l'affichage : coût par image <strong>zéro</strong>, compatibilité totale.</p>
+<p>C'est un premier pas volontairement modeste. Si votre machine ne tient pas un pack de shaders complet, OmniGen vous en donne au moins ça.</p>
+<hr>
+<h3>⚡ Performances</h3>
+<h4>Côté client</h4>
+<div class="scroll"><table><thead><tr><th></th><th>avant</th><th>après</th></tr></thead><tbody><tr><td>FPS constatés</td><td>18 – 30</td><td><strong>100 – 120</strong></td></tr></tbody></table></div>
+<p>Le principal coupable était le nombre de faces dessinées. Les changements, dans l'ordre de leur effet :</p>
+<p><strong>Nouveaux paliers de détail par défaut</strong>, réglés à l'œil en jeu : bloc par bloc jusqu'à 30 chunks, puis un palier tous les 15 chunks, et les grands regroupements à partir de ~150 chunks. Plus de détail autour de vous qu'avant, et moins de géométrie au loin.</p>
+<p><strong>Texture allégée au loin.</strong> Au-delà du détail maximal, la texture est posée une fois par cellule au lieu d'une fois par bloc : quatre à neuf fois moins de géométrie, sans différence visible de loin.</p>
+<p><strong>Fusion des dessus au loin.</strong> Au-delà du terrain proche, les faces horizontales voisines de même altitude et même bloc sont fusionnées en un seul grand quad. Au plus près, on garde une face par bloc : c'est ce qui garde la texture nette, et la netteté a été préférée.</p>
+<p><strong>Le zoom n'affine plus que ce que regarde la lunette</strong> : fini les ~15 images par seconde au zoom.</p>
+<p><strong>Rattrapage après une reconstruction complète</strong> (changement de shaderpack, de réglage) : le terrain lointain revient bien plus vite.</p>
+<p><strong>Lecture correcte des chunks voisins.</strong> Un chunk dégradé ne parvenait pas à lire ses voisins : il émettait donc des faces de bordure qui auraient dû être masquées. Corrigé, avec un effet secondaire bienvenu sur la quantité de géométrie.</p>
+<p><strong>Densité des plantes</strong> décroissante avec la distance (voir plus haut).</p>
+<h4>Côté serveur</h4>
+<p>Le calcul des couleurs de biome faisait <strong>16 384 échantillonnages d'un seul bloc</strong>, sur le fil principal. Résultat : des ticks de 60 secondes, et le chien de garde qui tuait le serveur.</p>
+<p>Le travail est désormais <strong>étalé sur plusieurs ticks</strong>, avec un budget, et il <strong>cède le pas</strong> quand le serveur prend du retard. Colorer un horizon n'a aucune urgence ; un joueur qui subit des à-coups, si.</p>
+<p>Deux files internes comptaient leur longueur en <strong>parcourant tous leurs éléments</strong> — jusqu'à 130 000 — plusieurs fois par tick. À elles deux, elles pesaient plus que le déchargement des chunks de Minecraft.</p>
+<div class="scroll"><table><thead><tr><th></th><th>avant</th><th>après</th></tr></thead><tbody><tr><td>Cadence serveur</td><td>2,7 TPS</td><td><strong>20 TPS</strong></td></tr><tr><td>Marge sur le budget de tick</td><td>—</td><td><strong>80 %</strong></td></tr></tbody></table></div>
+<p>Et aussi : la recherche des chunks manquants autour des joueurs ne tourne plus sur le fil principal, et la recapture compte son budget en travail réel — une série d'échecs ne peut plus bloquer un tick.</p>
+<hr>
+<h3>🎛️ Régler soi-même la distance du détail</h3>
+<p><strong>Nouvel écran « Distance du détail »</strong> (Options avancées → Niveau de détail) : trois curseurs en chunks — détail maximal, détail moyen, terrain simplifié — et trois préréglages (Automatique, Performances, Qualité). Le compteur d'images par seconde s'affiche en direct pendant qu'on règle.</p>
+<p>Pour les curieux, le niveau Développeur donne accès à la table complète, palier par palier.</p>
+<hr>
+<h3>🔧 Capture plus profonde, et une commande pour rattraper</h3>
+<p>La capture s'arrêtait à une profondeur fixe sous la surface. Les grandes cavités et le dessous des îles flottantes tombaient dans le vide : on voyait <strong>à travers le monde</strong>.</p>
+<p>Elle descend maintenant jusqu'à ce que la coquille se referme, avec une sonde supplémentaire pour le relief caché.</p>
+<p>Et parce que tout cela est de la donnée, une commande permet de rattraper l'existant sans attendre :</p>
+<p>``<code> /omnigen recapture [rayon] </code>``</p>
+<p>Rayon en chunks, de 1 à 24, 6 par défaut. Les chunks sont recapturés <strong>et renvoyés</strong> aux clients — l'oubli de ce second geste avait été, à lui seul, la cause de plusieurs faux diagnostics.</p>
+<h4>Remise à niveau automatique</h4>
+<p>Chaque correctif de capture ne valait que pour les chunks capturés après lui. Désormais, <strong>le serveur repère tout seul les chunks enregistrés avec une ancienne capture et les refait par-dessus</strong>, dix à la fois, du plus proche du joueur au plus loin, en se mettant en pause dès que le serveur force. L'ancien terrain reste affiché jusqu'à l'arrivée du nouveau : aucun trou pendant l'opération. Comptez plusieurs heures pour un grand monde — sans rien faire.</p>
+<hr>
+<h3>🌊 L'océan et ses fonds</h3>
+<p>Le terrain lointain ne gardait que quarante blocs sous la surface. Sur un océan profond, le fond tombait dans le vide : on voyait <strong>le soleil à travers la mer</strong>.</p>
+<ul><li><strong>Le fond marin est capturé</strong> : la capture descend jusqu'au premier bloc sous l'eau, et part de là. Sous les îles, les icebergs et les monuments aussi — le toit d'un monument ne coupe plus le fond.</li><li><strong>Là où rien n'est encore capturé</strong>, un fond bleu très sombre ferme la vue au lieu d'un trou.</li><li><strong>Le fond s'assombrit avec la profondeur</strong>, comme dans le vrai jeu.</li><li><strong>L'eau lointaine est translucide partout.</strong> Elle devenait opaque, par plaques, sur les paliers les plus lointains.</li><li><strong>Fini les plaques d'eau carrées posées au-dessus de la mer.</strong> À la connexion à un serveur moddé, les blocs sont renumérotés : l'eau dormante était alors prise pour de l'eau qui coule, et dessinée en cubes.</li><li><strong>Les mares et les lacs</strong> situés sous le niveau de la mer apparaissent enfin.</li><li><strong>Les cascades et l'eau qui coule</strong> apparaissent au loin, au lieu de disparaître ou de devenir des plaques plates. Pour l'instant sous forme de cubes d'eau : un premier pas, à affiner.</li></ul>
+<hr>
+<h3>🕳️ Les grottes</h3>
+<ul><li><strong>Le fond des grandes grottes ouvertes</strong> disparaissait, remplacé par des trous couleur ciel. Les tranches pleines qui se touchent sont maintenant fusionnées avant d'être triées : la forme de la grotte est gardée entière.</li><li><strong>Les ouvertures profondes</strong> (crevasses, puits) sont suivies jusqu'à leur fond.</li><li><strong>Les parois s'assombrissent avec la profondeur</strong>, et plus aucune face ne sort d'un noir d'encre sans texture : on devine toujours la pierre.</li></ul>
+<hr>
+<h3>⚙️ Réglages</h3>
+<p>Les <strong>réglages par défaut ont changé</strong> : ce qui était réservé aux options avancées devient le comportement normal. Un réglage qui n'est jamais activé par défaut est un réglage que personne n'aura.</p>
+<p>Nouvelles bascules dans <strong>Options avancées → Lumière et shaders</strong>, toutes activées :</p>
+<div class="scroll"><table><thead><tr><th>Réglage</th><th>Ce qu'il fait</th></tr></thead><tbody><tr><td><strong>Lumière par tranche</strong></td><td>Le terrain lointain porte sa propre lumière</td></tr><tr><td><strong>Lumière lissée</strong></td><td>Moyenne par sommet — supprime les plaques à bords francs</td></tr><tr><td><strong>Lumière des flancs</strong></td><td>Une face prend la lumière de l'air qu'elle regarde</td></tr><tr><td><strong>Lumière relue par le client</strong></td><td>Correction persistée des chunks que vous traversez</td></tr><tr><td><strong>Occlusion ambiante</strong></td><td>Creux et angles rentrants assombris</td></tr><tr><td><strong>Mipmaps du terrain lointain</strong></td><td>Atténue le grésillement des textures au loin</td></tr></tbody></table></div>
+<p>Le texte d'aide de cet écran <strong>revient à la ligne</strong> au lieu de déborder de l'écran — il tenait sur une seule ligne centrée depuis sa création.</p>
+<hr>
+<h3>🔗 Liens</h3>
+<p>Trois boutons dans les options d'OmniGen : la chaîne YouTube, la page Modrinth et le serveur Discord. Chacun passe par l'écran de confirmation de Minecraft — aucun lien ne s'ouvre sans votre accord.</p>
+<hr>
+<h3>🧱 Chaque bloc à sa vraie forme</h3>
+<p>Le terrain lointain ne savait dessiner qu'une chose : un pavé. Un tapis de mousse devenait un <strong>bloc</strong> de mousse, une couche de neige un bloc de neige, un nénuphar une <strong>croix</strong> plantée dans l'eau, et une barrière était purement <strong>omise</strong> — parce qu'un mur de pierre continu à la place d'une balustrade est pire que rien.</p>
+<p>Ils ont tous leur forme, maintenant. Et pas une forme approchée à la main : <strong>celle que le bloc déclare lui-même</strong>. Minecraft sait quelle place occupe chacun de ses blocs ; il suffisait de le lui demander. Ça vaut donc aussi pour les blocs des mods, sans aucune liste à tenir à jour.</p>
+<p><strong>Et surtout, le terrain lointain transporte désormais l'ÉTAT du bloc, pas seulement son identité.</strong> C'est le changement de fond de cette version. Jusqu'ici on stockait « ceci est un escalier » ; on stocke maintenant « ceci est un escalier tourné vers le nord, moitié haute ». Le renderer peut alors lire le <strong>modèle</strong> que Minecraft a déjà cuit pour cet état précis — une barrière avec ses bras, une dalle du bon côté, un escalier dans le bon sens.</p>
+<p>Trois précisions :</p>
+<ul><li><strong>Ça ne coûte pas un octet de plus.</strong> L'identifiant d'état tient dans le même entier que l'identifiant de bloc — c'est celui qu'emploie le protocole réseau de Minecraft lui-même. Et le tableau n'est transmis que si au moins un bloc du chunk n'est pas à son état par défaut : un chunk de terrain nu ne coûte rien.</li><li><strong>Le vrai modèle est réservé au champ proche.</strong> Un cube fait six faces, une barrière avec ses bras une trentaine. Au-delà, on redessine des boîtes — à cette distance, personne ne voit la différence.</li><li><strong>Rien à recapturer pour que ça n'empire pas.</strong> Les chunks capturés avant cette version s'affichent exactement comme hier, et gagnent leur forme à leur prochaine capture.</li></ul>
+<p>Deux limites assumées : la neige est vue à <strong>une</strong> couche, et les <strong>dalles restent des cubes</strong>. Une dalle haute dessinée en bas laisserait un trou à hauteur d'œil, là où un cube n'en laisse aucun — quand on ignore l'orientation, le mensonge le moins coûteux est celui qui ne creuse pas.</p>
+<p><strong>Les blocs décoratifs des mods sont de retour</strong>, eux aussi, dès lors qu'on sait les dessiner. Restent masqués ceux dont le sens tient à leur <strong>contenu</strong> et non à leur forme — un panneau d'affichage de Create rendu sans son texte n'est pas approximatif, il est faux.</p>
+<hr>
+<h3>📏 Le bloc-parfait ne dépend plus de votre altitude</h3>
+<p>En prenant de la hauteur, le terrain proche se mettait à grossir par paliers — puis, près du plafond du monde, <strong>toute la carte basculait d'un coup en cellules de 2×2</strong>, pour quelques blocs de montée.</p>
+<p>La cause : l'altitude était comptée comme de la distance, et ajoutée à <strong>tous</strong> les chunks — y compris celui qui est sous vos pieds. À y=255, le terrain à vos pieds était traité comme s'il était à vingt chunks.</p>
+<p>Ce poids a une vraie raison d'exister : vu d'avion, la surface visible explose et il faut dégrader plus vite. Mais il n'a aucune raison de dégrader ce qui est à deux pas. <strong>Les seize chunks autour de vous sont désormais bloc-par-bloc, sans condition</strong> — ni altitude, ni zoom, ni hystérésis. Au-delà, le poids de l'altitude fait son travail comme avant.</p>
+<hr>
+<h3>🔌 La lumière traverse enfin les frontières de chunk</h3>
+<p>En creusant une galerie, le fond du tunnel restait <strong>en plein jour</strong> pendant que le reste s'assombrissait correctement — définitivement, pas seulement en retard.</p>
+<p>Casser un bloc ouvre un passage à la lumière, et on ne rafraîchissait que <strong>quatre blocs</strong> autour de la pioche. La lumière de Minecraft porte à quinze, et bien plus loin dans un couloir qui la canalise. Tout ce qui était au-delà gardait la valeur mesurée avant que le tunnel existe.</p>
+<p>Élargir naïvement aurait relancé une recapture complète à chaque coup de pioche. On a donc séparé les deux besoins, qui n'avaient aucune raison de partager le même mécanisme : la <strong>géométrie</strong> ne change qu'au bloc cassé ; la <strong>lumière</strong> est relue sur tout le voisinage, sans rescanner le moindre bloc.</p>
+<p><strong>Et la nuit atteint enfin le terrain lointain quand vous jouez sans shaderpack.</strong> La modulation jour/nuit était purement coupée hors Iris — un raccourci écrit du point de vue d'un shaderpack, qui fait ce travail lui-même, et qui ne disait rien du cas où il n'y en a pas.</p>
+<hr>
+<h3>⚡ Démarrage et journal</h3>
+<p><strong>La connexion ne bloque plus le serveur.</strong> La recette de génération était construite sur le fil principal au premier login : deux secondes et demie de serveur figé, et un « Can't keep up » dans la console. Elle est préchauffée en arrière-plan, en priorité minimale.</p>
+<p><strong>Le journal ne se noie plus.</strong> Le bilan de recapture s'imprimait à chaque passe de rattrapage automatique — une centaine de fois en trois minutes. Il ne parle plus que quand quelque chose de réel s'est passé.</p>
+<p><strong><code>BUILD CHECK</code> affiche l'heure de compilation du jar.</strong> Savoir si le client et le serveur tournent sur le même build était devenu une devinette ; c'est désormais une ligne à comparer.</p>
+<hr>
+<h3>🎬 Affichage</h3>
+<ul><li><strong>Les mobs vus de loin ne sont plus coupés en deux</strong>, surtout en volant haut : le sol lointain passait devant leurs jambes. (Sans shaderpack pour l'instant.)</li><li><strong>Changer de shaderpack en pleine partie</strong> ne fait plus disparaître le terrain lointain, ni ne le déforme en grandes nappes étirées.</li><li><strong>Le terrain lointain ne disparaît plus au démarrage</strong> en ne laissant que la mer : il lui manquait ses textures dès qu'aucune zone vide n'était à l'écran.</li><li><strong>F3+T et le changement de pack de ressources</strong> remettent le terrain lointain à jour.</li><li><strong>Le haut des flancs des blocs d'herbe</strong> prend la couleur du biome, comme sur les vrais blocs.</li><li><strong>Sapins et bouleaux</strong> gardent leur couleur fixe ; <strong>les cerisiers</strong> ne sortent plus vert olive.</li><li><strong>L'animation de remontée</strong> ne se joue plus qu'à la première apparition d'une zone.</li><li><strong>Les hautes herbes ne clignotent plus</strong> sous shaderpack. <strong>Clôtures et murets</strong> sont affichés par défaut.</li></ul>
+<hr>
+<h3>🧹 L'ancien LOD « peinture » est retiré</h3>
+<p>Le premier moteur du terrain lointain — des plaques colorées plates — tournait encore dans le mod, coupé mais présent, avec ses réglages. Il est retiré, avec ses quatre bascules. Le menu passe à <strong>75 réglages</strong>, et les outils de diagnostic (table des paliers, sonde de colonne, shader de fondu) sont rangés au niveau Développeur.</p>
+<hr>
+<h3>🐛 Corrections</h3>
+<p><strong>Océan saumon au crépuscule.</strong> La valeur « plein jour » écrivait une lumière de ciel <strong>et</strong> de bloc au maximum. Or la lumière de bloc est chaude : tout l'océan virait au rose. « Plein jour » ne veut pas dire « toutes les lumières au maximum » — les deux canaux ont des couleurs différentes.</p>
+<p><strong>Feuilles de cerisier vertes.</strong> Les feuilles sans résolveur de couleur recevaient la teinte du feuillage — précisément celles qui ne doivent pas être teintées.</p>
+<p><strong>Blocs de terre noirs en plein champ.</strong> Une colonne exposée au ciel pouvait être capturée avec un éclairage à zéro, si le moteur de lumière n'avait pas encore propagé. Une tranche qui n'a rien au-dessus d'elle voit le ciel, par définition : on ne le devine plus, on le déduit.</p>
+<p><strong>Le LOD ne se mettait pas à jour quand vous cassiez un bloc</strong>, ou se remettait en plein jour en le faisant.</p>
+<p><strong>La carte affamait le terrain.</strong> Les deux partageaient une seule file de demandes de couleurs, et la carte la monopolisait.</p>
+<p><strong>Rechargement en boucle</strong> à l'arrivée des couleurs : le problème n'était pas la fréquence mais la <strong>portée</strong> — on reconstruisait tout le terrain pour une région.</p>
+<p><strong>Les couleurs disparaissaient</strong> après un nettoyage de cache, définitivement pour la session.</p>
+<p><strong>Les recaptures n'étaient pas sauvegardées</strong> : l'écran se mettait à jour, le disque non. Au redémarrage du serveur, tout revenait à l'état d'avant.</p>
+<p><strong>Déconnexion au chargement d'une région</strong> (« 20 611 octets en trop ») : encodage et décodage d'un même paquet ne variaient pas ensemble.</p>
+<p><strong>Ralentissements à la connexion</strong> : une clé de suivi provoquait des collisions massives dans une table d'un million et demi d'entrées.</p>
+<p><strong>Réglage changé, terrain en damier</strong> : après un clic dans le menu, des morceaux construits avec l'ancien réglage restaient affichés pour de bon.</p>
+<p><strong>Des centaines d'erreurs OpenGL par minute</strong> dans le journal (« VAO names must be generated ») : l'eau d'une zone refaite était dessinée avec un tampon déjà détruit. Au passage, un léger scintillement de l'eau disparaît.</p>
+<p><strong>Et aussi</strong> : lacs opaques près des arbres ; eau proche un demi-bloc trop basse sous shaderpack ; murs de 25 blocs plantés au milieu du terrain lointain ; distance automatique trompée sous shaderpack ; eau grise après un long déplacement ; couleurs de biome qui ne revenaient pas après un passage en teinte par défaut.</p>
+<hr>
+<h3>🚧 Connu, et à améliorer</h3>
+<ul><li><strong>Cascades</strong> : dessinées en cubes d'eau pour l'instant.</li><li><strong>Grottes vues de loin</strong> : il reste des défauts visuels et de lumière.</li><li><strong>En solo sur un monde neuf</strong>, les couleurs de biome peuvent mettre quelques minutes à arriver (l'herbe reste brune puis verdit) pendant que le mod génère et capture en même temps.</li><li><strong>Sous shaderpack</strong>, les mobs lointains peuvent encore être coupés par le terrain.</li></ul>
+<hr></div>
+<div class="t-en" lang="en"><p class="plus">This changelog is shown exactly as published on Modrinth (mostly in French).</p><h4>Change Log 2.0</h4>
+<h2>OmniGen 0.3.37.24</h2>
+<p><strong>La dernière version consacrée au LOD de l'Overworld.</strong> La suivante ouvrira le Nether.</p>
+<p>C'est aussi la plus grosse depuis la refonte voxel : le terrain lointain gagne ses hautes herbes, ses vraies couleurs de biome, sa lave, son éclairage, ses fonds marins et son relief. <strong>Les îles flottantes ne sont plus trouées.</strong> Et il tourne bien plus vite : de 18–30 images par seconde à <strong>plus de 100</strong>.</p>
+<blockquote><p>⚠️ <strong>Serveurs : mettez le jar à jour.</strong> Presque tout ce qui suit a besoin des deux côtés. Si le jar serveur n'est pas à jour, le client vous prévient désormais <strong>en rouge dans le tchat</strong> au lieu de vous laisser chercher.</p></blockquote>
+<blockquote><p>🔄 <strong>Les nouveautés visuelles sont de la DONNÉE.</strong> Les plantes, la lave, les couleurs et la lumière n'apparaissent que sur les chunks capturés depuis cette version. Votre terrain existant reste tel qu'il est jusqu'à ce qu'il soit recapturé — automatiquement quand vous circulez, ou d'un coup avec la nouvelle commande décrite plus bas.</p></blockquote>
+<hr>
+<h3>🏝️ Les îles flottantes ne sont plus trouées</h3>
+<p>Le bug le plus ancien du LOD : sous les îles flottantes, on voyait le ciel à travers le terrain, et la mer disparaissait juste en dessous. Trois causes empilées, toutes corrigées :</p>
+<ul><li><strong>La capture ratait la mer sous certaines îles.</strong> En cherchant le fond des grottes profondes, elle descendait dans le vide sous l'île et s'arrêtait juste au-dessus de la mer, selon l'altitude de l'île au bloc près. Ni surface, ni fond : un trou béant.</li><li><strong>La capture faisait confiance à la hauteur notée par le jeu</strong>, qui peut s'arrêter à la mer alors qu'une île flotte au-dessus. Le vrai sommet de chaque colonne est désormais vérifié.</li><li><strong>L'affichage jetait la mer dès qu'une île flottait au-dessus</strong>, même quand la donnée était juste.</li></ul>
+<blockquote><p>🔄 Le serveur remet à niveau tout seul les chunks déjà enregistrés (voir « Remise à niveau automatique ») : rien à faire.</p></blockquote>
+<hr>
+<h3>🌿 Les hautes herbes et les fleurs</h3>
+<p>Le terrain lointain n'affichait que des blocs pleins. Les hautes herbes, fleurs, pousses et champignons — tout ce qui se dessine en croix — étaient simplement absents : une plaine fleurie devenait une nappe verte unie.</p>
+<p>Ils sont là. Et comme ils coûtent cher en géométrie, leur densité <strong>décroît avec la distance</strong> : pleine près de vous, éclaircie au loin, avec un motif stable — une plante qui disparaît ne réapparaît pas en clignotant quand vous bougez.</p>
+<hr>
+<h3>🔥 La lave</h3>
+<p>Elle était capturée comme de l'eau. Un lac de lave au loin ressortait <strong>bleu</strong>.</p>
+<p>La cause était une seule ligne : la détection de surface acceptait n'importe quel fluide au lieu de l'eau seule. La lave a maintenant sa propre apparence, en blocs cubiques.</p>
+<hr>
+<h3>🎨 Les vraies couleurs de biome</h3>
+<p>En mode LOD forcé, l'herbe était uniforme partout. Or Minecraft ne l'est pas : une savane, une jungle et une taïga n'ont pas le même vert, et le passage de l'une à l'autre est un dégradé.</p>
+<p>Le serveur envoie désormais le <strong>biome</strong> de chaque zone, et le client en déduit la couleur.</p>
+<p><strong>Pourquoi le biome et pas la couleur.</strong> La première version envoyait du RVB, et toute la végétation est ressortie <strong>noire</strong> sur serveur dédié. Les couleurs d'herbe et de feuillage viennent d'un <em>colormap</em> — c'est-à-dire d'une <strong>texture</strong>, qui n'existe pas sur un serveur sans ressources graphiques. Le serveur répondait donc du zéro, en toute bonne foi.</p>
+<p>Le partage correct est celui-ci : le serveur détient la donnée de <strong>monde</strong> (quel biome, où), le client détient la donnée d'<strong>apparence</strong> (quelle couleur pour ce biome). En prime, <strong>un pack de ressources qui change la couleur de l'herbe est désormais respecté</strong> — ce que l'envoi de RVB interdisait.</p>
+<p>Trois précisions :</p>
+<ul><li><strong>Quatre échantillons par chunk</strong>, pas un seul. C'est la résolution native des biomes dans Minecraft (des blocs de 4×4). Les petits biomes ne sont plus avalés par leur voisin.</li><li><strong>Les transitions sont fondues</strong>, en 3D comme sur la carte. Un quad fusionné peut enjamber une frontière de biome : une teinte unique y dessinerait une ligne droite, quatre teintes aux coins la dissolvent.</li><li><strong>Rien à recapturer.</strong> La grille de biomes ne dépend que de la seed du monde — elle se calcule sans charger le moindre chunk.</li></ul>
+<hr>
+<h3>💡 La lumière</h3>
+<p>C'est le plus gros morceau de cette version, et celui dont il reste le plus à faire.</p>
+<p>Jusqu'ici, <strong>chaque sommet du terrain lointain était écrit en plein jour</strong>, en dur. Dehors, ça passait — la nuit assombrit tout globalement. Sous terre, non : la pierre réelle est noire, la nôtre était en plein soleil, et la différence sautait aux yeux à la jointure.</p>
+<p>Le terrain lointain porte maintenant <strong>sa propre lumière</strong>, mesurée à la capture. Les grottes, les fonds marins et les surplombs deviennent sombres.</p>
+<p>Plusieurs mécanismes s'y ajoutent :</p>
+<p><strong>Le dessous d'une tranche n'a pas la lumière de son dessus.</strong> Un plafond de grotte est le dessous d'une colonne qui monte jusqu'à la surface : les deux faces partageaient la même mesure, prise en plein air. Le plafond était donc éclairé comme un midi d'été.</p>
+<p><strong>Une face verticale prend la lumière de l'air qu'elle regarde</strong>, lue dans la colonne d'en face — et non celle mesurée au sommet de sa propre colonne, parfois cent blocs plus haut. Sans ça, deux colonnes voisines d'une même paroi pouvaient ressortir l'une noire et l'autre claire, selon ce qui les coiffait en surface.</p>
+<p><strong>La lumière est lissée par sommet</strong> : chaque sommet prend la moyenne des cellules qui le touchent, au lieu de recopier la sienne. C'est le <em>smooth lighting</em> de Minecraft, appliqué au terrain lointain — sans lui, l'éclairage apparaît en plaques à bords francs.</p>
+<p><strong>Votre client corrige ce qu'il traverse.</strong> Le serveur doit deviner l'éclairage au moment où il génère un chunk, avant que le moteur de lumière ait fini son travail. Votre client, lui, lit le vrai moteur de Minecraft. Les chunks que vous parcourez voient donc leur lumière relue, <strong>et conservée sur le disque</strong> : la zone reste corrigée pour toujours. Le serveur fait le même rattrapage de son côté, ce qui répare le décor <strong>pour tous les joueurs</strong>.</p>
+<blockquote><p>🚧 <strong>Ce n'est pas terminé, et autant le dire.</strong> Il subsiste des endroits où l'éclairage n'est pas celui qu'on attendrait, en particulier aux frontières de chunks et dans les grandes cavités. Le travail continuera dans une prochaine version.</p></blockquote>
+<hr>
+<h3>✨ Occlusion ambiante</h3>
+<p>Le terrain lointain était uniformément éclairé : une nappe plate, sans creux ni relief perçu.</p>
+<p>Les angles rentrants, le pied des falaises et le dessous des surplombs s'assombrissent désormais — c'est ce qui fait qu'un terrain cubique cesse d'avoir l'air en plastique.</p>
+<p><strong>Et ça marche avec tous les packs de shaders</strong>, y compris ceux qui ignorent l'existence d'OmniGen. L'effet est cuit dans la géométrie au moment où elle est construite, pas calculé à l'affichage : coût par image <strong>zéro</strong>, compatibilité totale.</p>
+<p>C'est un premier pas volontairement modeste. Si votre machine ne tient pas un pack de shaders complet, OmniGen vous en donne au moins ça.</p>
+<hr>
+<h3>⚡ Performances</h3>
+<h4>Côté client</h4>
+<div class="scroll"><table><thead><tr><th></th><th>avant</th><th>après</th></tr></thead><tbody><tr><td>FPS constatés</td><td>18 – 30</td><td><strong>100 – 120</strong></td></tr></tbody></table></div>
+<p>Le principal coupable était le nombre de faces dessinées. Les changements, dans l'ordre de leur effet :</p>
+<p><strong>Nouveaux paliers de détail par défaut</strong>, réglés à l'œil en jeu : bloc par bloc jusqu'à 30 chunks, puis un palier tous les 15 chunks, et les grands regroupements à partir de ~150 chunks. Plus de détail autour de vous qu'avant, et moins de géométrie au loin.</p>
+<p><strong>Texture allégée au loin.</strong> Au-delà du détail maximal, la texture est posée une fois par cellule au lieu d'une fois par bloc : quatre à neuf fois moins de géométrie, sans différence visible de loin.</p>
+<p><strong>Fusion des dessus au loin.</strong> Au-delà du terrain proche, les faces horizontales voisines de même altitude et même bloc sont fusionnées en un seul grand quad. Au plus près, on garde une face par bloc : c'est ce qui garde la texture nette, et la netteté a été préférée.</p>
+<p><strong>Le zoom n'affine plus que ce que regarde la lunette</strong> : fini les ~15 images par seconde au zoom.</p>
+<p><strong>Rattrapage après une reconstruction complète</strong> (changement de shaderpack, de réglage) : le terrain lointain revient bien plus vite.</p>
+<p><strong>Lecture correcte des chunks voisins.</strong> Un chunk dégradé ne parvenait pas à lire ses voisins : il émettait donc des faces de bordure qui auraient dû être masquées. Corrigé, avec un effet secondaire bienvenu sur la quantité de géométrie.</p>
+<p><strong>Densité des plantes</strong> décroissante avec la distance (voir plus haut).</p>
+<h4>Côté serveur</h4>
+<p>Le calcul des couleurs de biome faisait <strong>16 384 échantillonnages d'un seul bloc</strong>, sur le fil principal. Résultat : des ticks de 60 secondes, et le chien de garde qui tuait le serveur.</p>
+<p>Le travail est désormais <strong>étalé sur plusieurs ticks</strong>, avec un budget, et il <strong>cède le pas</strong> quand le serveur prend du retard. Colorer un horizon n'a aucune urgence ; un joueur qui subit des à-coups, si.</p>
+<p>Deux files internes comptaient leur longueur en <strong>parcourant tous leurs éléments</strong> — jusqu'à 130 000 — plusieurs fois par tick. À elles deux, elles pesaient plus que le déchargement des chunks de Minecraft.</p>
+<div class="scroll"><table><thead><tr><th></th><th>avant</th><th>après</th></tr></thead><tbody><tr><td>Cadence serveur</td><td>2,7 TPS</td><td><strong>20 TPS</strong></td></tr><tr><td>Marge sur le budget de tick</td><td>—</td><td><strong>80 %</strong></td></tr></tbody></table></div>
+<p>Et aussi : la recherche des chunks manquants autour des joueurs ne tourne plus sur le fil principal, et la recapture compte son budget en travail réel — une série d'échecs ne peut plus bloquer un tick.</p>
+<hr>
+<h3>🎛️ Régler soi-même la distance du détail</h3>
+<p><strong>Nouvel écran « Distance du détail »</strong> (Options avancées → Niveau de détail) : trois curseurs en chunks — détail maximal, détail moyen, terrain simplifié — et trois préréglages (Automatique, Performances, Qualité). Le compteur d'images par seconde s'affiche en direct pendant qu'on règle.</p>
+<p>Pour les curieux, le niveau Développeur donne accès à la table complète, palier par palier.</p>
+<hr>
+<h3>🔧 Capture plus profonde, et une commande pour rattraper</h3>
+<p>La capture s'arrêtait à une profondeur fixe sous la surface. Les grandes cavités et le dessous des îles flottantes tombaient dans le vide : on voyait <strong>à travers le monde</strong>.</p>
+<p>Elle descend maintenant jusqu'à ce que la coquille se referme, avec une sonde supplémentaire pour le relief caché.</p>
+<p>Et parce que tout cela est de la donnée, une commande permet de rattraper l'existant sans attendre :</p>
+<p>``<code> /omnigen recapture [rayon] </code>``</p>
+<p>Rayon en chunks, de 1 à 24, 6 par défaut. Les chunks sont recapturés <strong>et renvoyés</strong> aux clients — l'oubli de ce second geste avait été, à lui seul, la cause de plusieurs faux diagnostics.</p>
+<h4>Remise à niveau automatique</h4>
+<p>Chaque correctif de capture ne valait que pour les chunks capturés après lui. Désormais, <strong>le serveur repère tout seul les chunks enregistrés avec une ancienne capture et les refait par-dessus</strong>, dix à la fois, du plus proche du joueur au plus loin, en se mettant en pause dès que le serveur force. L'ancien terrain reste affiché jusqu'à l'arrivée du nouveau : aucun trou pendant l'opération. Comptez plusieurs heures pour un grand monde — sans rien faire.</p>
+<hr>
+<h3>🌊 L'océan et ses fonds</h3>
+<p>Le terrain lointain ne gardait que quarante blocs sous la surface. Sur un océan profond, le fond tombait dans le vide : on voyait <strong>le soleil à travers la mer</strong>.</p>
+<ul><li><strong>Le fond marin est capturé</strong> : la capture descend jusqu'au premier bloc sous l'eau, et part de là. Sous les îles, les icebergs et les monuments aussi — le toit d'un monument ne coupe plus le fond.</li><li><strong>Là où rien n'est encore capturé</strong>, un fond bleu très sombre ferme la vue au lieu d'un trou.</li><li><strong>Le fond s'assombrit avec la profondeur</strong>, comme dans le vrai jeu.</li><li><strong>L'eau lointaine est translucide partout.</strong> Elle devenait opaque, par plaques, sur les paliers les plus lointains.</li><li><strong>Fini les plaques d'eau carrées posées au-dessus de la mer.</strong> À la connexion à un serveur moddé, les blocs sont renumérotés : l'eau dormante était alors prise pour de l'eau qui coule, et dessinée en cubes.</li><li><strong>Les mares et les lacs</strong> situés sous le niveau de la mer apparaissent enfin.</li><li><strong>Les cascades et l'eau qui coule</strong> apparaissent au loin, au lieu de disparaître ou de devenir des plaques plates. Pour l'instant sous forme de cubes d'eau : un premier pas, à affiner.</li></ul>
+<hr>
+<h3>🕳️ Les grottes</h3>
+<ul><li><strong>Le fond des grandes grottes ouvertes</strong> disparaissait, remplacé par des trous couleur ciel. Les tranches pleines qui se touchent sont maintenant fusionnées avant d'être triées : la forme de la grotte est gardée entière.</li><li><strong>Les ouvertures profondes</strong> (crevasses, puits) sont suivies jusqu'à leur fond.</li><li><strong>Les parois s'assombrissent avec la profondeur</strong>, et plus aucune face ne sort d'un noir d'encre sans texture : on devine toujours la pierre.</li></ul>
+<hr>
+<h3>⚙️ Réglages</h3>
+<p>Les <strong>réglages par défaut ont changé</strong> : ce qui était réservé aux options avancées devient le comportement normal. Un réglage qui n'est jamais activé par défaut est un réglage que personne n'aura.</p>
+<p>Nouvelles bascules dans <strong>Options avancées → Lumière et shaders</strong>, toutes activées :</p>
+<div class="scroll"><table><thead><tr><th>Réglage</th><th>Ce qu'il fait</th></tr></thead><tbody><tr><td><strong>Lumière par tranche</strong></td><td>Le terrain lointain porte sa propre lumière</td></tr><tr><td><strong>Lumière lissée</strong></td><td>Moyenne par sommet — supprime les plaques à bords francs</td></tr><tr><td><strong>Lumière des flancs</strong></td><td>Une face prend la lumière de l'air qu'elle regarde</td></tr><tr><td><strong>Lumière relue par le client</strong></td><td>Correction persistée des chunks que vous traversez</td></tr><tr><td><strong>Occlusion ambiante</strong></td><td>Creux et angles rentrants assombris</td></tr><tr><td><strong>Mipmaps du terrain lointain</strong></td><td>Atténue le grésillement des textures au loin</td></tr></tbody></table></div>
+<p>Le texte d'aide de cet écran <strong>revient à la ligne</strong> au lieu de déborder de l'écran — il tenait sur une seule ligne centrée depuis sa création.</p>
+<hr>
+<h3>🔗 Liens</h3>
+<p>Trois boutons dans les options d'OmniGen : la chaîne YouTube, la page Modrinth et le serveur Discord. Chacun passe par l'écran de confirmation de Minecraft — aucun lien ne s'ouvre sans votre accord.</p>
+<hr>
+<h3>🧱 Chaque bloc à sa vraie forme</h3>
+<p>Le terrain lointain ne savait dessiner qu'une chose : un pavé. Un tapis de mousse devenait un <strong>bloc</strong> de mousse, une couche de neige un bloc de neige, un nénuphar une <strong>croix</strong> plantée dans l'eau, et une barrière était purement <strong>omise</strong> — parce qu'un mur de pierre continu à la place d'une balustrade est pire que rien.</p>
+<p>Ils ont tous leur forme, maintenant. Et pas une forme approchée à la main : <strong>celle que le bloc déclare lui-même</strong>. Minecraft sait quelle place occupe chacun de ses blocs ; il suffisait de le lui demander. Ça vaut donc aussi pour les blocs des mods, sans aucune liste à tenir à jour.</p>
+<p><strong>Et surtout, le terrain lointain transporte désormais l'ÉTAT du bloc, pas seulement son identité.</strong> C'est le changement de fond de cette version. Jusqu'ici on stockait « ceci est un escalier » ; on stocke maintenant « ceci est un escalier tourné vers le nord, moitié haute ». Le renderer peut alors lire le <strong>modèle</strong> que Minecraft a déjà cuit pour cet état précis — une barrière avec ses bras, une dalle du bon côté, un escalier dans le bon sens.</p>
+<p>Trois précisions :</p>
+<ul><li><strong>Ça ne coûte pas un octet de plus.</strong> L'identifiant d'état tient dans le même entier que l'identifiant de bloc — c'est celui qu'emploie le protocole réseau de Minecraft lui-même. Et le tableau n'est transmis que si au moins un bloc du chunk n'est pas à son état par défaut : un chunk de terrain nu ne coûte rien.</li><li><strong>Le vrai modèle est réservé au champ proche.</strong> Un cube fait six faces, une barrière avec ses bras une trentaine. Au-delà, on redessine des boîtes — à cette distance, personne ne voit la différence.</li><li><strong>Rien à recapturer pour que ça n'empire pas.</strong> Les chunks capturés avant cette version s'affichent exactement comme hier, et gagnent leur forme à leur prochaine capture.</li></ul>
+<p>Deux limites assumées : la neige est vue à <strong>une</strong> couche, et les <strong>dalles restent des cubes</strong>. Une dalle haute dessinée en bas laisserait un trou à hauteur d'œil, là où un cube n'en laisse aucun — quand on ignore l'orientation, le mensonge le moins coûteux est celui qui ne creuse pas.</p>
+<p><strong>Les blocs décoratifs des mods sont de retour</strong>, eux aussi, dès lors qu'on sait les dessiner. Restent masqués ceux dont le sens tient à leur <strong>contenu</strong> et non à leur forme — un panneau d'affichage de Create rendu sans son texte n'est pas approximatif, il est faux.</p>
+<hr>
+<h3>📏 Le bloc-parfait ne dépend plus de votre altitude</h3>
+<p>En prenant de la hauteur, le terrain proche se mettait à grossir par paliers — puis, près du plafond du monde, <strong>toute la carte basculait d'un coup en cellules de 2×2</strong>, pour quelques blocs de montée.</p>
+<p>La cause : l'altitude était comptée comme de la distance, et ajoutée à <strong>tous</strong> les chunks — y compris celui qui est sous vos pieds. À y=255, le terrain à vos pieds était traité comme s'il était à vingt chunks.</p>
+<p>Ce poids a une vraie raison d'exister : vu d'avion, la surface visible explose et il faut dégrader plus vite. Mais il n'a aucune raison de dégrader ce qui est à deux pas. <strong>Les seize chunks autour de vous sont désormais bloc-par-bloc, sans condition</strong> — ni altitude, ni zoom, ni hystérésis. Au-delà, le poids de l'altitude fait son travail comme avant.</p>
+<hr>
+<h3>🔌 La lumière traverse enfin les frontières de chunk</h3>
+<p>En creusant une galerie, le fond du tunnel restait <strong>en plein jour</strong> pendant que le reste s'assombrissait correctement — définitivement, pas seulement en retard.</p>
+<p>Casser un bloc ouvre un passage à la lumière, et on ne rafraîchissait que <strong>quatre blocs</strong> autour de la pioche. La lumière de Minecraft porte à quinze, et bien plus loin dans un couloir qui la canalise. Tout ce qui était au-delà gardait la valeur mesurée avant que le tunnel existe.</p>
+<p>Élargir naïvement aurait relancé une recapture complète à chaque coup de pioche. On a donc séparé les deux besoins, qui n'avaient aucune raison de partager le même mécanisme : la <strong>géométrie</strong> ne change qu'au bloc cassé ; la <strong>lumière</strong> est relue sur tout le voisinage, sans rescanner le moindre bloc.</p>
+<p><strong>Et la nuit atteint enfin le terrain lointain quand vous jouez sans shaderpack.</strong> La modulation jour/nuit était purement coupée hors Iris — un raccourci écrit du point de vue d'un shaderpack, qui fait ce travail lui-même, et qui ne disait rien du cas où il n'y en a pas.</p>
+<hr>
+<h3>⚡ Démarrage et journal</h3>
+<p><strong>La connexion ne bloque plus le serveur.</strong> La recette de génération était construite sur le fil principal au premier login : deux secondes et demie de serveur figé, et un « Can't keep up » dans la console. Elle est préchauffée en arrière-plan, en priorité minimale.</p>
+<p><strong>Le journal ne se noie plus.</strong> Le bilan de recapture s'imprimait à chaque passe de rattrapage automatique — une centaine de fois en trois minutes. Il ne parle plus que quand quelque chose de réel s'est passé.</p>
+<p><strong><code>BUILD CHECK</code> affiche l'heure de compilation du jar.</strong> Savoir si le client et le serveur tournent sur le même build était devenu une devinette ; c'est désormais une ligne à comparer.</p>
+<hr>
+<h3>🎬 Affichage</h3>
+<ul><li><strong>Les mobs vus de loin ne sont plus coupés en deux</strong>, surtout en volant haut : le sol lointain passait devant leurs jambes. (Sans shaderpack pour l'instant.)</li><li><strong>Changer de shaderpack en pleine partie</strong> ne fait plus disparaître le terrain lointain, ni ne le déforme en grandes nappes étirées.</li><li><strong>Le terrain lointain ne disparaît plus au démarrage</strong> en ne laissant que la mer : il lui manquait ses textures dès qu'aucune zone vide n'était à l'écran.</li><li><strong>F3+T et le changement de pack de ressources</strong> remettent le terrain lointain à jour.</li><li><strong>Le haut des flancs des blocs d'herbe</strong> prend la couleur du biome, comme sur les vrais blocs.</li><li><strong>Sapins et bouleaux</strong> gardent leur couleur fixe ; <strong>les cerisiers</strong> ne sortent plus vert olive.</li><li><strong>L'animation de remontée</strong> ne se joue plus qu'à la première apparition d'une zone.</li><li><strong>Les hautes herbes ne clignotent plus</strong> sous shaderpack. <strong>Clôtures et murets</strong> sont affichés par défaut.</li></ul>
+<hr>
+<h3>🧹 L'ancien LOD « peinture » est retiré</h3>
+<p>Le premier moteur du terrain lointain — des plaques colorées plates — tournait encore dans le mod, coupé mais présent, avec ses réglages. Il est retiré, avec ses quatre bascules. Le menu passe à <strong>75 réglages</strong>, et les outils de diagnostic (table des paliers, sonde de colonne, shader de fondu) sont rangés au niveau Développeur.</p>
+<hr>
+<h3>🐛 Corrections</h3>
+<p><strong>Océan saumon au crépuscule.</strong> La valeur « plein jour » écrivait une lumière de ciel <strong>et</strong> de bloc au maximum. Or la lumière de bloc est chaude : tout l'océan virait au rose. « Plein jour » ne veut pas dire « toutes les lumières au maximum » — les deux canaux ont des couleurs différentes.</p>
+<p><strong>Feuilles de cerisier vertes.</strong> Les feuilles sans résolveur de couleur recevaient la teinte du feuillage — précisément celles qui ne doivent pas être teintées.</p>
+<p><strong>Blocs de terre noirs en plein champ.</strong> Une colonne exposée au ciel pouvait être capturée avec un éclairage à zéro, si le moteur de lumière n'avait pas encore propagé. Une tranche qui n'a rien au-dessus d'elle voit le ciel, par définition : on ne le devine plus, on le déduit.</p>
+<p><strong>Le LOD ne se mettait pas à jour quand vous cassiez un bloc</strong>, ou se remettait en plein jour en le faisant.</p>
+<p><strong>La carte affamait le terrain.</strong> Les deux partageaient une seule file de demandes de couleurs, et la carte la monopolisait.</p>
+<p><strong>Rechargement en boucle</strong> à l'arrivée des couleurs : le problème n'était pas la fréquence mais la <strong>portée</strong> — on reconstruisait tout le terrain pour une région.</p>
+<p><strong>Les couleurs disparaissaient</strong> après un nettoyage de cache, définitivement pour la session.</p>
+<p><strong>Les recaptures n'étaient pas sauvegardées</strong> : l'écran se mettait à jour, le disque non. Au redémarrage du serveur, tout revenait à l'état d'avant.</p>
+<p><strong>Déconnexion au chargement d'une région</strong> (« 20 611 octets en trop ») : encodage et décodage d'un même paquet ne variaient pas ensemble.</p>
+<p><strong>Ralentissements à la connexion</strong> : une clé de suivi provoquait des collisions massives dans une table d'un million et demi d'entrées.</p>
+<p><strong>Réglage changé, terrain en damier</strong> : après un clic dans le menu, des morceaux construits avec l'ancien réglage restaient affichés pour de bon.</p>
+<p><strong>Des centaines d'erreurs OpenGL par minute</strong> dans le journal (« VAO names must be generated ») : l'eau d'une zone refaite était dessinée avec un tampon déjà détruit. Au passage, un léger scintillement de l'eau disparaît.</p>
+<p><strong>Et aussi</strong> : lacs opaques près des arbres ; eau proche un demi-bloc trop basse sous shaderpack ; murs de 25 blocs plantés au milieu du terrain lointain ; distance automatique trompée sous shaderpack ; eau grise après un long déplacement ; couleurs de biome qui ne revenaient pas après un passage en teinte par défaut.</p>
+<hr>
+<h3>🚧 Connu, et à améliorer</h3>
+<ul><li><strong>Cascades</strong> : dessinées en cubes d'eau pour l'instant.</li><li><strong>Grottes vues de loin</strong> : il reste des défauts visuels et de lumière.</li><li><strong>En solo sur un monde neuf</strong>, les couleurs de biome peuvent mettre quelques minutes à arriver (l'herbe reste brune puis verdit) pendant que le mod génère et capture en même temps.</li><li><strong>Sous shaderpack</strong>, les mobs lointains peuvent encore être coupés par le terrain.</li></ul>
+<hr></div>
+</main>
+<footer><div class="wrap"><span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel</span><span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel</span> · <a href="../"><span class="t-fr">Toutes les versions</span><span class="t-en">All versions</span></a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}</script>
+</body>
+</html>

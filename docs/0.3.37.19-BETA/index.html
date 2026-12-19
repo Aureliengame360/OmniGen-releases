@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr" data-tfr="OmniGen 0.3.37.19-BETA — changelog" data-ten="OmniGen 0.3.37.19-BETA — changelog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGen 0.3.37.19-BETA — changelog</title>
+<meta name="description" content="OmniGen 0.3.37.19-BETA changelog.">
+<meta property="og:title" content="OmniGen 0.3.37.19-BETA">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+
+.doc{padding:28px 20px 40px}
+.doc h2{margin-top:40px;color:var(--acc)}.doc h3{font-size:24px;margin:30px 0 10px}.doc h4{font-size:19px;margin:22px 0 8px}
+.doc p,.doc li{max-width:860px}.doc ul{padding:0;list-style:none}
+.doc li{position:relative;padding-left:22px;margin-bottom:9px}.doc li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.doc li.sub{margin-left:26px}.doc li.sub::before{background:var(--mut);width:7px;height:7px}
+.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:10px 0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:3px solid var(--acc);background:var(--bg2)}
+.doc table{border-collapse:collapse;margin:12px 0;font-size:15px}.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.doc th{background:var(--bg2)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="../versions/"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div style="height:120px"></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.37.19-BETA · <span class="t-fr">21 août 2026</span><span class="t-en">August 21, 2026</span></p>
+<h1><span class="t-fr">Bêta</span><span class="t-en">Beta</span></h1>
+<p class="btns"><a class="btn main" href="https://cdn.modrinth.com/data/CCiGFtRi/versions/KzxDefZA/omnigen-v0.3.37.19-BETA-mc1.21.1-0.3.37.19-BETA.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="https://modrinth.com/mod/omniworld/version/0.3.37.19-BETA">Modrinth</a></p>
+</div></header>
+<main class="wrap doc">
+<div class="t-fr" lang="fr"><h2>OmniGen 0.3.37.19-BETA</h2>
+<h3>🕳️ Le défaut le plus visible du mod est corrigé : le terrain manquant sous les îles flottantes</h3>
+<p>Depuis des semaines, sous une île flottante, l'océan et le sol n'apparaissaient pas dans l'horizon lointain : un trou dans le paysage, exactement à l'aplomb de ce qui flotte. Le défaut a résisté à sept correctifs successifs — parce qu'ils portaient tous sur l'<strong>affichage</strong>, alors que la cause était dans la <strong>capture</strong>.</p>
+<p>Pour rester léger, OmniGen ne lit qu'une « coquille » de 40 blocs sous le sommet de chaque colonne : le reste est de la pierre invisible, inutile à stocker. Mais sous une île flottante, ce sommet, c'est l'île. Une île à y=200 faisait lire 160→200 — et <strong>l'océan à y=63 n'était jamais lu</strong>. On cherchait pourquoi une surface ne se dessinait pas, alors qu'elle n'avait jamais été enregistrée.</p>
+<p>Le mod lit désormais une <strong>seconde fenêtre</strong>, sous le vide, quand il en détecte un : le terrain caché est capturé comme n'importe quel autre. La coquille garde tout son intérêt ailleurs.</p>
+<p>Trois défauts distincts se cachaient derrière le même symptôme, et il a fallu les trois :</p>
+<ul><li>la coquille ne descendait pas jusqu'au terrain réel ;</li><li>le test qui décidait d'ouvrir la seconde fenêtre ne lisait <strong>qu'un seul bloc</strong>, juste sous la coquille. Il fonctionnait pour les petites îles, et échouait pour toutes celles plus épaisses que 40 blocs — sous lesquelles ce bloc est de la roche, pas du vide. Le mod sonde maintenant toute la hauteur qui sépare la coquille de la mer ;</li><li>enfin, quand une colonne contenait trop de tranches, seules les <strong>douze plus hautes</strong> étaient conservées — c'est-à-dire l'île, et jamais le terrain qu'on venait à peine de lire. La surface du sol caché est désormais protégée de cet élagage.</li></ul>
+<h3>🔧 Et surtout : les mondes déjà explorés sont réparés</h3>
+<p>Un correctif de capture ne vaut que pour ce qui reste à capturer. Les mondes déjà parcourus — donc ceux de tous ceux qui utilisent déjà le mod — auraient gardé leurs trous pour toujours.</p>
+<p>Au démarrage, le serveur <strong>relit ses données enregistrées et repère les chunks incomplets</strong> à leur signature : des colonnes dont la matière la plus basse flotte loin au-dessus du niveau de la mer, ce qui n'arrive jamais sur du terrain ordinaire. Ces chunks sont marqués pour être recapturés, progressivement, sans aucune action de votre part.</p>
+<p>Le balayage tourne en tâche de fond, à débit strictement borné, et ne se déclenche <strong>qu'une seule fois par monde</strong>. Il est aussi plafonné : un chunk en attente de recapture est un trou de plus à l'écran, donc mieux vaut réparer par vagues que tout effacer d'un coup.</p>
+<p>⚠️ <strong>Honnêtement</strong> : cette détection ne peut pas distinguer avec certitude un chunk mutilé d'un authentique sommet de montagne très élevé — la donnée enregistrée ne dit nulle part ce qu'il y avait sous la coquille. Quelques sommets seront donc recapturés pour rien. C'est un coût ponctuel, payé une fois, et de très loin préférable à un paysage troué.</p>
+<hr>
+<h3>🗺️ Nouveauté : la carte en grand</h3>
+<p>La minimap de la 0.3.37.18 avait un successeur prévu. Le voici : <strong>touche M</strong> ouvre la carte en plein écran.</p>
+<ul><li>glisser à la souris pour se déplacer</li><li>molette pour zoomer, de 1 à 16 chunks par pixel — de la parcelle au continent</li><li><strong>R</strong> pour revenir sur soi, <strong>Échap</strong> pour fermer</li><li>coordonnées en blocs et échelle affichées en permanence</li></ul>
+<p>Elle est aussi accessible par un bouton dans les options d'OmniGen, et utilise <strong>exactement le même moteur de rendu que la minimap</strong> : ce que montre l'une, l'autre le montre aussi. Deux implémentations d'une même carte finissent toujours par diverger, et le jour où l'une afficherait faux, on ne saurait plus laquelle croire.</p>
+<p>Le déplacement est instantané : pendant le glissement, l'image est décalée plutôt que recalculée — c'est ce que fait toute carte, on tire le papier, on ne le redessine pas à chaque centimètre. Le calcul n'a lieu qu'au relâchement, et déborde de l'écran pour qu'un geste ample n'expose aucun bord.</p>
+<blockquote><p>Le monde continue de tourner pendant que la carte est ouverte : ce n'est pas un écran de pause.</p></blockquote>
+<p><em>Si vous utilisez déjà Xaero ou JourneyMap, la touche M est partagée — elle se réassigne dans les options de commandes de Minecraft, rubrique OmniGen.</em></p>
+<hr>
+<h3>🐛 Signaler un problème</h3>
+<p>Le formulaire de retour collecte votre configuration et pose les questions qui font gagner du temps. Tout y est facultatif, mais chaque champ rempli peut représenter des jours de recherche en moins.</p></div>
+<div class="t-en" lang="en"><p class="plus">This changelog is shown exactly as published on Modrinth (mostly in French).</p><h2>OmniGen 0.3.37.19-BETA</h2>
+<h3>🕳️ Le défaut le plus visible du mod est corrigé : le terrain manquant sous les îles flottantes</h3>
+<p>Depuis des semaines, sous une île flottante, l'océan et le sol n'apparaissaient pas dans l'horizon lointain : un trou dans le paysage, exactement à l'aplomb de ce qui flotte. Le défaut a résisté à sept correctifs successifs — parce qu'ils portaient tous sur l'<strong>affichage</strong>, alors que la cause était dans la <strong>capture</strong>.</p>
+<p>Pour rester léger, OmniGen ne lit qu'une « coquille » de 40 blocs sous le sommet de chaque colonne : le reste est de la pierre invisible, inutile à stocker. Mais sous une île flottante, ce sommet, c'est l'île. Une île à y=200 faisait lire 160→200 — et <strong>l'océan à y=63 n'était jamais lu</strong>. On cherchait pourquoi une surface ne se dessinait pas, alors qu'elle n'avait jamais été enregistrée.</p>
+<p>Le mod lit désormais une <strong>seconde fenêtre</strong>, sous le vide, quand il en détecte un : le terrain caché est capturé comme n'importe quel autre. La coquille garde tout son intérêt ailleurs.</p>
+<p>Trois défauts distincts se cachaient derrière le même symptôme, et il a fallu les trois :</p>
+<ul><li>la coquille ne descendait pas jusqu'au terrain réel ;</li><li>le test qui décidait d'ouvrir la seconde fenêtre ne lisait <strong>qu'un seul bloc</strong>, juste sous la coquille. Il fonctionnait pour les petites îles, et échouait pour toutes celles plus épaisses que 40 blocs — sous lesquelles ce bloc est de la roche, pas du vide. Le mod sonde maintenant toute la hauteur qui sépare la coquille de la mer ;</li><li>enfin, quand une colonne contenait trop de tranches, seules les <strong>douze plus hautes</strong> étaient conservées — c'est-à-dire l'île, et jamais le terrain qu'on venait à peine de lire. La surface du sol caché est désormais protégée de cet élagage.</li></ul>
+<h3>🔧 Et surtout : les mondes déjà explorés sont réparés</h3>
+<p>Un correctif de capture ne vaut que pour ce qui reste à capturer. Les mondes déjà parcourus — donc ceux de tous ceux qui utilisent déjà le mod — auraient gardé leurs trous pour toujours.</p>
+<p>Au démarrage, le serveur <strong>relit ses données enregistrées et repère les chunks incomplets</strong> à leur signature : des colonnes dont la matière la plus basse flotte loin au-dessus du niveau de la mer, ce qui n'arrive jamais sur du terrain ordinaire. Ces chunks sont marqués pour être recapturés, progressivement, sans aucune action de votre part.</p>
+<p>Le balayage tourne en tâche de fond, à débit strictement borné, et ne se déclenche <strong>qu'une seule fois par monde</strong>. Il est aussi plafonné : un chunk en attente de recapture est un trou de plus à l'écran, donc mieux vaut réparer par vagues que tout effacer d'un coup.</p>
+<p>⚠️ <strong>Honnêtement</strong> : cette détection ne peut pas distinguer avec certitude un chunk mutilé d'un authentique sommet de montagne très élevé — la donnée enregistrée ne dit nulle part ce qu'il y avait sous la coquille. Quelques sommets seront donc recapturés pour rien. C'est un coût ponctuel, payé une fois, et de très loin préférable à un paysage troué.</p>
+<hr>
+<h3>🗺️ Nouveauté : la carte en grand</h3>
+<p>La minimap de la 0.3.37.18 avait un successeur prévu. Le voici : <strong>touche M</strong> ouvre la carte en plein écran.</p>
+<ul><li>glisser à la souris pour se déplacer</li><li>molette pour zoomer, de 1 à 16 chunks par pixel — de la parcelle au continent</li><li><strong>R</strong> pour revenir sur soi, <strong>Échap</strong> pour fermer</li><li>coordonnées en blocs et échelle affichées en permanence</li></ul>
+<p>Elle est aussi accessible par un bouton dans les options d'OmniGen, et utilise <strong>exactement le même moteur de rendu que la minimap</strong> : ce que montre l'une, l'autre le montre aussi. Deux implémentations d'une même carte finissent toujours par diverger, et le jour où l'une afficherait faux, on ne saurait plus laquelle croire.</p>
+<p>Le déplacement est instantané : pendant le glissement, l'image est décalée plutôt que recalculée — c'est ce que fait toute carte, on tire le papier, on ne le redessine pas à chaque centimètre. Le calcul n'a lieu qu'au relâchement, et déborde de l'écran pour qu'un geste ample n'expose aucun bord.</p>
+<blockquote><p>Le monde continue de tourner pendant que la carte est ouverte : ce n'est pas un écran de pause.</p></blockquote>
+<p><em>Si vous utilisez déjà Xaero ou JourneyMap, la touche M est partagée — elle se réassigne dans les options de commandes de Minecraft, rubrique OmniGen.</em></p>
+<hr>
+<h3>🐛 Signaler un problème</h3>
+<p>Le formulaire de retour collecte votre configuration et pose les questions qui font gagner du temps. Tout y est facultatif, mais chaque champ rempli peut représenter des jours de recherche en moins.</p></div>
+</main>
+<footer><div class="wrap"><span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel</span><span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel</span> · <a href="../"><span class="t-fr">Toutes les versions</span><span class="t-en">All versions</span></a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}</script>
+</body>
+</html>

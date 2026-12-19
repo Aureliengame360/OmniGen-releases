@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr" data-tfr="OmniGen 0.3.37.17-BETA — changelog" data-ten="OmniGen 0.3.37.17-BETA — changelog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGen 0.3.37.17-BETA — changelog</title>
+<meta name="description" content="OmniGen 0.3.37.17-BETA changelog.">
+<meta property="og:title" content="OmniGen 0.3.37.17-BETA">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+
+.doc{padding:28px 20px 40px}
+.doc h2{margin-top:40px;color:var(--acc)}.doc h3{font-size:24px;margin:30px 0 10px}.doc h4{font-size:19px;margin:22px 0 8px}
+.doc p,.doc li{max-width:860px}.doc ul{padding:0;list-style:none}
+.doc li{position:relative;padding-left:22px;margin-bottom:9px}.doc li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.doc li.sub{margin-left:26px}.doc li.sub::before{background:var(--mut);width:7px;height:7px}
+.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:10px 0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:3px solid var(--acc);background:var(--bg2)}
+.doc table{border-collapse:collapse;margin:12px 0;font-size:15px}.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.doc th{background:var(--bg2)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="../versions/"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div style="height:120px"></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.37.17-BETA · <span class="t-fr">2 août 2026</span><span class="t-en">August 2, 2026</span></p>
+<h1><span class="t-fr">Bêta</span><span class="t-en">Beta</span></h1>
+<p class="btns"><a class="btn main" href="https://cdn.modrinth.com/data/CCiGFtRi/versions/t4xKs89n/omnigen-v0.3.37.17-BETA-mc1.21.1-0.3.37.17-BETA.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="https://modrinth.com/mod/omniworld/version/0.3.37.17-BETA">Modrinth</a></p>
+</div></header>
+<main class="wrap doc">
+<div class="t-fr" lang="fr"><p>Une version de performances et de correctifs visuels. Le terrain lointain est nettement plus fluide, et plusieurs défauts d'affichage tenaces sont enfin réglés — dont les forêts qui s'affichaient en bois.</p>
+<hr>
+<h3>Performances</h3>
+<p><strong>Le rendu du terrain lointain a été profondément optimisé.</strong></p>
+<p>Le mod reconfigurait entièrement la carte graphique pour <em>chaque</em> morceau de terrain dessiné. Sur un horizon qui en compte des centaines, l'essentiel du temps ne servait plus à dessiner mais à préparer. Le shader n'est désormais appliqué qu'une fois par lot.</p>
+<p>Mesuré sur une même scène, avant et après :</p>
+<div class="scroll"><table><thead><tr><th></th><th>avant</th><th>après</th></tr></thead><tbody><tr><td>durée d'image médiane</td><td>3,7 ms</td><td><strong>1,5 ms</strong></td></tr><tr><td>pire image</td><td>146 ms</td><td><strong>22 ms</strong></td></tr></tbody></table></div>
+<p>Concrètement : la moyenne double et les à-coups disparaissent. C'est cette dernière ligne qui compte — une image à 146 ms, c'est un blocage que l'œil perçoit.</p>
+<hr>
+<h3>Correctifs d'affichage</h3>
+<p><strong>Les forêts s'affichaient en bois.</strong> Certains feuillages moddés — les séquoias de Biomes O' Plenty en particulier — n'étaient jamais enregistrés dans le terrain lointain. On voyait donc les troncs et les branches, sans une feuille : des arbres nus, pris pour des colonnes de planches. La capture ne dépend plus d'une liste de blocs et reconnaît tous les feuillages, moddés compris.</p>
+<blockquote><p>Si vos forêts lointaines sont encore en bois après la mise à jour, c'est que votre serveur les a enregistrées avant le correctif. Supprimez le dossier <code>omnigen_voxelstore</code> du monde, serveur arrêté : il se remplira de nouveau, correctement.</p></blockquote>
+<p><strong>Le feuillage prenait la couleur du biome où vous vous trouviez.</strong> Toutes les feuilles de l'horizon partageaient une seule teinte, prise sous vos pieds — debout dans des badlands, les forêts lointaines viraient au brun. Elles suivent maintenant le climat du terrain qu'elles occupent.</p>
+<p><strong>Trou sous les îles flottantes.</strong> Vues de dessous, elles n'étaient pas fermées. Le volume est désormais clos sur son épaisseur réelle, et non à une profondeur fixe.</p>
+<p><strong>Terrain lointain trop lumineux la nuit sous shaders.</strong> Il s'assombrit maintenant avec le reste du monde. Correctif partiel : le terrain lointain partage encore une seule valeur de lumière.</p>
+<hr>
+<h3>Stabilité</h3>
+<p><strong>Perte possible du cache d'affichage lointain.</strong> Se déconnecter pendant que le cache se rechargeait écrasait le fichier complet par la portion déjà lue — silencieusement, et sans retour possible. La sauvegarde attend désormais la fin du chargement.</p>
+<p><strong>Régulation serveur.</strong> Le garde-fou censé mettre en pause les tâches de fond ne se déclenchait qu'<em>après</em> la chute de TPS, jamais avant : il lisait l'intervalle entre deux ticks, qui vaut 50 ms tant que le serveur tient la cadence, quelle que soit sa charge. Il lit maintenant le temps de calcul réel. Le rapport de diagnostic affiche également la charge et la marge restante.</p>
+<hr>
+<h3>Outils (options avancées)</h3>
+<p>Un menu <strong>Options avancées</strong> enrichi, accessible en jeu, qui sert autant au diagnostic qu'à dépanner : chaque mécanisme du terrain lointain a son interrupteur, avec une ligne d'explication.</p>
+<p><strong>Audit des textures</strong> — vérifie chaque type de bloc présent dans le terrain lointain : texture résolue, texture cohérente avec le bloc, teinte appliquée, identifiant valide. Un rapport est écrit dans <code>omnigen/diag/</code>. C'est cet outil qui a permis de nommer le défaut des séquoias.</p>
+<p><strong>Diagnostic</strong> — écrit sur disque le contenu réel du terrain lointain en mémoire, avec la table complète des blocs.</p>
+<p><strong>Système hybride</strong> (expérimental, désactivé) — convertit le terrain lointain peint en terrain texturé. Très coûteux en l'état ; sera réactivé quand la reconstruction par région sera incrémentale.</p>
+<hr>
+<h3>Compatibilité</h3>
+<p>Minecraft 1.21.1 · NeoForge · compatible Iris, Sodium, Biomes O' Plenty, Terralith. Aucune action requise à la mise à jour, sauf pour les mondes dont les forêts étaient déjà enregistrées en bois (voir la note plus haut).</p></div>
+<div class="t-en" lang="en"><p class="plus">This changelog is shown exactly as published on Modrinth (mostly in French).</p><h2>OmniGen 0.3.37.17</h2>
+<p>Une version de performances et de correctifs visuels. Le terrain lointain est nettement plus fluide, et plusieurs défauts d'affichage tenaces sont enfin réglés — dont les forêts qui s'affichaient en bois.</p>
+<hr>
+<h3>Performances</h3>
+<p><strong>Le rendu du terrain lointain a été profondément optimisé.</strong></p>
+<p>Le mod reconfigurait entièrement la carte graphique pour <em>chaque</em> morceau de terrain dessiné. Sur un horizon qui en compte des centaines, l'essentiel du temps ne servait plus à dessiner mais à préparer. Le shader n'est désormais appliqué qu'une fois par lot.</p>
+<p>Mesuré sur une même scène, avant et après :</p>
+<div class="scroll"><table><thead><tr><th></th><th>avant</th><th>après</th></tr></thead><tbody><tr><td>durée d'image médiane</td><td>3,7 ms</td><td><strong>1,5 ms</strong></td></tr><tr><td>pire image</td><td>146 ms</td><td><strong>22 ms</strong></td></tr></tbody></table></div>
+<p>Concrètement : la moyenne double et les à-coups disparaissent. C'est cette dernière ligne qui compte — une image à 146 ms, c'est un blocage que l'œil perçoit.</p>
+<hr>
+<h3>Correctifs d'affichage</h3>
+<p><strong>Les forêts s'affichaient en bois.</strong> Certains feuillages moddés — les séquoias de Biomes O' Plenty en particulier — n'étaient jamais enregistrés dans le terrain lointain. On voyait donc les troncs et les branches, sans une feuille : des arbres nus, pris pour des colonnes de planches. La capture ne dépend plus d'une liste de blocs et reconnaît tous les feuillages, moddés compris.</p>
+<blockquote><p>Si vos forêts lointaines sont encore en bois après la mise à jour, c'est que votre serveur les a enregistrées avant le correctif. Supprimez le dossier <code>omnigen_voxelstore</code> du monde, serveur arrêté : il se remplira de nouveau, correctement.</p></blockquote>
+<p><strong>Le feuillage prenait la couleur du biome où vous vous trouviez.</strong> Toutes les feuilles de l'horizon partageaient une seule teinte, prise sous vos pieds — debout dans des badlands, les forêts lointaines viraient au brun. Elles suivent maintenant le climat du terrain qu'elles occupent.</p>
+<p><strong>Trou sous les îles flottantes.</strong> Vues de dessous, elles n'étaient pas fermées. Le volume est désormais clos sur son épaisseur réelle, et non à une profondeur fixe.</p>
+<p><strong>Terrain lointain trop lumineux la nuit sous shaders.</strong> Il s'assombrit maintenant avec le reste du monde. Correctif partiel : le terrain lointain partage encore une seule valeur de lumière.</p>
+<hr>
+<h3>Stabilité</h3>
+<p><strong>Perte possible du cache d'affichage lointain.</strong> Se déconnecter pendant que le cache se rechargeait écrasait le fichier complet par la portion déjà lue — silencieusement, et sans retour possible. La sauvegarde attend désormais la fin du chargement.</p>
+<p><strong>Régulation serveur.</strong> Le garde-fou censé mettre en pause les tâches de fond ne se déclenchait qu'<em>après</em> la chute de TPS, jamais avant : il lisait l'intervalle entre deux ticks, qui vaut 50 ms tant que le serveur tient la cadence, quelle que soit sa charge. Il lit maintenant le temps de calcul réel. Le rapport de diagnostic affiche également la charge et la marge restante.</p>
+<hr>
+<h3>Outils (options avancées)</h3>
+<p>Un menu <strong>Options avancées</strong> enrichi, accessible en jeu, qui sert autant au diagnostic qu'à dépanner : chaque mécanisme du terrain lointain a son interrupteur, avec une ligne d'explication.</p>
+<p><strong>Audit des textures</strong> — vérifie chaque type de bloc présent dans le terrain lointain : texture résolue, texture cohérente avec le bloc, teinte appliquée, identifiant valide. Un rapport est écrit dans <code>omnigen/diag/</code>. C'est cet outil qui a permis de nommer le défaut des séquoias.</p>
+<p><strong>Diagnostic</strong> — écrit sur disque le contenu réel du terrain lointain en mémoire, avec la table complète des blocs.</p>
+<p><strong>Système hybride</strong> (expérimental, désactivé) — convertit le terrain lointain peint en terrain texturé. Très coûteux en l'état ; sera réactivé quand la reconstruction par région sera incrémentale.</p>
+<hr>
+<h3>Compatibilité</h3>
+<p>Minecraft 1.21.1 · NeoForge · compatible Iris, Sodium, Biomes O' Plenty, Terralith. Aucune action requise à la mise à jour, sauf pour les mondes dont les forêts étaient déjà enregistrées en bois (voir la note plus haut).</p></div>
+</main>
+<footer><div class="wrap"><span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel</span><span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel</span> · <a href="../"><span class="t-fr">Toutes les versions</span><span class="t-en">All versions</span></a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}</script>
+</body>
+</html>

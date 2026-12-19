@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr" data-tfr="OmniGen 0.3.38 — changelog" data-ten="OmniGen 0.3.38 — changelog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniGen 0.3.38 — changelog</title>
+<meta name="description" content="OmniGen 0.3.38 changelog.">
+<meta property="og:title" content="OmniGen 0.3.38">
+<meta property="og:image" content="https://i.ytimg.com/vi/SWVNNIpAc5M/maxresdefault.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1d1a16;--ink:#f1ece2;--mut:#b9b0a2;--acc:#f3ee6b;--grass:#86b84e;--sky:#b6cfdc;--line:#3a342c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.logo,.stat b,.kicker{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600}
+a{color:var(--acc)}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#2b2620;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+strong{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.logo{font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:16px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.bar nav a:hover{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 14px system-ui;padding:8px 12px;min-height:40px;cursor:pointer}
+html[lang=fr] .lang [data-l=fr],html[lang=en] .lang [data-l=en]{background:var(--acc);color:#14120f}
+html[lang=fr] .t-en,html[lang=en] .t-fr{display:none}
+.photo{height:clamp(240px,46vh,520px);background:#8fb3c6 center 40%/cover no-repeat;position:relative}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hero{margin-top:-90px;position:relative}
+.kicker{color:var(--acc);margin:0 0 6px;font-size:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 16px;max-width:900px}
+.intro{font-size:19px;max-width:760px;color:var(--ink);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;border-radius:6px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14120f}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.lang button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+.stats{margin-top:48px;padding:40px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:1px 0 0 1px}
+.stat{padding:20px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.1;color:var(--acc);margin-bottom:6px}
+.stat span{color:var(--mut);font-size:15px}
+.toc{position:relative;border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:8px;padding-block:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.scroll{overflow-x:auto}
+@media(min-width:900px){.toc{position:sticky;top:59px;z-index:4;background:var(--bg)}}
+.bref{padding:48px 0 24px}
+.bref ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px}
+.bref li,.liste li{position:relative;padding-left:22px}
+.bref li::before,.liste li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.neuf{margin:32px 0;padding:44px 0;background:var(--grass);color:#10140b}
+.neuf h2{color:#10140b}.neuf strong{color:#000}
+.neuf p{max-width:820px;font-size:18px}
+main{padding:12px 20px 20px}
+.liste{padding:28px 0;border-bottom:1px solid var(--line)}
+.liste ul{margin:0;padding:0;list-style:none;columns:2 420px;column-gap:40px}
+.liste li{break-inside:avoid;margin-bottom:12px}
+.liste p{max-width:780px}
+.tickets h2{color:var(--acc)}
+.tickets li::before{background:var(--acc)}
+.teste{padding:44px 0 12px}.teste p{max-width:820px;color:var(--mut)}
+.aide{padding:40px 0 56px}
+.aide .wrap{border:2px solid var(--acc);border-radius:10px;padding:28px}
+.aide p{max-width:760px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){body{font-size:16px}.bar nav{order:3;width:100%}.hero{margin-top:-50px}}
+
+.doc{padding:28px 20px 40px}
+.doc h2{margin-top:40px;color:var(--acc)}.doc h3{font-size:24px;margin:30px 0 10px}.doc h4{font-size:19px;margin:22px 0 8px}
+.doc p,.doc li{max-width:860px}.doc ul{padding:0;list-style:none}
+.doc li{position:relative;padding-left:22px;margin-bottom:9px}.doc li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--grass)}
+.doc li.sub{margin-left:26px}.doc li.sub::before{background:var(--mut);width:7px;height:7px}
+.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:10px 0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:3px solid var(--acc);background:var(--bg2)}
+.doc table{border-collapse:collapse;margin:12px 0;font-size:15px}.doc th,.doc td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.doc th{background:var(--bg2)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="../versions/"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="https://zaurel360.zaurel-archive.noho.st/issue-tracker/"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div>
+</div></div>
+<div class="photo" style="background-image:url('https://i.ytimg.com/vi/SWVNNIpAc5M/maxresdefault.jpg')" role="img" aria-label="OmniGen 0.3.38"></div>
+<header class="hero"><div class="wrap">
+<p class="kicker">Version 0.3.38 · <span class="t-fr">17 octobre 2026</span><span class="t-en">October 17, 2026</span></p>
+<h1><span class="t-fr">Version stable</span><span class="t-en">Release</span></h1>
+<p class="btns"><a class="btn main" href="https://cdn.modrinth.com/data/CCiGFtRi/versions/B9mBypZn/omnigen-0.3.38.jar"><span class="t-fr">Télécharger le .jar</span><span class="t-en">Download the .jar</span></a>
+<a class="btn" href="https://modrinth.com/mod/omniworld/version/0.3.38">Modrinth</a><a class="btn" href="https://www.youtube.com/watch?v=SWVNNIpAc5M"><span class="t-fr">Voir la vidéo</span><span class="t-en">Watch the video</span></a></p>
+</div></header>
+<main class="wrap doc">
+<div class="t-fr" lang="fr"><h4>Change Log 3.0</h4>
+<p><strong>Le Nether, les portails, et un terrain lointain qui se fond enfin dans le vrai monde.</strong> Après la 0.3.37.24, dernière version consacrée au terrain lointain de l'Overworld, le LOD ouvre sa deuxième dimension : le Nether se voit de loin, à travers les portails, et l'on passe de l'un à l'autre sans écran de chargement.</p>
+<blockquote><p>Testé sur NeoForge 1.21.1, avec Sodium et Iris. Les réglages conseillés par shaderpack seront publiés avec la prochaine version.</p></blockquote>
+<hr>
+<h3>🔥 Le terrain lointain du Nether — première étape : la capture</h3>
+<ul><li><strong>Le Nether est capturé.</strong> Jusqu'ici, la capture partait du plus haut bloc de chaque colonne : dans le Nether, c'était le toit de bedrock, et le LOD ne ramenait qu'une dalle de roche pleine. Le LOD était donc coupé dans toute dimension à plafond.</li><li><strong>Mode caverne</strong> (dimensions à plafond seulement — l'Overworld et l'End ne changent pas d'un octet) : chaque colonne est coupée en deux. Le <strong>plafond</strong> (toute la roche pleine qui descend depuis le haut de la dimension) est gardé en entier, pour que les murs de netherrack qui relient le toit au sol aient leurs flancs. <strong>Sous le plafond</strong>, le premier bloc devient la « surface », et la capture habituelle s'y applique : coquille, fond, ouvertures profondes, seconde fenêtre. La mer de lave, les deltas de basalte, les forêts carmin et biscornues sont désormais dans les données.</li><li><strong>Une seule règle pour les deux captures</strong> : le serveur et la resynchronisation client (casser/poser un bloc) appellent la même fonction (<code>util.CaveCeiling</code>). Pas de couture entre les deux.</li><li><strong>Aucun changement de format</strong> : le client retrouve le plafond tout seul (le groupe de tranches jointives du haut de chaque colonne). Rien de plus sur le réseau ni sur le disque.</li><li><strong>Lumière</strong> : sous un plafond, plus de « plein jour » forcé sur la tranche du haut (c'est le toit), et une lumière inconnue vaut l'ambiance du Nether au lieu du plein soleil.</li><li><strong>Rendu</strong> : le sol est la surface fusionnée (greedy) et celle des paliers lointains ; le plafond est dessiné par sa face du dessous au palier fin.</li><li><strong>Brouillard</strong> : il recule dans le Nether comme dans l'Overworld quand le LOD est actif.</li><li>La peinture (carte des hauteurs) reste coupée sous un plafond.</li></ul>
+<h3>Limites connues de cette étape</h3>
+<ul><li>Seuls les chunks <strong>chargés</strong> du Nether sont capturés (en jouant, ou générés neufs). Le terrain déjà prégénéré loin du joueur n'est pas encore rattrapé : il faudra un backfill Nether (comme l'atlas de l'Overworld).</li><li>Aux paliers <strong>fusionnés</strong> (très loin), seul le sol est dessiné, pas encore le plafond.</li><li>Pas de bascule dans le menu pour l'instant : coupe-circuit <code>CaveCeiling.ENABLED</code> dans le code.</li></ul>
+<h3>🌋 Lumière du Nether (test du 26/09 après-midi)</h3>
+<ul><li><strong>La lave, la glowstone et les champilampes éclairent le LOD.</strong> Le Nether a une heure figée à minuit : l'effet jour/nuit du LOD assombrissait tout ×0,22. Il est coupé dans les dimensions sans ciel.</li><li><strong>Plus de plaques rouge foncé sur les parois.</strong> Sous un plafond, une lumière « inconnue » (tranche enterrée) s'écrivait comme du noir mesuré, et les flancs sans mesure en face la reprenaient. Le rendu ne lit plus « l'air du dessous » que s'il y a vraiment de l'air, et une tranche enterrée prend la lumière du sommet de sa pile. Aucun changement dans l'Overworld, aucune recapture nécessaire.</li><li><strong>Le plafond tient en une seule tranche</strong> : moins de géométrie invisible, et le sol sous les surplombs n'est plus sacrifié par la limite de tranches par colonne.</li><li><strong>La carte montre le sol du Nether</strong>, plus le toit.</li></ul>
+<h3>🗺️ Carte</h3>
+<ul><li><strong>Nouveau cran de zoom : 1 px = 0,5 bloc.</strong> Un cran de plus que « 1 px = 1 bloc », pour lire et viser au bloc près autour de soi (poser un repère pile au bon endroit).</li></ul>
+<h3>🎥 Caméra</h3>
+<ul><li><strong>Plus d'ondulation du terrain lointain quand on prend des dégâts.</strong> La secousse de caméra des coups (mobs, chute…) faisait bouger le LOD comme le balancement de la marche. Elle est retirée sous le même « Verrou oscillation » (Avancé → Caméra). L'animation de la mort est conservée.</li></ul>
+<h3>🐛 Fuite de mémoire en solo (le jeu finissait à 1 FPS)</h3>
+<ul><li><strong>Cause trouvée grâce à la sonde mémoire</strong> : la prédiction du terrain lointain reconstruisait tout le générateur de terrain de Minecraft pour CHAQUE chunk prédit (plusieurs milliers d'objets à chaque fois), au lieu d'un seul par monde comme le fait le jeu. La mémoire montait de plusieurs Go en quelques minutes. Le générateur est maintenant construit une fois et réutilisé : moins de mémoire, et une prédiction bien plus rapide.</li></ul>
+<h3>🔎 Diagnostic</h3>
+<ul><li><strong>Sonde mémoire automatique</strong> : quand la mémoire du jeu dépasse 80 %, OmniGen écrit dans le journal la liste des types d'objets qui l'occupent (une fois, puis au plus toutes les 5 minutes). Sert à trouver la fuite qui mettait le solo à 1 FPS.</li></ul>
+<h3>🌫️ Terrain prédit (non jouable) — reconnaissable</h3>
+<ul><li>Le terrain que le client calcule lui-même à partir de la graine (relief et biomes, sans structures ni arbres) est maintenant <strong>légèrement voilé</strong> en jeu, comme vu à travers une brume, et <strong>hachuré</strong> sur la carte. On distingue d'un coup d'œil le vrai terrain du terrain seulement prédit. Il n'est jamais fusionné avec du vrai terrain au loin, pour que la frontière reste nette.</li><li><strong>Prédiction bien plus rapide</strong> : elle se fait à 4 blocs près au plus fin (au lieu du bloc près), puis de plus en plus grossier au loin. Le terrain prédit atteint enfin l'horizon au lieu de s'épuiser à côté du joueur.</li><li><strong>Plus de « tas de sable » sur l'océan prédit</strong> : la prédiction prenait la surface de l'eau pour le sol et y posait une plage. Elle lit maintenant le fond marin, et remet l'eau par-dessus.</li><li><strong>La prédiction comble enfin les trous lointains</strong> : la passe « proche » épuisait à chaque balayage tout le budget d'examen vers 22 chunks, et la passe « lointaine » ne recevait jamais rien. Chacune a son budget.</li><li><strong>Océan prédit correct</strong> : l'eau est une surface (et non plus des cubes d'eau qui flottent), au même niveau que la vraie mer. Les colonnes prédites ont la même épaisseur que le vrai terrain : plus d'îles « suspendues » ni de trous noirs entre deux chunks de hauteurs différentes.</li><li>Sur la carte, seuls les pixels réellement prédits sont hachurés (plus de vrai terrain hachuré).</li></ul>
+<h3>Nether et Overworld ne se mélangent plus</h3>
+<ul><li>En passant un portail, les chunks du nouveau monde pouvaient être rangés dans le cache (et sur le disque) de l'ancien : des morceaux de Nether apparaissaient dans l'Overworld, autour du portail, et revenaient à chaque visite. Le changement de monde se fait désormais au premier tick, avant toute écriture.</li><li>Même correctif en quittant un serveur pour un monde solo.</li></ul>
+<h3>Génération par région (expérimental, activé par défaut)</h3>
+<ul><li>Le serveur génère le terrain <strong>par régions de 8×8 chunks</strong>, une à la fois, et finit chaque région avant de passer à la suivante (d'abord celle où vous êtes, puis celle que vous regardez).</li><li>Côté client, une région s'affiche <strong>soit entièrement en réel, soit entièrement en terrain prédit</strong> : plus de damier mi-réel mi-prédit. Elle bascule d'un coup quand 90 % de ses chunks sont arrivés.</li><li>Le mur de génération suit les régions terminées, <strong>dans toutes les dimensions</strong> (Nether et End compris).</li><li>Désactivable côté serveur : <code>regionGeneration=false</code> dans <code>config/omnigen-server.properties</code>.</li></ul>
+<h3>🌀 Portails : voir l'autre côté (remplace Immersive Portals pour la vue)</h3>
+<ul><li><strong>La destination se voit à travers le portail</strong>, dessinée par le LOD : le Nether depuis l'Overworld et inversement, avec la bonne orientation (rotation d'un quart de tour quand les deux cadres ne sont pas dans le même axe), le ciel ou le brouillard d'en face au fond, et les grottes autour du portail d'arrivée.</li><li><strong>Visible de loin</strong> (jusqu'à ~40 blocs) et <strong>dès le premier coup de briquet</strong> : avant toute traversée, la vue montre le portail que Minecraft choisira (même règle de placement que le jeu).</li><li><strong>Plusieurs portails collés, chacun avec sa propre vue</strong> (jusqu'à 4 à la fois, les plus proches d'abord). Seul le plus proche fait charger son arrivée ; les autres lisent le terrain déjà connu, sans coût pour le serveur.</li><li><strong>Animations</strong> : la vue glisse en douceur quand la destination se précise, et apparaît en fondu.</li><li><strong>Rendu fidèle</strong> : feu, racines, vignes et toiles en plaques ; escaliers, dalles, trappes et barrières avec leur vrai modèle ; bûches couchées dans le bon sens ; la vue continue de se compléter tant qu'on reste près du portail.</li></ul>
+<h3>🔗 Portails : des liaisons stables</h3>
+<ul><li><strong>Une liaison faite est verrouillée</strong> : A mène toujours à B et B ramène toujours à A, sans nouvelle recherche ni nouveau portail au milieu de nulle part. Casser le portail d'en face libère la liaison.</li><li><strong>Le portail créé de l'autre côté a la même taille</strong> que celui qu'on traverse ; un portail existant de la même taille est réutilisé.</li><li><strong>Plus jamais renvoyé au spawn</strong> : si l'arrivée n'est pas encore générée, le portail attend et l'affiche (« ⏳ Le portail prépare l'arrivée… n/N ») ; quand tout est prêt, « ✔ Portail prêt ». Le statut s'affiche en permanence au pied du portail.</li></ul>
+<h3>✦ Passerelles nommées par panneau (nouveau)</h3>
+<ul><li><strong>Le même texte sur un panneau collé à deux portails les relie</strong>, à n'importe quelle distance : Overworld ↔ Overworld, Nether ↔ Nether, ou entre les deux (sans le ×8 du jeu).</li><li>Les deux portails doivent avoir <strong>la même forme</strong> (largeur × hauteur) ; sinon le passage est refusé, avec un message qui donne les deux tailles.</li><li>Le panneau <strong>s'illumine</strong> et des glyphes d'enchantement montent autour tant que la liaison est active.</li><li><strong>Un levier allumé près du panneau fait faire un demi-tour</strong> : on ressort de l'autre côté du portail d'arrivée, tourné à 180°, et la vue montre ce côté-là (pratique quand l'arrivée donne sur un mur). Le statut affiche « ↻ demi-tour ».</li><li>Plus de deux portails du même nom : on arrive au plus récent, et un message le signale. Sans panneau, rien ne change (liaison verrouillée habituelle).</li></ul>
+<h3>🖥️ Serveur : plus de gels</h3>
+<ul><li><strong>Gels de 10 s corrigés</strong> : la capture du terrain lointain lisait le biome « dans le monde » depuis un autre fil, ce qui forçait le serveur à attendre la génération d'un chunk voisin. Le biome est lu dans le chunk.</li><li><strong>Frein commun</strong> : après un tick de plus d'une seconde, toutes les tâches de fond d'OmniGen (prégénération, régions, rattrapage, envoi du LOD) s'arrêtent 10 s. Les joueurs et les portails ne sont jamais freinés.</li><li><strong>Diagnostic</strong> : en cas de gel, le journal montre la pile du serveur et celle du fil qui l'a provoqué ; la ligne « Chargés » donne les chargements de chunks par source.</li></ul>
+<h3>🛡️ Plus de chute à travers le terrain</h3>
+<ul><li>Quand le serveur est en retard et que le vrai chunk n'est pas encore arrivé, le joueur est retenu au dernier endroit sûr (« ⏳ Chargement du terrain… ») au lieu de traverser le terrain lointain et de tomber dans le vide.</li></ul>
+<h3>💬 Barre d'action</h3>
+<ul><li><strong>Plus de messages qui se chevauchent</strong> : un gestionnaire décide qui s'affiche (Minecraft et les autres mods d'abord, puis le portail, puis le chargement, puis le mur de génération).</li></ul>
+<h3>🗺️ Carte et minimap</h3>
+<ul><li><strong>Repères et marqueur du joueur au bloc près</strong> (ils étaient ramenés au coin de leur chunk, visible aux zooms forts).</li><li><strong>En grotte, la minimap se fixe au zoom 0,5 bloc</strong> pour lire les galeries.</li></ul>
+<h3>🪨 Gravité</h3>
+<ul><li><strong>Plus de pans d'île qui tombent</strong> en cassant un bloc : seuls les petits morceaux détachés (64 blocs au plus) tombent ; le sable des âmes et les blocs porteurs comptent comme appuis ; un morceau qui touche de la lave ou de l'eau reste en place.</li></ul>
+<h3>🧱 Terrain lointain</h3>
+<ul><li>Escaliers en demi-bloc : <strong>option expérimentale, coupée par défaut</strong> (« Escaliers en demi-bloc »). Allumée, elle laisse encore des fentes là où les escaliers sont nombreux (montagnes de certains packs).</li></ul>
+<h3>🌄 Terrain lointain et vrais chunks : plus de bordure</h3>
+<ul><li><strong>Nouveau : à la première connexion à un monde</strong>, OmniGen demande comment afficher le terrain : « seulement au loin » (par défaut) ou « partout » (Mode LOD forcé, plus de FPS). Le choix est retenu pour ce monde et modifiable dans les options.</li><li><strong>Plus de falaise autour du joueur</strong> quand on regarde de haut : le terrain lointain recouvre le dernier anneau de vrais chunks et s'efface progressivement, bloc par bloc, en s'approchant du joueur.</li><li><strong>Plus de trous dans les coins</strong> de la distance de rendu, ni quand le serveur envoie moins de chunks que la distance du client.</li><li>Panneaux, leviers, torches et portails ne sortent plus en cubes par-dessus les vrais blocs.</li><li><strong>Fondu « cape d'invisibilité »</strong> : en s'approchant, le terrain lointain ne disparaît plus bloc par bloc mais pixel par pixel, avec un léger miroitement au bord (sans shaderpack ; sous shaderpack, le fondu par blocs reste).</li><li><strong>Plus de doublon en cassant un bloc</strong> : là où vous jouez (votre chunk, ses 4 voisins et le chunk en diagonale que vous regardez), le terrain lointain n'est jamais dessiné sous les vrais blocs. En Mode LOD forcé, au-delà de cette zone, le doublon reste voulu (c'est le principe du mode).</li><li><strong>Plus de dalle de terrain qui flotte</strong> à côté des vrais chunks, ni de tranchée sombre dans les rivières : le terrain lointain n'est plus enfoncé là où il est seul, et ne dessine plus d'eau sous la vraie eau.</li><li><strong>Plus de trou en forme de « plus »</strong> sous le joueur quand on vole très haut.</li><li><strong>Plus de rectangles tramés qui restent derrière le joueur</strong> : les zones de fondu se reconstruisent en entier quand on s'éloigne, et en altitude (là où Minecraft ne dessine plus le sol) le terrain lointain reste plein.</li><li><strong>Plus de petits trous à côté des dalles</strong> (montagnes de dalles de certains packs) : le bloc voisin dessine toujours sa face.</li></ul>
+<h3>🌀 Vue à travers les portails</h3>
+<ul><li><strong>Fonctionne aussi avec un shaderpack.</strong></li><li>Plus de calcul inutile : la vue n'est plus recalculée en changeant de côté du portail, ni dessinée quand le portail est hors de l'écran (gros gain de FPS près des portails).</li></ul>
+<h3>🖥️ Serveur : beaucoup moins de lectures disque</h3>
+<ul><li>Le terrain lointain manquant est lu <strong>directement dans les fichiers de région</strong>, sans charger les chunks autour : jusqu'à plusieurs centaines de chargements/déchargements par seconde en moins.</li></ul>
+<h3>💧 Eau et lave qui s'écoulent</h3>
+<ul><li><strong>Dessinées comme dans Minecraft</strong> : à leur vraie hauteur (7/9 de bloc au premier niveau d'écoulement, 1/9 au dernier) et <strong>en pente douce</strong>, chaque coin prenant la moyenne des blocs voisins, au lieu de marches de cubes pleins. Les mers et les lacs ne changent pas. Bascules « Hauteur réelle des fluides » et « Fluides en pente ». Les chunks capturés avant cette version prennent la bonne forme à leur recapture.</li></ul>
+<h3>🔥 Nether au loin</h3>
+<ul><li><strong>Le plafond est dessiné jusqu'à l'horizon</strong> : au-delà du détail maximal, la caverne ne s'ouvre plus sur le vide. Bascule « Plafond du Nether au loin ».</li><li><strong>Brouillard du Nether</strong> : le terrain lointain se voile dès le joueur et se fond dans la couleur du brouillard, comme les vrais chunks, au lieu d'un mur de brume rouge suivi d'un horizon parfaitement net. Bascule « Brouillard du Nether ».</li><li>Diagnostic : lignes <code>[OmniGen/Demi-tour]</code> (FPS avant/après un demi-tour, raison de chaque maillage refait) et <code>[OmniGen/Arrivée]</code> (temps d'affichage après un changement de dimension).</li></ul>
+<h3>⚡ FPS</h3>
+<ul><li><strong>Demi-tour plus fluide</strong> : les chunks proches sortis du champ de vision sont gardés 30 s ; quand la mémoire graphique est tendue, ce sont d'abord les chunks lointains qui partent. Avant, un demi-tour refaisait jusqu'à 3 000 chunks.</li></ul>
+<h3>🖥️ Serveur : plus de rechargements en boucle, plus de gel</h3>
+<ul><li><strong>Prégénération</strong> : elle lit le fichier de région avant de poser un ticket ; un chunk déjà généré n'est plus rechargé (avec tout son voisinage) pour rien. Mesuré : de 250-300 chunks chargés par seconde à presque rien.</li><li><strong>Tout changement de bloc met le terrain lointain à jour</strong> (commande <code>/fill</code>, explosion, piston, machine…), plus seulement la casse et la pose d'un joueur. Avant, l'ancien terrain revenait quelques minutes après.</li><li><strong>Gel de 1 à 2 s du serveur intégré toutes les 30 s</strong> : c'était une sonde de diagnostic, maintenant coupée par défaut (« Sondes trous et parois », options avancées).</li><li>Journal allégé : sondes de développement coupées par défaut.</li></ul>
+<h3>🔀 Distant Horizons</h3>
+<ul><li>Choisir Distant Horizons à la place d'OmniGen <strong>l'allume vraiment</strong> (rendu et génération lointaine), au lieu de le laisser à ses propres réglages, parfois éteints. La vue à travers les portails reste disponible.</li></ul></div>
+<div class="t-en" lang="en"><p class="plus">This changelog is shown exactly as published on Modrinth (mostly in French).</p><h4>Change Log 3.0</h4>
+<h2>OmniGen 0.3.38</h2>
+<p><strong>Le Nether, les portails, et un terrain lointain qui se fond enfin dans le vrai monde.</strong> Après la 0.3.37.24, dernière version consacrée au terrain lointain de l'Overworld, le LOD ouvre sa deuxième dimension : le Nether se voit de loin, à travers les portails, et l'on passe de l'un à l'autre sans écran de chargement.</p>
+<blockquote><p>Testé sur NeoForge 1.21.1, avec Sodium et Iris. Les réglages conseillés par shaderpack seront publiés avec la prochaine version.</p></blockquote>
+<hr>
+<h3>🔥 Le terrain lointain du Nether — première étape : la capture</h3>
+<ul><li><strong>Le Nether est capturé.</strong> Jusqu'ici, la capture partait du plus haut bloc de chaque colonne : dans le Nether, c'était le toit de bedrock, et le LOD ne ramenait qu'une dalle de roche pleine. Le LOD était donc coupé dans toute dimension à plafond.</li><li><strong>Mode caverne</strong> (dimensions à plafond seulement — l'Overworld et l'End ne changent pas d'un octet) : chaque colonne est coupée en deux. Le <strong>plafond</strong> (toute la roche pleine qui descend depuis le haut de la dimension) est gardé en entier, pour que les murs de netherrack qui relient le toit au sol aient leurs flancs. <strong>Sous le plafond</strong>, le premier bloc devient la « surface », et la capture habituelle s'y applique : coquille, fond, ouvertures profondes, seconde fenêtre. La mer de lave, les deltas de basalte, les forêts carmin et biscornues sont désormais dans les données.</li><li><strong>Une seule règle pour les deux captures</strong> : le serveur et la resynchronisation client (casser/poser un bloc) appellent la même fonction (<code>util.CaveCeiling</code>). Pas de couture entre les deux.</li><li><strong>Aucun changement de format</strong> : le client retrouve le plafond tout seul (le groupe de tranches jointives du haut de chaque colonne). Rien de plus sur le réseau ni sur le disque.</li><li><strong>Lumière</strong> : sous un plafond, plus de « plein jour » forcé sur la tranche du haut (c'est le toit), et une lumière inconnue vaut l'ambiance du Nether au lieu du plein soleil.</li><li><strong>Rendu</strong> : le sol est la surface fusionnée (greedy) et celle des paliers lointains ; le plafond est dessiné par sa face du dessous au palier fin.</li><li><strong>Brouillard</strong> : il recule dans le Nether comme dans l'Overworld quand le LOD est actif.</li><li>La peinture (carte des hauteurs) reste coupée sous un plafond.</li></ul>
+<h3>Limites connues de cette étape</h3>
+<ul><li>Seuls les chunks <strong>chargés</strong> du Nether sont capturés (en jouant, ou générés neufs). Le terrain déjà prégénéré loin du joueur n'est pas encore rattrapé : il faudra un backfill Nether (comme l'atlas de l'Overworld).</li><li>Aux paliers <strong>fusionnés</strong> (très loin), seul le sol est dessiné, pas encore le plafond.</li><li>Pas de bascule dans le menu pour l'instant : coupe-circuit <code>CaveCeiling.ENABLED</code> dans le code.</li></ul>
+<h3>🌋 Lumière du Nether (test du 26/09 après-midi)</h3>
+<ul><li><strong>La lave, la glowstone et les champilampes éclairent le LOD.</strong> Le Nether a une heure figée à minuit : l'effet jour/nuit du LOD assombrissait tout ×0,22. Il est coupé dans les dimensions sans ciel.</li><li><strong>Plus de plaques rouge foncé sur les parois.</strong> Sous un plafond, une lumière « inconnue » (tranche enterrée) s'écrivait comme du noir mesuré, et les flancs sans mesure en face la reprenaient. Le rendu ne lit plus « l'air du dessous » que s'il y a vraiment de l'air, et une tranche enterrée prend la lumière du sommet de sa pile. Aucun changement dans l'Overworld, aucune recapture nécessaire.</li><li><strong>Le plafond tient en une seule tranche</strong> : moins de géométrie invisible, et le sol sous les surplombs n'est plus sacrifié par la limite de tranches par colonne.</li><li><strong>La carte montre le sol du Nether</strong>, plus le toit.</li></ul>
+<h3>🗺️ Carte</h3>
+<ul><li><strong>Nouveau cran de zoom : 1 px = 0,5 bloc.</strong> Un cran de plus que « 1 px = 1 bloc », pour lire et viser au bloc près autour de soi (poser un repère pile au bon endroit).</li></ul>
+<h3>🎥 Caméra</h3>
+<ul><li><strong>Plus d'ondulation du terrain lointain quand on prend des dégâts.</strong> La secousse de caméra des coups (mobs, chute…) faisait bouger le LOD comme le balancement de la marche. Elle est retirée sous le même « Verrou oscillation » (Avancé → Caméra). L'animation de la mort est conservée.</li></ul>
+<h3>🐛 Fuite de mémoire en solo (le jeu finissait à 1 FPS)</h3>
+<ul><li><strong>Cause trouvée grâce à la sonde mémoire</strong> : la prédiction du terrain lointain reconstruisait tout le générateur de terrain de Minecraft pour CHAQUE chunk prédit (plusieurs milliers d'objets à chaque fois), au lieu d'un seul par monde comme le fait le jeu. La mémoire montait de plusieurs Go en quelques minutes. Le générateur est maintenant construit une fois et réutilisé : moins de mémoire, et une prédiction bien plus rapide.</li></ul>
+<h3>🔎 Diagnostic</h3>
+<ul><li><strong>Sonde mémoire automatique</strong> : quand la mémoire du jeu dépasse 80 %, OmniGen écrit dans le journal la liste des types d'objets qui l'occupent (une fois, puis au plus toutes les 5 minutes). Sert à trouver la fuite qui mettait le solo à 1 FPS.</li></ul>
+<h3>🌫️ Terrain prédit (non jouable) — reconnaissable</h3>
+<ul><li>Le terrain que le client calcule lui-même à partir de la graine (relief et biomes, sans structures ni arbres) est maintenant <strong>légèrement voilé</strong> en jeu, comme vu à travers une brume, et <strong>hachuré</strong> sur la carte. On distingue d'un coup d'œil le vrai terrain du terrain seulement prédit. Il n'est jamais fusionné avec du vrai terrain au loin, pour que la frontière reste nette.</li><li><strong>Prédiction bien plus rapide</strong> : elle se fait à 4 blocs près au plus fin (au lieu du bloc près), puis de plus en plus grossier au loin. Le terrain prédit atteint enfin l'horizon au lieu de s'épuiser à côté du joueur.</li><li><strong>Plus de « tas de sable » sur l'océan prédit</strong> : la prédiction prenait la surface de l'eau pour le sol et y posait une plage. Elle lit maintenant le fond marin, et remet l'eau par-dessus.</li><li><strong>La prédiction comble enfin les trous lointains</strong> : la passe « proche » épuisait à chaque balayage tout le budget d'examen vers 22 chunks, et la passe « lointaine » ne recevait jamais rien. Chacune a son budget.</li><li><strong>Océan prédit correct</strong> : l'eau est une surface (et non plus des cubes d'eau qui flottent), au même niveau que la vraie mer. Les colonnes prédites ont la même épaisseur que le vrai terrain : plus d'îles « suspendues » ni de trous noirs entre deux chunks de hauteurs différentes.</li><li>Sur la carte, seuls les pixels réellement prédits sont hachurés (plus de vrai terrain hachuré).</li></ul>
+<h3>Nether et Overworld ne se mélangent plus</h3>
+<ul><li>En passant un portail, les chunks du nouveau monde pouvaient être rangés dans le cache (et sur le disque) de l'ancien : des morceaux de Nether apparaissaient dans l'Overworld, autour du portail, et revenaient à chaque visite. Le changement de monde se fait désormais au premier tick, avant toute écriture.</li><li>Même correctif en quittant un serveur pour un monde solo.</li></ul>
+<h3>Génération par région (expérimental, activé par défaut)</h3>
+<ul><li>Le serveur génère le terrain <strong>par régions de 8×8 chunks</strong>, une à la fois, et finit chaque région avant de passer à la suivante (d'abord celle où vous êtes, puis celle que vous regardez).</li><li>Côté client, une région s'affiche <strong>soit entièrement en réel, soit entièrement en terrain prédit</strong> : plus de damier mi-réel mi-prédit. Elle bascule d'un coup quand 90 % de ses chunks sont arrivés.</li><li>Le mur de génération suit les régions terminées, <strong>dans toutes les dimensions</strong> (Nether et End compris).</li><li>Désactivable côté serveur : <code>regionGeneration=false</code> dans <code>config/omnigen-server.properties</code>.</li></ul>
+<h3>🌀 Portails : voir l'autre côté (remplace Immersive Portals pour la vue)</h3>
+<ul><li><strong>La destination se voit à travers le portail</strong>, dessinée par le LOD : le Nether depuis l'Overworld et inversement, avec la bonne orientation (rotation d'un quart de tour quand les deux cadres ne sont pas dans le même axe), le ciel ou le brouillard d'en face au fond, et les grottes autour du portail d'arrivée.</li><li><strong>Visible de loin</strong> (jusqu'à ~40 blocs) et <strong>dès le premier coup de briquet</strong> : avant toute traversée, la vue montre le portail que Minecraft choisira (même règle de placement que le jeu).</li><li><strong>Plusieurs portails collés, chacun avec sa propre vue</strong> (jusqu'à 4 à la fois, les plus proches d'abord). Seul le plus proche fait charger son arrivée ; les autres lisent le terrain déjà connu, sans coût pour le serveur.</li><li><strong>Animations</strong> : la vue glisse en douceur quand la destination se précise, et apparaît en fondu.</li><li><strong>Rendu fidèle</strong> : feu, racines, vignes et toiles en plaques ; escaliers, dalles, trappes et barrières avec leur vrai modèle ; bûches couchées dans le bon sens ; la vue continue de se compléter tant qu'on reste près du portail.</li></ul>
+<h3>🔗 Portails : des liaisons stables</h3>
+<ul><li><strong>Une liaison faite est verrouillée</strong> : A mène toujours à B et B ramène toujours à A, sans nouvelle recherche ni nouveau portail au milieu de nulle part. Casser le portail d'en face libère la liaison.</li><li><strong>Le portail créé de l'autre côté a la même taille</strong> que celui qu'on traverse ; un portail existant de la même taille est réutilisé.</li><li><strong>Plus jamais renvoyé au spawn</strong> : si l'arrivée n'est pas encore générée, le portail attend et l'affiche (« ⏳ Le portail prépare l'arrivée… n/N ») ; quand tout est prêt, « ✔ Portail prêt ». Le statut s'affiche en permanence au pied du portail.</li></ul>
+<h3>✦ Passerelles nommées par panneau (nouveau)</h3>
+<ul><li><strong>Le même texte sur un panneau collé à deux portails les relie</strong>, à n'importe quelle distance : Overworld ↔ Overworld, Nether ↔ Nether, ou entre les deux (sans le ×8 du jeu).</li><li>Les deux portails doivent avoir <strong>la même forme</strong> (largeur × hauteur) ; sinon le passage est refusé, avec un message qui donne les deux tailles.</li><li>Le panneau <strong>s'illumine</strong> et des glyphes d'enchantement montent autour tant que la liaison est active.</li><li><strong>Un levier allumé près du panneau fait faire un demi-tour</strong> : on ressort de l'autre côté du portail d'arrivée, tourné à 180°, et la vue montre ce côté-là (pratique quand l'arrivée donne sur un mur). Le statut affiche « ↻ demi-tour ».</li><li>Plus de deux portails du même nom : on arrive au plus récent, et un message le signale. Sans panneau, rien ne change (liaison verrouillée habituelle).</li></ul>
+<h3>🖥️ Serveur : plus de gels</h3>
+<ul><li><strong>Gels de 10 s corrigés</strong> : la capture du terrain lointain lisait le biome « dans le monde » depuis un autre fil, ce qui forçait le serveur à attendre la génération d'un chunk voisin. Le biome est lu dans le chunk.</li><li><strong>Frein commun</strong> : après un tick de plus d'une seconde, toutes les tâches de fond d'OmniGen (prégénération, régions, rattrapage, envoi du LOD) s'arrêtent 10 s. Les joueurs et les portails ne sont jamais freinés.</li><li><strong>Diagnostic</strong> : en cas de gel, le journal montre la pile du serveur et celle du fil qui l'a provoqué ; la ligne « Chargés » donne les chargements de chunks par source.</li></ul>
+<h3>🛡️ Plus de chute à travers le terrain</h3>
+<ul><li>Quand le serveur est en retard et que le vrai chunk n'est pas encore arrivé, le joueur est retenu au dernier endroit sûr (« ⏳ Chargement du terrain… ») au lieu de traverser le terrain lointain et de tomber dans le vide.</li></ul>
+<h3>💬 Barre d'action</h3>
+<ul><li><strong>Plus de messages qui se chevauchent</strong> : un gestionnaire décide qui s'affiche (Minecraft et les autres mods d'abord, puis le portail, puis le chargement, puis le mur de génération).</li></ul>
+<h3>🗺️ Carte et minimap</h3>
+<ul><li><strong>Repères et marqueur du joueur au bloc près</strong> (ils étaient ramenés au coin de leur chunk, visible aux zooms forts).</li><li><strong>En grotte, la minimap se fixe au zoom 0,5 bloc</strong> pour lire les galeries.</li></ul>
+<h3>🪨 Gravité</h3>
+<ul><li><strong>Plus de pans d'île qui tombent</strong> en cassant un bloc : seuls les petits morceaux détachés (64 blocs au plus) tombent ; le sable des âmes et les blocs porteurs comptent comme appuis ; un morceau qui touche de la lave ou de l'eau reste en place.</li></ul>
+<h3>🧱 Terrain lointain</h3>
+<ul><li>Escaliers en demi-bloc : <strong>option expérimentale, coupée par défaut</strong> (« Escaliers en demi-bloc »). Allumée, elle laisse encore des fentes là où les escaliers sont nombreux (montagnes de certains packs).</li></ul>
+<h3>🌄 Terrain lointain et vrais chunks : plus de bordure</h3>
+<ul><li><strong>Nouveau : à la première connexion à un monde</strong>, OmniGen demande comment afficher le terrain : « seulement au loin » (par défaut) ou « partout » (Mode LOD forcé, plus de FPS). Le choix est retenu pour ce monde et modifiable dans les options.</li><li><strong>Plus de falaise autour du joueur</strong> quand on regarde de haut : le terrain lointain recouvre le dernier anneau de vrais chunks et s'efface progressivement, bloc par bloc, en s'approchant du joueur.</li><li><strong>Plus de trous dans les coins</strong> de la distance de rendu, ni quand le serveur envoie moins de chunks que la distance du client.</li><li>Panneaux, leviers, torches et portails ne sortent plus en cubes par-dessus les vrais blocs.</li><li><strong>Fondu « cape d'invisibilité »</strong> : en s'approchant, le terrain lointain ne disparaît plus bloc par bloc mais pixel par pixel, avec un léger miroitement au bord (sans shaderpack ; sous shaderpack, le fondu par blocs reste).</li><li><strong>Plus de doublon en cassant un bloc</strong> : là où vous jouez (votre chunk, ses 4 voisins et le chunk en diagonale que vous regardez), le terrain lointain n'est jamais dessiné sous les vrais blocs. En Mode LOD forcé, au-delà de cette zone, le doublon reste voulu (c'est le principe du mode).</li><li><strong>Plus de dalle de terrain qui flotte</strong> à côté des vrais chunks, ni de tranchée sombre dans les rivières : le terrain lointain n'est plus enfoncé là où il est seul, et ne dessine plus d'eau sous la vraie eau.</li><li><strong>Plus de trou en forme de « plus »</strong> sous le joueur quand on vole très haut.</li><li><strong>Plus de rectangles tramés qui restent derrière le joueur</strong> : les zones de fondu se reconstruisent en entier quand on s'éloigne, et en altitude (là où Minecraft ne dessine plus le sol) le terrain lointain reste plein.</li><li><strong>Plus de petits trous à côté des dalles</strong> (montagnes de dalles de certains packs) : le bloc voisin dessine toujours sa face.</li></ul>
+<h3>🌀 Vue à travers les portails</h3>
+<ul><li><strong>Fonctionne aussi avec un shaderpack.</strong></li><li>Plus de calcul inutile : la vue n'est plus recalculée en changeant de côté du portail, ni dessinée quand le portail est hors de l'écran (gros gain de FPS près des portails).</li></ul>
+<h3>🖥️ Serveur : beaucoup moins de lectures disque</h3>
+<ul><li>Le terrain lointain manquant est lu <strong>directement dans les fichiers de région</strong>, sans charger les chunks autour : jusqu'à plusieurs centaines de chargements/déchargements par seconde en moins.</li></ul>
+<h3>💧 Eau et lave qui s'écoulent</h3>
+<ul><li><strong>Dessinées comme dans Minecraft</strong> : à leur vraie hauteur (7/9 de bloc au premier niveau d'écoulement, 1/9 au dernier) et <strong>en pente douce</strong>, chaque coin prenant la moyenne des blocs voisins, au lieu de marches de cubes pleins. Les mers et les lacs ne changent pas. Bascules « Hauteur réelle des fluides » et « Fluides en pente ». Les chunks capturés avant cette version prennent la bonne forme à leur recapture.</li></ul>
+<h3>🔥 Nether au loin</h3>
+<ul><li><strong>Le plafond est dessiné jusqu'à l'horizon</strong> : au-delà du détail maximal, la caverne ne s'ouvre plus sur le vide. Bascule « Plafond du Nether au loin ».</li><li><strong>Brouillard du Nether</strong> : le terrain lointain se voile dès le joueur et se fond dans la couleur du brouillard, comme les vrais chunks, au lieu d'un mur de brume rouge suivi d'un horizon parfaitement net. Bascule « Brouillard du Nether ».</li><li>Diagnostic : lignes <code>[OmniGen/Demi-tour]</code> (FPS avant/après un demi-tour, raison de chaque maillage refait) et <code>[OmniGen/Arrivée]</code> (temps d'affichage après un changement de dimension).</li></ul>
+<h3>⚡ FPS</h3>
+<ul><li><strong>Demi-tour plus fluide</strong> : les chunks proches sortis du champ de vision sont gardés 30 s ; quand la mémoire graphique est tendue, ce sont d'abord les chunks lointains qui partent. Avant, un demi-tour refaisait jusqu'à 3 000 chunks.</li></ul>
+<h3>🖥️ Serveur : plus de rechargements en boucle, plus de gel</h3>
+<ul><li><strong>Prégénération</strong> : elle lit le fichier de région avant de poser un ticket ; un chunk déjà généré n'est plus rechargé (avec tout son voisinage) pour rien. Mesuré : de 250-300 chunks chargés par seconde à presque rien.</li><li><strong>Tout changement de bloc met le terrain lointain à jour</strong> (commande <code>/fill</code>, explosion, piston, machine…), plus seulement la casse et la pose d'un joueur. Avant, l'ancien terrain revenait quelques minutes après.</li><li><strong>Gel de 1 à 2 s du serveur intégré toutes les 30 s</strong> : c'était une sonde de diagnostic, maintenant coupée par défaut (« Sondes trous et parois », options avancées).</li><li>Journal allégé : sondes de développement coupées par défaut.</li></ul>
+<h3>🔀 Distant Horizons</h3>
+<ul><li>Choisir Distant Horizons à la place d'OmniGen <strong>l'allume vraiment</strong> (rendu et génération lointaine), au lieu de le laisser à ses propres réglages, parfois éteints. La vue à travers les portails reste disponible.</li></ul></div>
+</main>
+<footer><div class="wrap"><span class="t-fr">OmniGen, mod NeoForge 1.21.1 par ZAurel</span><span class="t-en">OmniGen, a NeoForge 1.21.1 mod by ZAurel</span> · <a href="../"><span class="t-fr">Toutes les versions</span><span class="t-en">All versions</span></a> · <a href="https://modrinth.com/mod/omniworld">Modrinth</a></div></footer>
+<script>{
+const KEY='omnigen-langue';
+function choisir(l){document.documentElement.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+document.title=document.documentElement.dataset['t'+l];}
+let l=location.hash.replace('#','');
+if(!/^(fr|en)$/.test(l)){try{l=localStorage.getItem(KEY)}catch(e){l=null}}
+if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+choisir(l);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>choisir(b.dataset.l)));
+}</script>
+</body>
+</html>
