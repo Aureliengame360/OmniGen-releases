@@ -5,6 +5,8 @@
 🇫🇷 Ce dépôt sert uniquement aux **téléchargements** d'OmniGen et à ses **notes de version**.
 🇬🇧 This repository only hosts OmniGen **downloads** and **release notes**.
 
+🌐 **[Site d'OmniGen : versions et changelogs / OmniGen website: versions and changelogs](https://aureliengame360.github.io/OmniGen-releases/)**
+
 ## 🎬 Bande-annonce / Trailer
 
 [![OmniGen 0.3.40.3](https://img.youtube.com/vi/kxbzIW7iA_k/maxresdefault.jpg)](https://www.youtube.com/watch?v=kxbzIW7iA_k)
