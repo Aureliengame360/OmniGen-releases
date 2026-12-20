@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "📝 Pas de compte GitHub ? / No GitHub account?"
+    url: https://aureliengame360.github.io/OmniGen-releases/tickets/
+    about: "Le formulaire du site, sans compte. / The website form, no account needed."
+  - name: "💬 Discord"
+    url: https://discord.gg/9GnnmJVwaU
+    about: "Pour discuter ou poser une question. / To chat or ask a question."

@@ -49,7 +49,7 @@ Install: put the `.jar` file in your `mods` folder (Minecraft 1.21.1 + NeoForge)
 
 ## 🐞 Signaler un bug / Report a bug
 
-- [Tickets / Issue tracker](https://zaurel360.zaurel-archive.noho.st/issue-tracker/)
+- [Tickets / Issue tracker](https://aureliengame360.github.io/OmniGen-releases/tickets/)
 - [Discord](https://discord.gg/9GnnmJVwaU)
 
 🇫🇷 Dans le jeu, tapez `/omnigenjournal` et joignez le fichier au ticket : c'est ce qui aide le plus.

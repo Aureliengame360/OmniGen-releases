@@ -1,0 +1,26 @@
+name: Tickets vers Discord
+on:
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  discord:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer le ticket sur Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_TICKETS }}
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+          URL: ${{ github.event.issue.html_url }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          [ -n "$WEBHOOK" ] || { echo "Secret DISCORD_WEBHOOK_TICKETS absent"; exit 0; }
+          jq -n --arg t "$TITLE" --arg b "$BODY" --arg u "$URL" --arg a "$AUTHOR" --arg n "$NUM" '{
+            thread_name: ("🐙 GitHub #" + $n + " — " + $t)[0:100],
+            allowed_mentions: { parse: [] },
+            embeds: [{ title: ("#" + $n + " " + $t)[0:250], url: $u, description: $b[0:3500],
+                       color: 3893462, footer: { text: ("GitHub · " + $a) } }]
+          }' > p.json
+          curl -sS -f -H "Content-Type: application/json" -d @p.json "$WEBHOOK"

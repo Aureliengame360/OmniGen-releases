@@ -1,0 +1,47 @@
+name: "🐛 Bug / Crash"
+description: "Quelque chose ne marche pas, ou le jeu plante. / Something is broken, or the game crashes."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        🇫🇷 Merci ! Avant de relancer le jeu, tapez **/omnigenjournal** en jeu, puis joignez **omnigen-journal-partage.txt** (dossier du jeu).
+        🇬🇧 Thanks! Before restarting the game, type **/omnigenjournal** in game, then attach **omnigen-journal-partage.txt** (game folder).
+  - type: dropdown
+    id: version
+    attributes:
+      label: "Version d'OmniGen / OmniGen version"
+      options:
+        - 0.3.40.3
+        - 0.3.40.2
+        - 0.3.40.1
+        - 0.3.40
+        - 0.3.39
+        - Plus ancienne / Older
+    validations: { required: true }
+  - type: dropdown
+    id: where
+    attributes:
+      label: "Où ? / Where?"
+      options: ["Solo / Singleplayer", "Serveur / Server", "Les deux / Both"]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: "Que se passe-t-il ? / What happens?"
+      description: "Une capture d'écran aide beaucoup. / A screenshot helps a lot."
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Comment le refaire ? / How to reproduce?"
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Journal / Log"
+      description: "Glissez omnigen-journal-partage.txt ici (et crash-report si le jeu a planté). / Drop omnigen-journal-partage.txt here (and the crash report if the game crashed)."
+  - type: input
+    id: mods
+    attributes:
+      label: "Autres mods importants / Other notable mods"
+      placeholder: "Sodium, Iris, Distant Horizons, Tectonic…"

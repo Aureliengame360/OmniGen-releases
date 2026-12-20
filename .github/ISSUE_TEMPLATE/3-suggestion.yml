@@ -1,0 +1,13 @@
+name: "💡 Idée / Suggestion"
+description: "Une idée pour OmniGen. / An idea for OmniGen."
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Votre idée / Your idea"
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: "Pourquoi ? / Why?"

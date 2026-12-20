@@ -1,0 +1,9 @@
+name: "📦 Autre (traduction, cerveau…) / Other"
+description: "Une traduction, un fichier du cerveau, autre chose. / A translation, a brain file, something else."
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: "Message"
+      description: "Glissez vos fichiers ici. / Drop your files here."
+    validations: { required: true }

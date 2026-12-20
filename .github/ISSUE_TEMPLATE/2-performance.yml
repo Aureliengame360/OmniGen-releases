@@ -1,0 +1,37 @@
+name: "🐢 Performance (FPS, lag)"
+description: "Le jeu rame avec OmniGen. / The game lags with OmniGen."
+labels: ["performance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        🇫🇷 Jouez 10-15 min là où ça rame, tapez **/omnigencerveau partager** puis **/omnigenjournal**, et joignez les deux fichiers.
+        🇬🇧 Play 10-15 min where it lags, type **/omnigencerveau partager** then **/omnigenjournal**, and attach both files.
+  - type: dropdown
+    id: version
+    attributes:
+      label: "Version d'OmniGen / OmniGen version"
+      options:
+        - 0.3.40.3
+        - 0.3.40.2
+        - 0.3.40.1
+        - 0.3.40
+        - 0.3.39
+        - Plus ancienne / Older
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: "Que remarquez-vous ? / What do you notice?"
+      description: "FPS avec et sans OmniGen si vous les connaissez. / FPS with and without OmniGen if you know them."
+    validations: { required: true }
+  - type: input
+    id: pc
+    attributes:
+      label: "Votre PC / Your PC"
+      placeholder: "Processeur, carte graphique, mémoire / CPU, GPU, RAM"
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Fichiers / Files"
+      description: "omnigen-cerveau-partage.properties + omnigen-journal-partage.txt"

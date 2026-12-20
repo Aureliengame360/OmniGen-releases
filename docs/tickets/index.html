@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tickets OmniGen</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23161a23'/%3E%3Cpath d='M10 70 L30 50 L45 60 L65 35 L90 62 V80 H10 Z' fill='%235ec6a6'/%3E%3Crect x='10' y='76' width='80' height='6' rx='3' fill='%233b6fd6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Deux colonnes : formulaire à gauche, panneau d'aide contextuel à droite (sous le formulaire sur téléphone).
+   Nuit d'horizon d'OmniGen ; la couleur d'accent suit le type de ticket choisi. */
+:root {
+  --bg: #0e1117; --surface: #161a23; --surface-2: #1d2230; --line: #2a3142; --fg: #eef1f6; --muted: #8d97ab;
+  --horizon-a: #3b6fd6; --horizon-b: #5ec6a6; --accent: #f0b429; --accent-ink: #1a1405; --ok: #4cc38a; --bad: #ef5b5b;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --radius: 12px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #eef1f6; --surface: #ffffff; --surface-2: #f4f6fa; --line: #d9dfe9; --fg: #131722; --muted: #5b6577; --horizon-b: #2e9c7c; color-scheme: light; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.brand { display: grid; gap: 4px; }
+.brand h1 { margin: 0; font: 800 clamp(28px, 4vw, 40px)/1 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+.brand p { margin: 0; color: var(--muted); }
+.horizon { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--horizon-a), var(--horizon-b) 60%, var(--accent)); transition: background .3s; }
+.discord { display: inline-grid; gap: 2px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 14px; color: var(--fg); text-decoration: none; font-weight: 600; }
+.discord span { font-weight: 400; font-size: 12px; color: var(--muted); }
+.discord:hover, .discord:focus-visible { border-color: var(--accent); outline: none; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 3vw, 28px); display: grid; gap: 20px; min-width: 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+.field { display: grid; gap: 6px; min-width: 0; }
+label, .label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hint { font-size: 13px; color: var(--muted); }
+input[type=text], select, textarea {
+  width: 100%; background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font: inherit;
+}
+textarea { min-height: 130px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+
+.types { display: flex; flex-wrap: wrap; gap: 8px; }
+.type { flex: 1 1 120px; display: grid; gap: 2px; justify-items: start; text-align: left; cursor: pointer;
+  background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; }
+.type .ico { font-size: 20px; line-height: 1; }
+.type .nm { font-weight: 600; }
+.type .sub { font-size: 12px; color: var(--muted); }
+.type:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); }
+.type:focus-visible { outline: 2px solid var(--c); outline-offset: 1px; }
+.type[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface-2)); }
+
+.drop { border: 1.5px dashed var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 4px; justify-items: center; text-align: center; color: var(--muted); cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 400; }
+.drop:hover, .drop.over, .drop:focus-within { border-color: var(--accent); color: var(--fg); }
+.drop strong { color: var(--fg); }
+.files { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 12px var(--font-mono); padding: 4px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); overflow-wrap: anywhere; }
+
+details.more { border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; }
+details.more summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+details.more[open] { padding-bottom: 14px; }
+details.more .inner { display: grid; gap: 14px; }
+.mods { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.mods label { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 400; color: var(--fg); display: flex; gap: 6px; align-items: center; }
+
+.send { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.send small { color: var(--muted); }
+button.go { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 12px 22px; font: 700 15px var(--font-body); cursor: pointer; }
+button.go:disabled { opacity: .6; cursor: wait; }
+button.go:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.msg { border-radius: 10px; padding: 12px 14px; font-weight: 500; }
+.msg.ok { background: color-mix(in srgb, var(--ok) 18%, var(--surface)); border: 1px solid var(--ok); }
+.msg.err { background: color-mix(in srgb, var(--bad) 16%, var(--surface)); border: 1px solid var(--bad); }
+.msg a { color: inherit; }
+
+aside { position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); display: grid; gap: 14px; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: clamp(16px, 3vw, 24px); }
+@media (max-width: 860px) { aside { position: static; } }
+aside h2 { margin: 0; font: 700 22px/1.2 var(--font-display); text-wrap: balance; }
+aside p { margin: 0; color: var(--muted); }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 22%, transparent); font: 600 13px var(--font-mono); }
+code { font: 500 13px var(--font-mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+.need { display: grid; gap: 6px; }
+.need div { display: flex; align-items: center; gap: 8px; }
+.need div span:first-child { color: var(--ok); }
+.langs { display: grid; gap: 6px; }
+.lang { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; text-decoration: none;
+  background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.lang:hover, .lang:focus-visible { border-color: var(--accent); outline: none; }
+.lang .flag { font-size: 20px; line-height: 1; }
+.lang .ln { font-weight: 600; }
+.lang .note { font-size: 12px; color: var(--muted); }
+.lang .dl { color: var(--accent); font-weight: 700; }
+.specs { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.specs .label { flex-basis: 100%; }
+.specs button { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: 12px; padding: 0; }
+#autospecs { min-height: 110px; font: 500 12px var(--font-mono); }
+.en { font-size: 13px; color: var(--muted); }
+footer { text-align: center; color: var(--muted); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .horizon { transition: none; } }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root, :root:root { --bg:#14120f; --surface:#1d1a16; --surface-2:#26221c; --line:#3a342c; --fg:#f1ece2; --muted:#b9b0a2;
+  --horizon-a:#b6cfdc; --horizon-b:#86b84e; --accent-ink:#14120f; --ok:#86b84e; --font-display:"Pixelify Sans",system-ui,sans-serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color-scheme:dark; }
+body { padding-top:0; font-size:16px; }
+.sitebar { position:sticky; top:0; z-index:5; margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 24px;
+  background:rgba(20,18,15,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+.sitebar .in { max-width:1180px; margin:0 auto; padding:0 20px; display:flex; align-items:center; gap:18px; min-height:58px; flex-wrap:wrap; }
+.sitebar .logo { font:600 24px var(--font-display); color:var(--fg); text-decoration:none; margin-right:auto; }
+.sitebar .logo span { color:#f3ee6b; }
+.sitebar nav { display:flex; gap:16px; flex-wrap:wrap; }
+.sitebar nav a { color:var(--fg); text-decoration:none; font-size:15px; }
+.sitebar nav a:hover, .sitebar nav a[aria-current] { color:#f3ee6b; }
+.brand h1 { font-weight:600; letter-spacing:0; }
+code { background:#2b2620; }
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="in"><a class="logo" href="../">Omni<span>Gen</span></a>
+<nav><a href="../versions/">Versions</a><a href="../#video">Vidéo · Video</a><a href="./" aria-current="page">Tickets</a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav></div></div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Tickets OmniGen</h1>
+      <p>Un bug, une idée, une traduction ? Dites-le nous. <span class="en">🇬🇧 A bug, an idea, a translation? Tell us.</span></p>
+    </div>
+    <a class="discord" href="https://discord.gg/9GnnmJVwaU" target="_blank" rel="noopener">💬 Suivre son ticket sur Discord
+      <span>Les tickets ne permettent pas de vous répondre · We can't reply here</span></a>
+    <a class="discord" href="https://github.com/Aureliengame360/OmniGen-releases/issues" target="_blank" rel="noopener">🐙 Voir les tickets sur GitHub<span>Ouvert à tous, même hors ligne · Public on GitHub</span></a>
+  </header>
+  <div class="horizon" aria-hidden="true"></div>
+
+  <div class="layout">
+    <form id="ticketForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="pseudo">Pseudo</label>
+          <input type="text" id="pseudo" name="pseudo" placeholder="Ex : ZAurel360" autocomplete="nickname" required>
+        </div>
+        <div class="field">
+          <label for="version">Version d'OmniGen</label>
+          <select id="version" name="version" required>
+            <option>0.3.40.3</option><option>0.3.40.2</option><option>0.3.40.1</option><option>0.3.40</option><option>0.3.39</option><option>Plus ancienne</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="type-label">Type de ticket</span>
+        <div class="types" role="group" aria-labelledby="type-label" id="types"></div>
+        <input type="hidden" id="type" name="type" value="Bug">
+      </div>
+
+      <div class="field">
+        <label for="title">Titre</label>
+        <input type="text" id="title" name="title" placeholder="Ex : Saccades quand je vole au-dessus de l'océan" required>
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Ce que vous faisiez, ce que vous voyez, ce que vous attendiez." required></textarea>
+      </div>
+
+      <div class="field">
+        <span class="label">Fichiers joints <span style="text-transform:none;letter-spacing:0;font-weight:400">(3 fichiers, 8 Mo au total)</span></span>
+        <label class="drop" id="drop">
+          <strong>Glissez vos fichiers ici</strong>
+          <span>ou cliquez pour choisir · journaux, captures, .properties, .json, .zip</span>
+          <input type="file" id="files" name="files" multiple hidden
+                 accept=".json,.lang,.txt,.md,.properties,.toml,.cfg,.yml,.yaml,.csv,.log,.gz,.zip,.png,.jpg,.jpeg,.gif,.webp">
+        </label>
+        <div class="files" id="fileList"></div>
+      </div>
+
+      <!-- Infos techniques : toutes facultatives, repliées, seulement pour les types où elles servent. -->
+      <details class="more" id="more">
+        <summary>🔧 Plus de détails <span class="hint">(facultatif, mais ça nous fait gagner beaucoup de temps)</span></summary>
+        <div class="inner">
+          <div class="field">
+            <label for="isolation">⭐ Testé avec OmniGen seul ?</label>
+            <select id="isolation" name="isolation">
+              <option value="">— Non renseigné —</option>
+              <option value="persiste">Oui, et le problème persiste</option>
+              <option value="disparait">Oui, et le problème disparaît</option>
+              <option value="nontest">Pas encore testé</option>
+              <option value="impossible">Impossible à tester (serveur en production…)</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="side">Où ?</label>
+              <select id="side" name="side">
+                <option value="">— Non renseigné —</option>
+                <option value="Client (solo)">Monde solo</option>
+                <option value="Client (multi)">Sur un serveur</option>
+                <option value="Serveur">Serveur dédié</option>
+                <option value="Les deux">Les deux</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="frequency">Fréquence</label>
+              <select id="frequency" name="frequency">
+                <option value="">— Non renseigné —</option>
+                <option value="Toujours">À chaque fois</option>
+                <option value="Souvent">Souvent</option>
+                <option value="Rare">Rare</option>
+                <option value="Une fois">Une seule fois</option>
+                <option value="Apres un temps">Après un certain temps de jeu</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="mcversion">Minecraft &amp; chargeur</label>
+              <input type="text" id="mcversion" name="mcversion" placeholder="Ex : 1.21.1 — NeoForge 21.1.172">
+            </div>
+            <div class="field">
+              <label for="ram">Mémoire donnée au jeu</label>
+              <input type="text" id="ram" name="ram" placeholder="Ex : 8 Go">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="shader">Shaderpack</label>
+              <input type="text" id="shader" name="shader" placeholder="Ex : BSL, ou aucun">
+            </div>
+            <div class="field">
+              <label for="lodsettings">Réglages OmniGen</label>
+              <input type="text" id="lodsettings" name="lodsettings" placeholder="Ex : profil Petit PC, distance 128">
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Mods présents</span>
+            <div class="mods" id="modGrid">
+              <label><input type="checkbox" value="Sodium"> Sodium</label>
+              <label><input type="checkbox" value="Iris"> Iris</label>
+              <label><input type="checkbox" value="Distant Horizons"> Distant Horizons</label>
+              <label><input type="checkbox" value="Sinytra Connector"> Sinytra Connector</label>
+              <label><input type="checkbox" value="Create"> Create</label>
+              <label><input type="checkbox" value="Terralith"> Terralith</label>
+              <label><input type="checkbox" value="Biomes O' Plenty"> Biomes O' Plenty</label>
+              <label><input type="checkbox" value="Tectonic"> Tectonic</label>
+              <label><input type="checkbox" value="The Lost Cities"> The Lost Cities</label>
+              <label><input type="checkbox" value="Autre worldgen"> Autre mod de terrain</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="logs">Lien du journal</label>
+              <input type="text" id="logs" name="logs" placeholder="https://mclo.gs/...">
+            </div>
+            <div class="field">
+              <label for="spark">Lien spark</label>
+              <input type="text" id="spark" name="spark" placeholder="https://spark.lucko.me/...">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Piège à robots : invisible pour un humain, rempli par les robots (ticket alors ignoré). -->
+      <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label for="website">Ne pas remplir</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div id="msg" class="msg" hidden></div>
+      <div class="send">
+        <small>Un ticket par personne toutes les 24 h.</small>
+        <button class="go" type="submit" id="submitBtn">Envoyer le ticket</button>
+      </div>
+    </form>
+
+    <aside id="help" aria-live="polite"></aside>
+  </div>
+  <footer>OmniGen · <span id="year"></span></footer>
+</div>
+
+<script>
+/* Envoi par le relais envoyer.php (adresse du webhook jamais dans la page). Mêmes champs qu'avant la refonte. */
+const RELAY_URL = "https://zaurel360.zaurel-archive.noho.st/issue-tracker/envoyer.php";
+const GH_REPO = "https://github.com/Aureliengame360/OmniGen-releases";
+
+const GH_FORM = { Performance: ["2-performance.yml", "what"], Suggestion: ["3-suggestion.yml", "idea"],
+  Traduction: ["4-autre.yml", "message"], Cerveau: ["4-autre.yml", "message"] };
+function openGithub(payload) {
+  const [tpl, field] = GH_FORM[payload.type] || ["1-bug.yml", "what"];
+  const lines = [payload.description, ""];
+  const add = (k, v) => { if (v && (!Array.isArray(v) || v.length)) lines.push("- **" + k + "** : " + (Array.isArray(v) ? v.join(", ") : v)); };
+  add("Type", payload.type); add("Pseudo", payload.pseudo); add("Côté / Side", payload.side); add("Minecraft", payload.mcversion);
+  add("RAM", payload.ram); add("Réglages LOD", payload.lodsettings); add("Shader", payload.shader); add("Fréquence", payload.frequency);
+  add("Isolation", payload.isolation); add("Logs", payload.logs); add("Spark", payload.spark); add("Mods", payload.mods);
+  if (payload.autospecs) lines.push("", "```", payload.autospecs.slice(0, 1500), "```");
+  const q = new URLSearchParams({ template: tpl, title: payload.title });
+  if (field !== "message") q.set("version", payload.version); else lines.unshift("**Version** : " + payload.version, "");
+  q.set(field, lines.join("\n").slice(0, 5000));
+  const url = GH_REPO + "/issues/new?" + q.toString();
+  window.open(url, "_blank", "noopener");
+  return ' <a href="' + esc(url) + '" target="_blank" rel="noopener">👉 Ouvrir le ticket sur GitHub / Open it on GitHub</a>';
+}
+const PAGE_OPENED_AT = Date.now();
+const MAX_FILES = 3, MAX_BYTES = 8 * 1024 * 1024;
+const LANGS = [{"code": "en", "flag": "🇬🇧", "nm": "Anglais", "note": "conseillé", "file": "omnigen-traduction-en.json"}, {"code": "fr", "flag": "🇫🇷", "nm": "Français", "note": "texte d'origine", "file": "omnigen-traduction-fr.json"}, {"code": "ru", "flag": "🇷🇺", "nm": "Russe", "note": "", "file": "omnigen-traduction-ru.json"}];
+
+const TYPES = {
+  Bug: { ico: "🐛", nm: "Bug", sub: "quelque chose cloche", c: "#ef5b5b", more: true,
+    h: "Décrivez ce qui cloche", p: "Ce que vous faisiez, ce que vous voyez, ce que vous attendiez.",
+    steps: ["Notez l'endroit et le moment (coordonnées F3 si possible).", "Une capture d'écran aide beaucoup.", "Joignez le journal d'OmniGen : <code>logs/omnigen/omnigen-journal.log</code>."],
+    need: ["Capture d'écran", "omnigen-journal.log"],
+    en: "🇬🇧 Describe what's wrong, attach a screenshot and logs/omnigen/omnigen-journal.log." },
+  Crash: { ico: "💥", nm: "Crash", sub: "le jeu plante", c: "#e5484d", more: true,
+    h: "Le jeu a planté", p: "Le rapport de crash dit exactement où. Sans lui, on cherche à l'aveugle.",
+    steps: ["Ouvrez le dossier <code>crash-reports</code> du jeu.", "Prenez le fichier le plus récent.", "Joignez-le ici, avec <code>logs/latest.log</code>."],
+    need: ["crash-…txt (le plus récent)", "latest.log"],
+    en: "🇬🇧 Attach the latest file from crash-reports and logs/latest.log." },
+  Performance: { ico: "🐌", nm: "Performance", sub: "FPS, saccades, TPS", c: "#f0b429", more: true,
+    h: "Pour qu'on puisse vraiment vous aider avec les FPS", p: "Deux fichiers disent ce qui ralentit vos images et ce qu'OmniGen a déjà essayé. Sans eux, on ne peut presque rien faire.",
+    steps: ["Jouez 10 à 15 minutes là où ça rame.", "En jeu, tapez <code>/omnigencerveau partager</code>.", "<strong>Avant de relancer le jeu</strong>, récupérez <code>logs/omnigen/omnigen-journal.log</code>.", "Joignez les deux fichiers, et vos FPS avec et sans OmniGen si vous les connaissez."],
+    need: ["omnigen-cerveau-partage.properties", "omnigen-journal.log"], privacy: true,
+    en: "🇬🇧 Play 10-15 min, type /omnigencerveau partager, then attach that file and logs/omnigen/omnigen-journal.log (before restarting the game)." },
+  Compatibilite: { ico: "🧩", nm: "Incompatibilité", sub: "avec un autre mod", c: "#4da1ff", more: true,
+    h: "Quel mod se dispute avec OmniGen ?", p: "Le nom exact et la version du mod en cause, c'est le plus important.",
+    steps: ["Écrivez le nom et la version de l'autre mod dans le titre.", "Dites si le problème disparaît sans OmniGen, ou sans l'autre mod.", "Joignez <code>logs/latest.log</code>."],
+    need: ["Nom + version de l'autre mod", "latest.log"],
+    en: "🇬🇧 Name the other mod and its version, say if it goes away without one of them, attach logs/latest.log." },
+  Suggestion: { ico: "💡", nm: "Suggestion", sub: "une idée", c: "#a78bfa", more: false,
+    h: "Une idée pour OmniGen ?", p: "Dites ce que vous voulez faire en jeu, pas forcément comment le coder. Le GPS de la carte et la position des amis sont nés d'idées de joueurs.",
+    steps: [], need: [], discord: true,
+    en: "🇬🇧 Tell us what you'd like to do in game. Many features started as a player's idea." },
+  Traduction: { ico: "🌍", nm: "Traduction", sub: "un fichier de langue", c: "#46c37b", more: false,
+    h: "Traduire OmniGen dans votre langue", p: "Partez de la langue que vous comprenez le mieux. Chaque ligne a la forme <code>\"texte français\": \"traduction\"</code> : traduisez seulement la partie de droite.",
+    langs: true,
+    steps: ["Téléchargez la langue de départ de votre choix, ci-dessus.", "Traduisez la partie de droite, sans toucher à la partie de gauche ni aux codes comme <code>§e</code> ; gardez les <code>\\n</code>.", "Renommez-le avec le code de votre langue (<code>de.json</code>, <code>es.json</code>…) et joignez-le.", "Astuce : posez-le dans <code>config/omnigen-i18n/</code> du jeu pour l'essayer avant de l'envoyer."],
+    need: ["xx.json (votre langue)"],
+    en: "🇬🇧 Pick the starting language you understand best, translate the right side only, rename it with your language code and attach it. Try it in game from config/omnigen-i18n/." },
+  Cerveau: { ico: "🧠", nm: "Cerveau", sub: "partager ce qu'il a appris", c: "#b07be0", more: false,
+    h: "Partager ce qu'a appris votre OmniGen", p: "Vos mesures deviennent des fiches de la base de connaissances : les joueurs qui ont la même machine que vous en profitent.",
+    steps: ["Jouez au moins une dizaine de minutes avec OmniGen 0.3.40.2 ou plus récent.", "En jeu, tapez <code>/omnigencerveau partager</code>.", "Joignez <code>omnigen-cerveau-partage.properties</code> (dossier du jeu)."],
+    need: ["omnigen-cerveau-partage.properties"], privacy: true,
+    en: "🇬🇧 Play ten minutes, type /omnigencerveau partager, attach omnigen-cerveau-partage.properties." },
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
+$("year").textContent = new Date().getFullYear();
+
+/* Configuration lue par le navigateur (carte graphique, système, cœurs) : montrée et modifiable avant l'envoi. */
+function detectSpecs() {
+  const lines = [], chips = [];
+  try {
+    const nav = navigator;
+    const plat = (nav.userAgentData && nav.userAgentData.platform) || nav.platform || "inconnu";
+    lines.push("Système        : " + plat); chips.push(plat);
+    if (nav.hardwareConcurrency) { lines.push("Cœurs logiques : " + nav.hardwareConcurrency); chips.push(nav.hardwareConcurrency + " cœurs"); }
+    if (nav.deviceMemory) { lines.push("RAM (approx.)  : " + nav.deviceMemory + " Go ou plus"); chips.push(nav.deviceMemory + " Go+"); }
+    if (window.screen) { lines.push("Écran          : " + screen.width + "x" + screen.height + " @ " + (window.devicePixelRatio || 1) + "x"); chips.push(screen.width + " × " + screen.height); }
+    let gpu = "non détectée";
+    try {
+      const gl = document.createElement("canvas").getContext("webgl");
+      if (gl) { const d = gl.getExtension("WEBGL_debug_renderer_info"); gpu = (d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) || gpu; }
+    } catch (e) {}
+    lines.push("Carte graphique: " + gpu); chips.push(gpu.replace(/^ANGLE \(|\)$/g, "").split(",").slice(0, 2).join(",").slice(0, 48));
+    lines.push("Navigateur     : " + (nav.userAgent || "inconnu"));
+  } catch (e) { lines.push("(détection impossible)"); }
+  return { text: lines.join("\n"), chips };
+}
+let specs = detectSpecs(), specsText = specs.text, specsOpen = false;
+
+let current = "Bug";
+function render() {
+  const typesEl = $("types");
+  typesEl.innerHTML = "";
+  for (const [k, t] of Object.entries(TYPES)) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "type"; b.id = "type-" + k; b.style.setProperty("--c", t.c);
+    b.setAttribute("aria-pressed", k === current);
+    b.innerHTML = `<span class="ico" aria-hidden="true">${t.ico}</span><span class="nm">${t.nm}</span><span class="sub">${t.sub}</span>`;
+    b.onclick = () => { current = k; render(); };
+    typesEl.appendChild(b);
+  }
+  const t = TYPES[current];
+  $("type").value = current;
+  document.documentElement.style.setProperty("--accent", t.c);
+  $("more").hidden = !t.more;
+  let html = `<h2>${t.ico} ${t.h}</h2><p>${t.p}</p>`;
+  if (t.langs) {
+    html += LANGS.length
+      ? `<div class="langs"><span class="label">Langues disponibles</span>${LANGS.map(l => `<a class="lang" href="${esc(l.file)}" download="${esc(l.file)}"><span class="flag" aria-hidden="true">${esc(l.flag)}</span><span class="ln">${esc(l.nm)}</span>${l.note ? `<span class="note">${esc(l.note)}</span>` : "<span></span>"}<span class="dl" aria-hidden="true">⬇</span></a>`).join("")}</div>`
+      : `<p>Aucun fichier de langue n'est disponible pour le moment : demandez-le sur le Discord.</p>`;
+  }
+  if (t.steps.length) html += `<ol class="steps">${t.steps.map(s => `<li><span>${s}</span></li>`).join("")}</ol>`;
+  if (t.need.length) html += `<div class="need"><span class="label">À joindre</span>${t.need.map(n => `<div><span aria-hidden="true">✓</span><span>${n}</span></div>`).join("")}</div>`;
+  if (t.privacy) html += `<p class="hint">Ces fichiers ne contiennent ni nom, ni adresse, ni nom exact de matériel. Ouvrez-les avec le Bloc-notes pour vérifier.</p>`;
+  if (t.discord) html += `<p class="hint">Pour en discuter avec nous et les autres joueurs : <a href="https://discord.gg/9GnnmJVwaU" target="_blank" rel="noopener" style="color:inherit">le Discord d'OmniGen</a>.</p>`;
+  if (t.more) {
+    html += `<div class="specs"><span class="label">Détecté automatiquement</span>${specs.chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}
+      <button type="button" id="specsToggle">${specsOpen ? "masquer" : "voir et corriger ce qui sera envoyé"}</button></div>`;
+    if (specsOpen) html += `<textarea id="autospecs" aria-label="Configuration détectée">${esc(specsText)}</textarea>`;
+  }
+  html += `<p class="en">${t.en}</p>`;
+  $("help").innerHTML = html;
+  const tg = $("specsToggle");
+  if (tg) tg.onclick = () => { if (specsOpen && $("autospecs")) specsText = $("autospecs").value; specsOpen = !specsOpen; render(); };
+  const ta = $("autospecs");
+  if (ta) ta.oninput = () => { specsText = ta.value; };
+}
+render();
+
+/* Fichiers joints : glisser-déposer ou clic. */
+const fileInput = $("files"), drop = $("drop");
+let picked = [];
+function showFiles() {
+  $("fileList").innerHTML = picked.map(f => `<span class="chip">${esc(f.name)} · ${Math.max(1, Math.round(f.size / 1024))} Ko</span>`).join("");
+}
+fileInput.addEventListener("change", () => { picked = Array.from(fileInput.files || []); showFiles(); });
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); picked = Array.from(e.dataTransfer.files || []); showFiles(); });
+
+function showMsg(kind, html) { const m = $("msg"); m.className = "msg " + kind; m.innerHTML = html; m.hidden = false; }
+
+$("ticketForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("msg").hidden = true;
+  const val = id => (($(id) && $(id).value) || "").trim();
+  if (!val("pseudo") || !val("title") || !val("description")) { showMsg("err", "❌ Pseudo, titre et description sont obligatoires."); return; }
+  if (picked.length > MAX_FILES) { showMsg("err", "❌ Trop de fichiers : " + MAX_FILES + " au maximum."); return; }
+  const total = picked.reduce((n, f) => n + f.size, 0);
+  if (total > MAX_BYTES) { showMsg("err", "❌ Fichiers trop lourds : " + (total / 1048576).toFixed(1) + " Mo, 8 Mo au total au maximum. Allégez-les (zip) ou envoyez-les sur le Discord."); return; }
+  const t = TYPES[current];
+  const payload = {
+    pseudo: val("pseudo"), version: val("version"), type: current, title: val("title"), description: val("description"),
+    side: t.more ? val("side") : "", mcversion: t.more ? val("mcversion") : "", ram: t.more ? val("ram") : "",
+    lodsettings: t.more ? val("lodsettings") : "", shader: t.more ? val("shader") : "", frequency: t.more ? val("frequency") : "",
+    isolation: t.more ? val("isolation") : "", logs: t.more ? val("logs") : "", spark: t.more ? val("spark") : "",
+    autospecs: t.more ? specsText : "",
+    mods: t.more ? Array.from(document.querySelectorAll("#modGrid input:checked")).map(c => c.value) : [],
+    website: val("website"), elapsed: Date.now() - PAGE_OPENED_AT
+  };
+  const btn = $("submitBtn");
+  btn.disabled = true; btn.textContent = picked.length ? "Envoi des fichiers…" : "Envoi en cours…";
+  const sent = () => {
+    showMsg("ok", '✅ Ticket envoyé, merci ! Pour le suivre ou en discuter : <a href="https://discord.gg/9GnnmJVwaU" target="_blank" rel="noopener">le Discord d\'OmniGen</a>.');
+    $("ticketForm").reset(); picked = []; showFiles(); specs = detectSpecs(); specsText = specs.text; render();
+  };
+  const toGithub = why => {
+    const link = openGithub(payload);
+    showMsg("ok", why + "GitHub s'ouvre avec votre ticket déjà rempli : glissez vos fichiers, puis « Create ». (Compte GitHub nécessaire.) 🇬🇧 GitHub opens with your ticket filled in: drop your files there and press « Create »." + link);
+  };
+  let up = false;
+  if (RELAY_URL) { try { await fetch(RELAY_URL, { mode: "no-cors", cache: "no-store" }); up = true; } catch (err) {} }
+  if (!up) { toGithub(RELAY_URL ? "🐙 Le serveur des tickets est hors ligne. " : "🐙 "); btn.disabled = false; btn.textContent = "Envoyer le ticket"; return; }
+  const fd = new FormData();
+  fd.append("payload", JSON.stringify(payload));
+  picked.forEach(f => fd.append("files[]", f, f.name));
+  try {
+    const r = await fetch(RELAY_URL, { method: "POST", body: fd });
+    let res = {};
+    try { res = await r.json(); } catch (err) {}
+    if (r.ok && res.ok) sent();
+    else showMsg("err", "❌ " + esc(res.error || ("Envoi refusé (code " + r.status + ").")));
+  } catch (err) {
+    // Le serveur répondait juste avant : la réponse est seulement illisible d'ici (réglage d'origine absent). Le ticket est parti.
+    sent();
+  }
+  btn.disabled = false; btn.textContent = "Envoyer le ticket";
+});
+</script>
+</body>
+</html>
