@@ -1,26 +1,55 @@
 name: Tickets vers Discord
 on:
   issues:
-    types: [opened]
-permissions: {}
+    types: [opened, closed, reopened]
+  issue_comment:
+    types: [created]
+permissions:
+  issues: write
 jobs:
   discord:
     runs-on: ubuntu-latest
+    if: ${{ !github.event.issue.pull_request }}
     steps:
-      - name: Envoyer le ticket sur Discord
+      - name: Envoyer sur Discord
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_TICKETS }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          NUM: ${{ github.event.issue.number }}
           TITLE: ${{ github.event.issue.title }}
           BODY: ${{ github.event.issue.body }}
           URL: ${{ github.event.issue.html_url }}
           AUTHOR: ${{ github.event.issue.user.login }}
-          NUM: ${{ github.event.issue.number }}
+          C_BODY: ${{ github.event.comment.body }}
+          C_URL: ${{ github.event.comment.html_url }}
+          C_AUTHOR: ${{ github.event.comment.user.login }}
+          C_TYPE: ${{ github.event.comment.user.type }}
         run: |
           [ -n "$WEBHOOK" ] || { echo "Secret DISCORD_WEBHOOK_TICKETS absent"; exit 0; }
-          jq -n --arg t "$TITLE" --arg b "$BODY" --arg u "$URL" --arg a "$AUTHOR" --arg n "$NUM" '{
-            thread_name: ("🐙 GitHub #" + $n + " — " + $t)[0:100],
-            allowed_mentions: { parse: [] },
-            embeds: [{ title: ("#" + $n + " " + $t)[0:250], url: $u, description: $b[0:3500],
-                       color: 3893462, footer: { text: ("GitHub · " + $a) } }]
-          }' > p.json
-          curl -sS -f -H "Content-Type: application/json" -d @p.json "$WEBHOOK"
+          THREAD=$(printf '%s' "$BODY" | grep -oE 'discord-thread: [0-9]+' | head -1 | grep -oE '[0-9]+' || true)
+          if [ "$EVENT" = "issues" ] && [ "$ACTION" = "opened" ]; then
+            [ -z "$THREAD" ] || exit 0   # venu du formulaire : deja sur Discord
+            jq -n --arg t "$TITLE" --arg b "$BODY" --arg u "$URL" --arg a "$AUTHOR" --arg n "$NUM" '{
+              thread_name: ("🐙 GitHub #" + $n + " — " + $t)[0:100], allowed_mentions: { parse: [] },
+              embeds: [{ title: ("#" + $n + " " + $t)[0:250], url: $u, description: $b[0:3500], color: 3893462,
+                         footer: { text: ("GitHub · " + $a) } }] }' > p.json
+            R=$(curl -sS -f -H "Content-Type: application/json" -d @p.json "$WEBHOOK?wait=true")
+            T=$(printf '%s' "$R" | jq -r '.channel_id // empty')
+            [ -n "$T" ] && gh api -X PATCH "repos/$REPO/issues/$NUM" -f body="$BODY
+          <!-- discord-thread: $T -->" > /dev/null
+            exit 0
+          fi
+          [ -n "$THREAD" ] || { echo "Pas de post Discord relie"; exit 0; }
+          if [ "$EVENT" = "issue_comment" ]; then
+            [ "$C_TYPE" != "Bot" ] || exit 0
+            jq -n --arg b "$C_BODY" --arg u "$C_URL" --arg a "$C_AUTHOR" '{ allowed_mentions: { parse: [] },
+              embeds: [{ description: $b[0:3500], url: $u, title: ("💬 " + $a + " sur GitHub"), color: 3893462 }] }' > p.json
+          elif [ "$ACTION" = "closed" ]; then
+            jq -n --arg u "$URL" '{ allowed_mentions: { parse: [] }, content: ("✅ Ticket fermé sur GitHub · " + $u) }' > p.json
+          else
+            jq -n --arg u "$URL" '{ allowed_mentions: { parse: [] }, content: ("🔄 Ticket rouvert sur GitHub · " + $u) }' > p.json
+          fi
+          curl -sS -f -H "Content-Type: application/json" -d @p.json "$WEBHOOK?thread_id=$THREAD" > /dev/null
