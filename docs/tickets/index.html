@@ -120,7 +120,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; }
 :root, :root:root { --bg:#14120f; --surface:#1d1a16; --surface-2:#26221c; --line:#3a342c; --fg:#f1ece2; --muted:#b9b0a2;
   --horizon-a:#b6cfdc; --horizon-b:#86b84e; --accent-ink:#14120f; --ok:#86b84e; --font-display:"Pixelify Sans",system-ui,sans-serif;
   --font-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color-scheme:dark; }
-body { padding-top:0; font-size:16px; }
+body { padding-top:0; font-size:16px; background:linear-gradient(rgba(20,18,15,.86),rgba(20,18,15,.95)),url('../fond.webp') center/cover fixed; }
 .sitebar { position:sticky; top:0; z-index:5; margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 24px;
   background:rgba(20,18,15,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
 .sitebar .in { max-width:1180px; margin:0 auto; padding:0 20px; display:flex; align-items:center; gap:18px; min-height:58px; flex-wrap:wrap; }
@@ -131,11 +131,20 @@ body { padding-top:0; font-size:16px; }
 .sitebar nav a:hover, .sitebar nav a[aria-current] { color:#f3ee6b; }
 .brand h1 { font-weight:600; letter-spacing:0; }
 code { background:#2b2620; }
+.langsw { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.langsw button { background:none; border:0; color:var(--muted); font:600 14px system-ui; padding:8px 12px; min-height:40px; cursor:pointer; }
+html[lang=fr] .langsw [data-l=fr], html[lang=en] .langsw [data-l=en] { background:#f3ee6b; color:#14120f; }
+html[lang=fr] .sitebar .t-en, html[lang=en] .sitebar .t-fr { display:none; }
 </style>
 </head>
 <body>
 <div class="sitebar"><div class="in"><a class="logo" href="../">Omni<span>Gen</span></a>
-<nav><a href="../versions/">Versions</a><a href="../#video">Vidéo · Video</a><a href="./" aria-current="page">Tickets</a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav></div></div>
+<nav><a href="../versions/"><span class="t-fr">Versions</span><span class="t-en">Versions</span></a><a href="../#video"><span class="t-fr">Vidéo</span><span class="t-en">Video</span></a>
+<a href="./" aria-current="page"><span class="t-fr">Signaler un bug</span><span class="t-en">Report a bug</span></a><a href="https://discord.gg/9GnnmJVwaU">Discord</a></nav>
+<div class="langsw" role="group" aria-label="Langue / Language"><button data-l="fr" type="button">FR</button><button data-l="en" type="button">EN</button></div></div></div>
+<script>{const K='omnigen-langue';const c=l=>{document.documentElement.lang=l;try{localStorage.setItem(K,l)}catch(e){}};
+let l=null;try{l=localStorage.getItem(K)}catch(e){}if(!/^(fr|en)$/.test(l||''))l=(navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';c(l);
+document.querySelectorAll('.langsw button').forEach(b=>b.addEventListener('click',()=>c(b.dataset.l)));}</script>
 <div class="wrap">
   <header>
     <div class="brand">
